@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.0" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <uml:Model xmi:id="Model_GIS_01" name="UseCaseModel_GIS_CanTho">
+    <packagedElement xmi:type="uml:Actor" xmi:id="Act_Admin" name="Quản trị viên (Admin)"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="Act_User" name="Người dùng (User / Khách hàng)"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="Subject_Boundary_01" name="HỆ THỐNG WEBGIS QUẢN LÝ NGÂN HÀNG - PHÒNG GIAO DỊCH - TRỤ ATM TP. CẦN THƠ">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_01" name="Đăng nhập hệ thống"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_02" name="Quản lý thông tin Ngân hàng">
+        <include xmi:type="uml:Include" xmi:id="Inc_01" addition="UC_06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_03" name="Quản lý thông tin Phòng giao dịch">
+        <include xmi:type="uml:Include" xmi:id="Inc_02" addition="UC_06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_04" name="Quản lý thông tin Trụ ATM">
+        <include xmi:type="uml:Include" xmi:id="Inc_03" addition="UC_06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_05" name="Quản lý Thẻ chấp nhận &amp; Biểu phí"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_06" name="Xác định tự động địa chỉ hành chính từ vị trí"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_07" name="Hiển thị và lọc PGD, Trụ ATM theo Ngân hàng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_08" name="Tìm kiếm PGD, Trụ ATM theo tiêu chí">
+        <include xmi:type="uml:Include" xmi:id="Inc_04" addition="UC_09"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_08_1" name="Tìm kiếm theo khoảng cách tối đa từ vị trí hiện tại">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_01" general="UC_08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_08_2" name="Tìm kiếm theo khoảng cách và thuộc Ngân hàng chỉ định">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_02" general="UC_08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_08_3" name="Tìm kiếm theo khoảng cách, Thẻ ATM hỗ trợ &amp; Mức phí">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_03" general="UC_08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_09" name="Xác định vị trí hiện tại của người dùng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_10" name="Hiển thị đường đi &amp; Mô tả chỉ đường bằng tiếng Việt">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_01" extendedCase="UC_08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC_11" name="Thống kê biểu đồ cột &amp; Bản đồ mật độ Trụ ATM"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
