@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.0" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <uml:Model xmi:id="Model_GIS_01" name="UseCaseModel_GIS_CanTho">
+    <packagedElement xmi:type="uml:Actor" xmi:id="Act_Admin" name="Quản trị viên hệ thống (Admin)"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="Act_Bank" name="Đại diện Ngân hàng (Quản lý Ngân hàng)"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="Act_User" name="Người dùng (User / Khách hàng)"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="Subject_Boundary_01" name="HỆ THỐNG WEBGIS QUẢN LÝ NGÂN HÀNG - PHÒNG GIAO DỊCH - TRỤ ATM TP. CẦN THƠ">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC01" name="Đăng nhập hệ thống"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC02" name="Phê duyệt đăng ký Ngân hàng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC03" name="Thống kê biểu đồ cột &amp; Bản đồ mật độ Trụ ATM"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC04" name="Đăng ký sử dụng và thông tin Ngân hàng">
+        <include xmi:type="uml:Include" xmi:id="Inc_UC04_UC09" addition="UC09"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC05" name="Cập nhật thông tin Ngân hàng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC06" name="Quản lý Phòng giao dịch"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC06_1" name="Thêm mới Phòng giao dịch">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC06_1_UC06" general="UC06"/>
+        <include xmi:type="uml:Include" xmi:id="Inc_UC06_1_UC09" addition="UC09"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC06_2" name="Cập nhật Phòng giao dịch">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC06_2_UC06" general="UC06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC06_3" name="Xóa Phòng giao dịch">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC06_3_UC06" general="UC06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC07" name="Quản lý Trụ ATM"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC07_1" name="Thêm mới Trụ ATM">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC07_1_UC07" general="UC07"/>
+        <include xmi:type="uml:Include" xmi:id="Inc_UC07_1_UC09" addition="UC09"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC07_2" name="Cập nhật Trụ ATM">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC07_2_UC07" general="UC07"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC07_3" name="Xóa Trụ ATM">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC07_3_UC07" general="UC07"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC08" name="Quản lý Thẻ chấp nhận &amp; Biểu phí"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC08_1" name="Thêm thẻ ATM chấp nhận và mức phí giao dịch">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC08_1_UC08" general="UC08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC08_2" name="Cập nhật mức phí giao dịch">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC08_2_UC08" general="UC08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC08_3" name="Xóa thẻ ATM chấp nhận">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC08_3_UC08" general="UC08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC09" name="Tự động xác định địa chỉ hành chính từ tọa độ chọn trên bản đồ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC10" name="Hiển thị PGD, Trụ ATM trên bản đồ"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC11" name="Lọc PGD, Trụ ATM trên bản đồ">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_UC11_UC10" extendedCase="UC10"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC11_1" name="Lọc theo Ngân hàng">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC11_1_UC11" general="UC11"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC11_2" name="Lọc theo loại điểm giao dịch">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC11_2_UC11" general="UC11"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC11_3" name="Lọc theo khu vực hành chính">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC11_3_UC11" general="UC11"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC12" name="Tìm kiếm PGD, Trụ ATM theo tiêu chí">
+        <include xmi:type="uml:Include" xmi:id="Inc_UC12_UC13" addition="UC13"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC12_1" name="Tìm kiếm theo phạm vi bán kính từ vị trí hiện tại">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC12_1_UC12" general="UC12"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC12_2" name="Tìm kiếm theo phạm vi bán kính và thuộc Ngân hàng chỉ định">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC12_2_UC12" general="UC12"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC12_3" name="Tìm kiếm theo phạm vi bán kính, Thẻ ATM hỗ trợ &amp; Mức phí">
+        <generalization xmi:type="uml:Generalization" xmi:id="Gen_UC12_3_UC12" general="UC12"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC13" name="Xác định vị trí hiện tại của người dùng"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="UC14" name="Hiển thị đường đi &amp; Mô tả chỉ đường bằng tiếng Việt">
+        <extend xmi:type="uml:Extend" xmi:id="Ext_UC14_UC12" extendedCase="UC12"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
