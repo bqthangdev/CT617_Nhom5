@@ -1,0 +1,60 @@
+# =============================================================================
+# Hệ thống WebGIS TP. Cần Thơ (CT617) — Root .gitignore
+# =============================================================================
+
+# Hệ điều hành (Windows / macOS / Linux)
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Tệp tạm & tệp khóa (Microsoft Word / Excel / StarUML / Editor)
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+
+# IDE & Công cụ lập trình
+.idea/
+.vscode/
+.fleet/
+.zed/
+.nova/
+*.sublime-project
+*.sublime-workspace
+
+# Tệp hướng dẫn / cấu hình trợ lý AI cục bộ
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/
+.cursor/
+.gemini/
+.antigravity/
+
+# Tài liệu tham khảo / mockup cục bộ không dùng khi chạy hệ thống
+webgis/refs/
+
+# Tệp tải lên trong quá trình chạy thực tế / kiểm thử (giữ thư mục rỗng)
+webgis/public/uploads/*
+!webgis/public/uploads/.gitkeep
+
+# Môi trường, thư viện & nhật ký (phòng hờ cấp gốc)
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

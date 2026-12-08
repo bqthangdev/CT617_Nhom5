@@ -1,0 +1,246 @@
+/* =========================================================================
+ * Cần Thơ BankMap — Design System & WebGIS UI Polish
+ * ========================================================================= */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Custom Scrollbar tinh gọn */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Micro-animations cho Modal & Toast */
+@keyframes modalPopIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastSlideIn {
+    from { opacity: 0; transform: translateY(8px) translateX(8px); }
+    to   { opacity: 1; transform: translateY(0) translateX(0); }
+}
+.modal-card { animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+.toast-item { animation: toastSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Leaflet Map & Controls đồng bộ với Design System */
+.leaflet-container {
+    font-family: 'Inter', sans-serif !important;
+    z-index: 1;
+    background: #E2E8F0;
+}
+.leaflet-bar {
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.16) !important;
+    overflow: hidden;
+}
+.leaflet-bar a {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    color: #334155 !important;
+    font-weight: 600 !important;
+    border-bottom-color: #E2E8F0 !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.leaflet-bar a:hover {
+    background-color: #F0F6FC !important;
+    color: #255FA8 !important;
+}
+.leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(4px);
+    font-size: 10px !important;
+    color: #64748B !important;
+    border-top-left-radius: 8px;
+}
+
+/* Leaflet Popup tinh chỉnh */
+.leaflet-popup-content-wrapper {
+    border-radius: 16px !important;
+    box-shadow: 0 18px 38px -8px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.06) !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+.leaflet-popup-tip {
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16) !important;
+}
+.leaflet-popup-content {
+    margin: 0 !important;
+    min-width: 290px;
+}
+.leaflet-popup-close-button {
+    color: rgba(255, 255, 255, 0.92) !important;
+    top: 9px !important;
+    right: 9px !important;
+    width: 24px !important;
+    height: 24px !important;
+    line-height: 22px !important;
+    font-size: 17px !important;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.18) !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.leaflet-popup-close-button:hover {
+    color: #ffffff !important;
+    background: rgba(15, 23, 42, 0.35) !important;
+}
+.choropleth-map .leaflet-popup-close-button {
+    color: #475569 !important;
+    background: #F1F5F9 !important;
+}
+.choropleth-map .leaflet-popup-close-button:hover {
+    color: #0F172A !important;
+    background: #E2E8F0 !important;
+}
+
+/* Chấm xanh vị trí người dùng (UC13) */
+.user-dot-marker {
+    width: 18px;
+    height: 18px;
+    background: #2E72C6;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(46, 114, 198, 0.25);
+    animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(46, 114, 198, 0.5); }
+    70% { box-shadow: 0 0 0 14px rgba(46, 114, 198, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 114, 198, 0); }
+}
+
+/* Marker Ngân hàng & Huy hiệu đa trụ ATM */
+.bank-pin-icon { transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
+.bank-pin-icon:hover { transform: scale(1.12) translateY(-2px); z-index: 999 !important; }
+.bank-marker-box { position: relative; width: 40px; height: 48px; }
+.bank-marker-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.28));
+}
+.atm-cluster-badge {
+    position: absolute;
+    top: -4px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    background: #D97706;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 10.5px;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+}
+
+/* Bảng chú giải & Hộp HUD thông tin bản đồ mật độ Choropleth (UC03) */
+.map-legend {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 12px 14px;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.2);
+    border: 1px solid #CBD5E1;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #1E293B;
+    min-width: 158px;
+}
+.map-legend i {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    border-radius: 4px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+}
+.choropleth-hud {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 10px 13px;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.18);
+    border: 1px solid #CBD5E1;
+    font-size: 11px;
+    color: #1E293B;
+    min-width: 205px;
+    max-width: 255px;
+    pointer-events: none;
+}
+.choropleth-map .leaflet-tile-pane {
+    filter: grayscale(68%) contrast(0.95) brightness(1.04);
+}
+
+/* Custom Dropdown trong khung & Tooltip tức thời */
+.cselect-menu {
+    position: fixed;
+    z-index: 100000;
+    background: #ffffff;
+    border: 1px solid #CBD5E1;
+    border-radius: 0.75rem;
+    box-shadow: 0 14px 34px -4px rgba(15, 23, 42, 0.22);
+    padding: 0.3rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    animation: modalPopIn 0.12s ease-out;
+}
+.cselect-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: #334155;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.cselect-opt:hover {
+    background: #F0F6FC;
+    color: #255FA8;
+}
+.cselect-opt.is-selected {
+    background: #2E72C6;
+    color: #ffffff;
+    font-weight: 600;
+}
+.cselect-opt-text {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#cselectFloatingTooltip {
+    position: fixed;
+    z-index: 100010;
+    pointer-events: none;
+    background: #1E293B;
+    color: #ffffff;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-weight: 500;
+    padding: 0.42rem 0.7rem;
+    border-radius: 0.55rem;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.3);
+    max-width: 330px;
+    word-break: break-word;
+}

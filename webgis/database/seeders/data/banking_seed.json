@@ -1,0 +1,2025 @@
+{
+  "banks": [
+    {
+      "nh_ma": "VCB",
+      "viet_tat": "Vietcombank",
+      "ten_day_du": "Ngân hàng TMCP Ngoại thương Việt Nam",
+      "so_nha": "03-05-07",
+      "ten_duong": "Đại lộ Hòa Bình",
+      "sdt": "02923820445",
+      "vi_do": 10.033852,
+      "kinh_do": 105.785821,
+      "duyet": 1,
+      "tk_user": "vcb_cantho",
+      "tk_ten": "Nguyễn Minh Tuấn (Đại diện Vietcombank)",
+      "tk_email": "cantho@vietcombank.com.vn",
+      "color_primary": "#006b3f",
+      "color_accent": "#7ab800",
+      "keywords": [
+        "vietcombank",
+        "ngoại thương",
+        "vcb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/vcb_pgd.svg",
+      "icon_atm": "/images/icons/vcb_atm.svg"
+    },
+    {
+      "nh_ma": "BIDV",
+      "viet_tat": "BIDV",
+      "ten_day_du": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+      "so_nha": "12",
+      "ten_duong": "Đại lộ Hòa Bình",
+      "sdt": "02923811999",
+      "vi_do": 10.03418,
+      "kinh_do": 105.78495,
+      "duyet": 1,
+      "tk_user": "bidv_cantho",
+      "tk_ten": "Trần Hoàng Nam (Đại diện BIDV)",
+      "tk_email": "cantho@bidv.com.vn",
+      "color_primary": "#00524e",
+      "color_accent": "#f59e0b",
+      "keywords": [
+        "bidv",
+        "đầu tư và phát triển",
+        "investment and develop"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/bidv_pgd.svg",
+      "icon_atm": "/images/icons/bidv_atm.svg"
+    },
+    {
+      "nh_ma": "AGR",
+      "viet_tat": "Agribank",
+      "ten_day_du": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+      "so_nha": "03",
+      "ten_duong": "Phan Đình Phùng",
+      "sdt": "02923821985",
+      "vi_do": 10.03312,
+      "kinh_do": 105.78765,
+      "duyet": 1,
+      "tk_user": "agribank_cantho",
+      "tk_ten": "Lê Thị Hồng Nhung (Đại diện Agribank)",
+      "tk_email": "cantho@agribank.com.vn",
+      "color_primary": "#9b1c31",
+      "color_accent": "#fbbf24",
+      "keywords": [
+        "agribank",
+        "nông nghiệp",
+        "vbard"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/agr_pgd.svg",
+      "icon_atm": "/images/icons/agr_atm.svg"
+    },
+    {
+      "nh_ma": "CTG",
+      "viet_tat": "VietinBank",
+      "ten_day_du": "Ngân hàng TMCP Công Thương Việt Nam",
+      "so_nha": "09",
+      "ten_duong": "Phan Đình Phùng",
+      "sdt": "02923821242",
+      "vi_do": 10.03269,
+      "kinh_do": 105.78721,
+      "duyet": 1,
+      "tk_user": "vietinbank_cantho",
+      "tk_ten": "Phạm Quốc Bảo (Đại diện VietinBank)",
+      "tk_email": "cantho@vietinbank.vn",
+      "color_primary": "#005993",
+      "color_accent": "#dc2626",
+      "keywords": [
+        "vietinbank",
+        "công thương"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/ctg_pgd.svg",
+      "icon_atm": "/images/icons/ctg_atm.svg"
+    },
+    {
+      "nh_ma": "STB",
+      "viet_tat": "Sacombank",
+      "ten_day_du": "Ngân hàng TMCP Sài Gòn Thương Tín",
+      "so_nha": "95-97-99",
+      "ten_duong": "Võ Văn Tần",
+      "sdt": "02923823879",
+      "vi_do": 10.03221,
+      "kinh_do": 105.78598,
+      "duyet": 1,
+      "tk_user": "sacombank_cantho",
+      "tk_ten": "Võ Thanh Tùng (Đại diện Sacombank)",
+      "tk_email": "cantho@sacombank.com",
+      "color_primary": "#034ea2",
+      "color_accent": "#f97316",
+      "keywords": [
+        "sacombank",
+        "sài gòn thương tín"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/stb_pgd.svg",
+      "icon_atm": "/images/icons/stb_atm.svg"
+    },
+    {
+      "nh_ma": "TCB",
+      "viet_tat": "Techcombank",
+      "ten_day_du": "Ngân hàng TMCP Kỹ thương Việt Nam",
+      "so_nha": "45A",
+      "ten_duong": "Đường 30 Tháng 4",
+      "sdt": "02923783555",
+      "vi_do": 10.02865,
+      "kinh_do": 105.77821,
+      "duyet": 1,
+      "tk_user": "techcombank_cantho",
+      "tk_ten": "Đặng Thảo Vy (Đại diện Techcombank)",
+      "tk_email": "cantho@techcombank.com.vn",
+      "color_primary": "#c8102e",
+      "color_accent": "#111827",
+      "keywords": [
+        "techcombank",
+        "kỹ thương"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/tcb_pgd.svg",
+      "icon_atm": "/images/icons/tcb_atm.svg"
+    },
+    {
+      "nh_ma": "ACB",
+      "viet_tat": "ACB",
+      "ten_day_du": "Ngân hàng TMCP Á Châu",
+      "so_nha": "17-19",
+      "ten_duong": "Nam Kỳ Khởi Nghĩa",
+      "sdt": "02923824510",
+      "vi_do": 10.03195,
+      "kinh_do": 105.78642,
+      "duyet": 0,
+      "tk_user": "acb_cantho",
+      "tk_ten": "Huỳnh Gia Huy (Đại diện ACB)",
+      "tk_email": "cantho@acb.com.vn",
+      "color_primary": "#0046ad",
+      "color_accent": "#38bdf8",
+      "keywords": [
+        "acb",
+        "á châu"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/acb_pgd.svg",
+      "icon_atm": "/images/icons/acb_atm.svg"
+    },
+    {
+      "nh_ma": "VPB",
+      "viet_tat": "VPBank",
+      "ten_day_du": "Ngân hàng TMCP Việt Nam Thịnh Vượng",
+      "so_nha": "52",
+      "ten_duong": "Trần Hưng Đạo",
+      "sdt": "02923734888",
+      "vi_do": 10.03651,
+      "kinh_do": 105.77792,
+      "duyet": 0,
+      "tk_user": "vpbank_cantho",
+      "tk_ten": "Bùi Ngọc Ánh (Đại diện VPBank)",
+      "tk_email": "cantho@vpbank.com.vn",
+      "color_primary": "#008751",
+      "color_accent": "#ef4444",
+      "keywords": [
+        "vpbank",
+        "thịnh vượng"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/vpb_pgd.svg",
+      "icon_atm": "/images/icons/vpb_atm.svg"
+    },
+    {
+      "nh_ma": "HDB",
+      "viet_tat": "HDBank",
+      "ten_day_du": "Ngân hàng TMCP Phát triển TP. Hồ Chí Minh",
+      "so_nha": "124",
+      "ten_duong": "Đường 30 Tháng 4",
+      "sdt": "02923819111",
+      "vi_do": 10.02784,
+      "kinh_do": 105.77982,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "hdbank_cantho",
+      "tk_ten": "Nguyễn Quốc Hưng (Đại diện HDBank)",
+      "tk_email": "cantho@hdbank.com.vn",
+      "color_primary": "#b91c1c",
+      "color_accent": "#f59e0b",
+      "keywords": [
+        "hdbank",
+        "hdb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/hdb_pgd.svg",
+      "icon_atm": "/images/icons/hdb_atm.svg"
+    },
+    {
+      "nh_ma": "SHB",
+      "viet_tat": "SHB",
+      "ten_day_du": "Ngân hàng TMCP Sài Gòn - Hà Nội",
+      "so_nha": "68",
+      "ten_duong": "Trần Phú",
+      "sdt": "02923762888",
+      "vi_do": 10.04192,
+      "kinh_do": 105.78341,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "shb_cantho",
+      "tk_ten": "Trần Minh Khoa (Đại diện SHB)",
+      "tk_email": "cantho@shb.com.vn",
+      "color_primary": "#ea580c",
+      "color_accent": "#1e3a8a",
+      "keywords": [
+        "shb",
+        "shb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/shb_pgd.svg",
+      "icon_atm": "/images/icons/shb_atm.svg"
+    },
+    {
+      "nh_ma": "TPB",
+      "viet_tat": "TPBank",
+      "ten_day_du": "Ngân hàng TMCP Tiên Phong",
+      "so_nha": "135",
+      "ten_duong": "Đường 3 Tháng 2",
+      "sdt": "02923892666",
+      "vi_do": 10.02615,
+      "kinh_do": 105.76895,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "tpbank_cantho",
+      "tk_ten": "Lê Ngọc Trâm (Đại diện TPBank)",
+      "tk_email": "cantho@tpb.vn",
+      "color_primary": "#6d28d9",
+      "color_accent": "#f59e0b",
+      "keywords": [
+        "tpbank",
+        "tpb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/tpb_pgd.svg",
+      "icon_atm": "/images/icons/tpb_atm.svg"
+    },
+    {
+      "nh_ma": "VIB",
+      "viet_tat": "VIB",
+      "ten_day_du": "Ngân hàng TMCP Quốc Tế Việt Nam",
+      "so_nha": "42",
+      "ten_duong": "Nguyễn An Ninh",
+      "sdt": "02923815333",
+      "vi_do": 10.03288,
+      "kinh_do": 105.78671,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "vib_cantho",
+      "tk_ten": "Phạm Gia Bảo (Đại diện VIB)",
+      "tk_email": "cantho@vib.com.vn",
+      "color_primary": "#1d4ed8",
+      "color_accent": "#f97316",
+      "keywords": [
+        "vib",
+        "vib"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/vib_pgd.svg",
+      "icon_atm": "/images/icons/vib_atm.svg"
+    },
+    {
+      "nh_ma": "SSB",
+      "viet_tat": "SeABank",
+      "ten_day_du": "Ngân hàng TMCP Đông Nam Á",
+      "so_nha": "105",
+      "ten_duong": "Trần Hưng Đạo",
+      "sdt": "02923834777",
+      "vi_do": 10.03584,
+      "kinh_do": 105.77612,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "seabank_cantho",
+      "tk_ten": "Võ Thị Mỹ Duyên (Đại diện SeABank)",
+      "tk_email": "cantho@seabank.com.vn",
+      "color_primary": "#be123c",
+      "color_accent": "#111827",
+      "keywords": [
+        "seabank",
+        "ssb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/ssb_pgd.svg",
+      "icon_atm": "/images/icons/ssb_atm.svg"
+    },
+    {
+      "nh_ma": "OCB",
+      "viet_tat": "OCB",
+      "ten_day_du": "Ngân hàng TMCP Phương Đông",
+      "so_nha": "88",
+      "ten_duong": "Mậu Thân",
+      "sdt": "02923891222",
+      "vi_do": 10.03725,
+      "kinh_do": 105.77318,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "ocb_cantho",
+      "tk_ten": "Đặng Hữu Phước (Đại diện OCB)",
+      "tk_email": "cantho@ocb.com.vn",
+      "color_primary": "#15803d",
+      "color_accent": "#facc15",
+      "keywords": [
+        "ocb",
+        "ocb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/ocb_pgd.svg",
+      "icon_atm": "/images/icons/ocb_atm.svg"
+    },
+    {
+      "nh_ma": "MSB",
+      "viet_tat": "MSB",
+      "ten_day_du": "Ngân hàng TMCP Hàng Hải Việt Nam",
+      "so_nha": "36",
+      "ten_duong": "Phan Đình Phùng",
+      "sdt": "02923822999",
+      "vi_do": 10.03198,
+      "kinh_do": 105.78788,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "msb_cantho",
+      "tk_ten": "Nguyễn Thị Thu Hà (Đại diện MSB)",
+      "tk_email": "cantho@msb.com.vn",
+      "color_primary": "#dc2626",
+      "color_accent": "#1e293b",
+      "keywords": [
+        "msb",
+        "msb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/msb_pgd.svg",
+      "icon_atm": "/images/icons/msb_atm.svg"
+    },
+    {
+      "nh_ma": "LPB",
+      "viet_tat": "LPBank",
+      "ten_day_du": "Ngân hàng TMCP Lộc Phát Việt Nam",
+      "so_nha": "158",
+      "ten_duong": "Nguyễn Văn Cừ",
+      "sdt": "02923896555",
+      "vi_do": 10.04421,
+      "kinh_do": 105.76942,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "lpbank_cantho",
+      "tk_ten": "Bùi Đức Mạnh (Đại diện LPBank)",
+      "tk_email": "cantho@lpbank.com.vn",
+      "color_primary": "#92400e",
+      "color_accent": "#f59e0b",
+      "keywords": [
+        "lpbank",
+        "lpb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/lpb_pgd.svg",
+      "icon_atm": "/images/icons/lpb_atm.svg"
+    },
+    {
+      "nh_ma": "EIB",
+      "viet_tat": "Eximbank",
+      "ten_day_du": "Ngân hàng TMCP Xuất Nhập Khẩu Việt Nam",
+      "so_nha": "16",
+      "ten_duong": "Đại lộ Hòa Bình",
+      "sdt": "02923825444",
+      "vi_do": 10.03455,
+      "kinh_do": 105.78412,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "eximbank_cantho",
+      "tk_ten": "Hoàng Thanh Bình (Đại diện Eximbank)",
+      "tk_email": "cantho@eximbank.com.vn",
+      "color_primary": "#0284c7",
+      "color_accent": "#0f172a",
+      "keywords": [
+        "eximbank",
+        "eib"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/eib_pgd.svg",
+      "icon_atm": "/images/icons/eib_atm.svg"
+    },
+    {
+      "nh_ma": "SCB",
+      "viet_tat": "SCB",
+      "ten_day_du": "Ngân hàng TMCP Sài Gòn",
+      "so_nha": "212",
+      "ten_duong": "Đường 30 Tháng 4",
+      "sdt": "02923784111",
+      "vi_do": 10.02542,
+      "kinh_do": 105.77519,
+      "duyet": 0,
+      "ly_do_tu_choi": null,
+      "tk_user": "scb_cantho",
+      "tk_ten": "Lâm Tấn Phát (Đại diện SCB)",
+      "tk_email": "cantho@scb.com.vn",
+      "color_primary": "#1e40af",
+      "color_accent": "#dc2626",
+      "keywords": [
+        "scb",
+        "scb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/scb_pgd.svg",
+      "icon_atm": "/images/icons/scb_atm.svg"
+    },
+    {
+      "nh_ma": "NAB",
+      "viet_tat": "Nam A Bank",
+      "ten_day_du": "Ngân hàng TMCP Nam Á",
+      "so_nha": "72",
+      "ten_duong": "Cách Mạng Tháng Tám",
+      "sdt": "02923881001",
+      "vi_do": 10.04852,
+      "kinh_do": 105.77641,
+      "duyet": 2,
+      "ly_do_tu_choi": "Vị trí trụ sở chính chấm trên bản đồ chưa khớp với địa chỉ số nhà đăng ký trên giấy phép.",
+      "tk_user": "namabank_cantho",
+      "tk_ten": "Ngô Minh Trí (Đại diện Nam A Bank)",
+      "tk_email": "cantho@namabank.com.vn",
+      "color_primary": "#ca8a04",
+      "color_accent": "#0284c7",
+      "keywords": [
+        "nam a bank",
+        "nab"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/nab_pgd.svg",
+      "icon_atm": "/images/icons/nab_atm.svg"
+    },
+    {
+      "nh_ma": "BAB",
+      "viet_tat": "Bac A Bank",
+      "ten_day_du": "Ngân hàng TMCP Bắc Á",
+      "so_nha": "55",
+      "ten_duong": "Lý Tự Trọng",
+      "sdt": "02923881002",
+      "vi_do": 10.03614,
+      "kinh_do": 105.78245,
+      "duyet": 2,
+      "ly_do_tu_choi": "Tệp biểu tượng PGD và Trụ ATM tải lên bị mờ, chưa đạt độ phân giải hiển thị.",
+      "tk_user": "bacabank_cantho",
+      "tk_ten": "Đoàn Văn Khải (Đại diện Bac A Bank)",
+      "tk_email": "cantho@baca-bank.vn",
+      "color_primary": "#b45309",
+      "color_accent": "#1e293b",
+      "keywords": [
+        "bac a bank",
+        "bab"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/bab_pgd.svg",
+      "icon_atm": "/images/icons/bab_atm.svg"
+    },
+    {
+      "nh_ma": "VAB",
+      "viet_tat": "VietABank",
+      "ten_day_du": "Ngân hàng TMCP Việt Á",
+      "so_nha": "19",
+      "ten_duong": "Phan Văn Trị",
+      "sdt": "02923881003",
+      "vi_do": 10.03411,
+      "kinh_do": 105.78895,
+      "duyet": 2,
+      "ly_do_tu_choi": "Số điện thoại liên hệ chi nhánh chưa xác thực được khi đối chiếu tổng đài.",
+      "tk_user": "vietabank_cantho",
+      "tk_ten": "Trương Bảo Ngọc (Đại diện VietABank)",
+      "tk_email": "cantho@vietabank.com.vn",
+      "color_primary": "#2563eb",
+      "color_accent": "#f59e0b",
+      "keywords": [
+        "vietabank",
+        "vab"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/vab_pgd.svg",
+      "icon_atm": "/images/icons/vab_atm.svg"
+    },
+    {
+      "nh_ma": "ABB",
+      "viet_tat": "ABBank",
+      "ten_day_du": "Ngân hàng TMCP An Bình",
+      "so_nha": "102",
+      "ten_duong": "Nguyễn Văn Linh",
+      "sdt": "02923881004",
+      "vi_do": 10.02291,
+      "kinh_do": 105.76412,
+      "duyet": 2,
+      "ly_do_tu_choi": "Tên đường và thông tin chi nhánh đầu mối tại TP. Cần Thơ chưa đầy đủ.",
+      "tk_user": "abbank_cantho",
+      "tk_ten": "Lý Gia Kiệt (Đại diện ABBank)",
+      "tk_email": "cantho@abbank.vn",
+      "color_primary": "#047857",
+      "color_accent": "#f97316",
+      "keywords": [
+        "abbank",
+        "abb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/abb_pgd.svg",
+      "icon_atm": "/images/icons/abb_atm.svg"
+    },
+    {
+      "nh_ma": "KLB",
+      "viet_tat": "KienlongBank",
+      "ten_day_du": "Ngân hàng TMCP Kiên Long",
+      "so_nha": "84",
+      "ten_duong": "Quang Trung",
+      "sdt": "02923881005",
+      "vi_do": 10.02188,
+      "kinh_do": 105.78675,
+      "duyet": 2,
+      "ly_do_tu_choi": "Email liên hệ người đại diện không thuộc tên miền chính thức của ngân hàng.",
+      "tk_user": "kienlongbank_cantho",
+      "tk_ten": "Vưu Thanh Thảo (Đại diện KienlongBank)",
+      "tk_email": "cantho@kienlongbank.com",
+      "color_primary": "#0f766e",
+      "color_accent": "#f59e0b",
+      "keywords": [
+        "kienlongbank",
+        "klb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/klb_pgd.svg",
+      "icon_atm": "/images/icons/klb_atm.svg"
+    },
+    {
+      "nh_ma": "PVB",
+      "viet_tat": "PVcomBank",
+      "ten_day_du": "Ngân hàng TMCP Đại Chúng Việt Nam",
+      "so_nha": "131",
+      "ten_duong": "Hùng Vương",
+      "sdt": "02923881006",
+      "vi_do": 10.04318,
+      "kinh_do": 105.77892,
+      "duyet": 2,
+      "ly_do_tu_choi": "Biểu tượng PGD và Trụ ATM bị trùng lặp thiết kế, khó phân biệt trên bản đồ.",
+      "tk_user": "pvcombank_cantho",
+      "tk_ten": "Dương Hoài Nam (Đại diện PVcomBank)",
+      "tk_email": "cantho@pvcombank.com.vn",
+      "color_primary": "#d97706",
+      "color_accent": "#0369a1",
+      "keywords": [
+        "pvcombank",
+        "pvb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/pvb_pgd.svg",
+      "icon_atm": "/images/icons/pvb_atm.svg"
+    },
+    {
+      "nh_ma": "NCB",
+      "viet_tat": "NCB",
+      "ten_day_du": "Ngân hàng TMCP Quốc Dân",
+      "so_nha": "64",
+      "ten_duong": "Xô Viết Nghệ Tĩnh",
+      "sdt": "02923881007",
+      "vi_do": 10.03542,
+      "kinh_do": 105.78615,
+      "duyet": 2,
+      "ly_do_tu_choi": "Hồ sơ gửi trùng với thông tin chi nhánh đã đăng ký trước đó.",
+      "tk_user": "ncb_cantho",
+      "tk_ten": "Mai Trọng Hiếu (Đại diện NCB)",
+      "tk_email": "cantho@ncb-bank.vn",
+      "color_primary": "#be185d",
+      "color_accent": "#1e3a8a",
+      "keywords": [
+        "ncb",
+        "ncb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/ncb_pgd.svg",
+      "icon_atm": "/images/icons/ncb_atm.svg"
+    },
+    {
+      "nh_ma": "BVB",
+      "viet_tat": "BVBank",
+      "ten_day_du": "Ngân hàng TMCP Bản Việt",
+      "so_nha": "190",
+      "ten_duong": "Nguyễn Trãi",
+      "sdt": "02923881008",
+      "vi_do": 10.04115,
+      "kinh_do": 105.78512,
+      "duyet": 2,
+      "ly_do_tu_choi": "Tọa độ chọn trên bản đồ nằm giữa lòng đường, đề nghị chấm lại đúng vị trí tòa nhà.",
+      "tk_user": "bvbank_cantho",
+      "tk_ten": "Tăng Minh Phương (Đại diện BVBank)",
+      "tk_email": "cantho@bvbank.net.vn",
+      "color_primary": "#4338ca",
+      "color_accent": "#06b6d4",
+      "keywords": [
+        "bvbank",
+        "bvb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/bvb_pgd.svg",
+      "icon_atm": "/images/icons/bvb_atm.svg"
+    },
+    {
+      "nh_ma": "SGB",
+      "viet_tat": "Saigonbank",
+      "ten_day_du": "Ngân hàng TMCP Sài Gòn Công Thương",
+      "so_nha": "48",
+      "ten_duong": "Hai Bà Trưng",
+      "sdt": "02923881009",
+      "vi_do": 10.03482,
+      "kinh_do": 105.78815,
+      "duyet": 2,
+      "ly_do_tu_choi": "Thiếu thông tin người đại diện phụ trách quản trị dữ liệu chi nhánh.",
+      "tk_user": "saigonbank_cantho",
+      "tk_ten": "Châu Văn Hậu (Đại diện Saigonbank)",
+      "tk_email": "cantho@saigonbank.com.vn",
+      "color_primary": "#0369a1",
+      "color_accent": "#dc2626",
+      "keywords": [
+        "saigonbank",
+        "sgb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/sgb_pgd.svg",
+      "icon_atm": "/images/icons/sgb_atm.svg"
+    },
+    {
+      "nh_ma": "PGB",
+      "viet_tat": "PGBank",
+      "ten_day_du": "Ngân hàng TMCP Thịnh vượng và Phát triển",
+      "so_nha": "215",
+      "ten_duong": "Lê Hồng Phong",
+      "sdt": "02923881010",
+      "vi_do": 10.06842,
+      "kinh_do": 105.74912,
+      "duyet": 2,
+      "ly_do_tu_choi": "Chưa hoàn tất xác minh danh sách trụ ATM hoạt động tại địa bàn TP. Cần Thơ.",
+      "tk_user": "pgbank_cantho",
+      "tk_ten": "Hồ Tấn Tài (Đại diện PGBank)",
+      "tk_email": "cantho@pgbank.com.vn",
+      "color_primary": "#1d4ed8",
+      "color_accent": "#10b981",
+      "keywords": [
+        "pgbank",
+        "pgb"
+      ],
+      "xp_ma": "31135",
+      "icon_pgd": "/images/icons/pgb_pgd.svg",
+      "icon_atm": "/images/icons/pgb_atm.svg"
+    }
+  ],
+  "pgds": [
+    {
+      "pgd_ma": "PGD_CTG_001",
+      "pgd_ten": "VietinBank",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Bình Thuỷ",
+      "pgd_sdt": "02923821242",
+      "pgd_vi_do": 10.0571297,
+      "pgd_kinh_do": 105.7689694,
+      "pgd_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31168"
+    },
+    {
+      "pgd_ma": "PGD_CTG_002",
+      "pgd_ten": "VietinBank (Cơ sở 2)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Cái Khế",
+      "pgd_sdt": "02923821242",
+      "pgd_vi_do": 10.0435471,
+      "pgd_kinh_do": 105.7822092,
+      "pgd_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_VCB_001",
+      "pgd_ten": "Vietcombank",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Bình Thuỷ",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 10.0774035,
+      "pgd_kinh_do": 105.746896,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31168"
+    },
+    {
+      "pgd_ma": "PGD_TCB_001",
+      "pgd_ten": "Techcombank",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Tran Van Kheo",
+      "pgd_sdt": "02923783555",
+      "pgd_vi_do": 10.0460571,
+      "pgd_kinh_do": 105.7862387,
+      "pgd_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_STB_001",
+      "pgd_ten": "Sacombank",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Trần Văn Khéo",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 10.0448143,
+      "pgd_kinh_do": 105.7843475,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_VCB_002",
+      "pgd_ten": "Vietcombank (Cơ sở 2)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Hòa Bình",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 10.0336715,
+      "pgd_kinh_do": 105.7847596,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_STB_002",
+      "pgd_ten": "Sacombank (Cơ sở 2)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 10.0342843,
+      "pgd_kinh_do": 105.7749627,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_AGR_001",
+      "pgd_ten": "Agribank",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 10.0356814,
+      "pgd_kinh_do": 105.7785983,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_VCB_003",
+      "pgd_ten": "Vietcombank (Cơ sở 3)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Mậu Thân",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 10.0428466,
+      "pgd_kinh_do": 105.7656595,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_VCB_004",
+      "pgd_ten": "Vietcombank (Cơ sở 4)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "3/2",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 10.0210231,
+      "pgd_kinh_do": 105.7647906,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31147"
+    },
+    {
+      "pgd_ma": "PGD_VCB_005",
+      "pgd_ten": "Vietcombank (Cơ sở 5)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Cái Khế",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 10.0439696,
+      "pgd_kinh_do": 105.7831773,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_STB_003",
+      "pgd_ten": "Sacombank chi nhánh Long Mỹ",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Long Mỹ",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 9.6779641,
+      "pgd_kinh_do": 105.5773063,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31471"
+    },
+    {
+      "pgd_ma": "PGD_STB_004",
+      "pgd_ten": "Sacombank (Cơ sở 4)",
+      "pgd_so_nha": "51",
+      "pgd_ten_duong": "Cách Mạng Tháng 8",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 10.0483141,
+      "pgd_kinh_do": 105.7769444,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_AGR_002",
+      "pgd_ten": "Agribank (Cơ sở 2)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Cái Răng",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 9.9924363,
+      "pgd_kinh_do": 105.7488075,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31186"
+    },
+    {
+      "pgd_ma": "PGD_BIDV_001",
+      "pgd_ten": "BIDV",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923918902",
+      "pgd_vi_do": 10.034414,
+      "pgd_kinh_do": 105.7735911,
+      "pgd_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_STB_005",
+      "pgd_ten": "Sacombank (Cơ sở 5)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 10.0323723,
+      "pgd_kinh_do": 105.7841215,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_CTG_003",
+      "pgd_ten": "VietinBank (Cơ sở 3)",
+      "pgd_so_nha": "67",
+      "pgd_ten_duong": "Võ Văn Kiệt",
+      "pgd_sdt": "02923898179",
+      "pgd_vi_do": 10.0450823,
+      "pgd_kinh_do": 105.7632448,
+      "pgd_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_AGR_003",
+      "pgd_ten": "Agribank (Cơ sở 3)",
+      "pgd_so_nha": "15",
+      "pgd_ten_duong": "Đại lộ Hòa Bình",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 10.0324317,
+      "pgd_kinh_do": 105.7833691,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_AGR_004",
+      "pgd_ten": "Agribank - Chi nhánh Phụng Hiệp",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Xã Hiệp Hưng",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 9.7788049,
+      "pgd_kinh_do": 105.7338904,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31396"
+    },
+    {
+      "pgd_ma": "PGD_STB_006",
+      "pgd_ten": "Sacombank (Cơ sở 6)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Cái Khế",
+      "pgd_sdt": "02923823120",
+      "pgd_vi_do": 10.0482854,
+      "pgd_kinh_do": 105.7769119,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31120"
+    },
+    {
+      "pgd_ma": "PGD_VCB_006",
+      "pgd_ten": "Vietcombank (Cơ sở 6)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Hòa Bình",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 10.0335027,
+      "pgd_kinh_do": 105.7847424,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_TCB_002",
+      "pgd_ten": "Techcombank (Cơ sở 2)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923783555",
+      "pgd_vi_do": 10.0296832,
+      "pgd_kinh_do": 105.7804763,
+      "pgd_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_AGR_005",
+      "pgd_ten": "Agribank Sóc Trăng",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Phú Lợi",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 9.597868,
+      "pgd_kinh_do": 105.9711425,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31510"
+    },
+    {
+      "pgd_ma": "PGD_BIDV_002",
+      "pgd_ten": "BIDV (Cơ sở 2)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Phú Lợi",
+      "pgd_sdt": "02923811999",
+      "pgd_vi_do": 9.6012263,
+      "pgd_kinh_do": 105.9736849,
+      "pgd_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31510"
+    },
+    {
+      "pgd_ma": "PGD_VCB_007",
+      "pgd_ten": "Vietcombank (Cơ sở 7)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Phú Lợi",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 9.6015469,
+      "pgd_kinh_do": 105.9739993,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31510"
+    },
+    {
+      "pgd_ma": "PGD_AGR_006",
+      "pgd_ten": "Agribank Sóc Trăng (Cơ sở 6)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Phú Lợi",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 9.6015047,
+      "pgd_kinh_do": 105.9731298,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31510"
+    },
+    {
+      "pgd_ma": "PGD_STB_007",
+      "pgd_ten": "Sacombank (Cơ sở 7)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Phú Lợi",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 9.5959869,
+      "pgd_kinh_do": 105.9702912,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31510"
+    },
+    {
+      "pgd_ma": "PGD_STB_008",
+      "pgd_ten": "Sacombank (Cơ sở 8)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ngã Năm",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 9.5644491,
+      "pgd_kinh_do": 105.5977887,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31732"
+    },
+    {
+      "pgd_ma": "PGD_AGR_007",
+      "pgd_ten": "Agribank (Cơ sở 7)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Vĩnh Châu",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 9.3241923,
+      "pgd_kinh_do": 105.9812204,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31783"
+    },
+    {
+      "pgd_ma": "PGD_CTG_004",
+      "pgd_ten": "VietinBank (Cơ sở 4)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923821242",
+      "pgd_vi_do": 10.0339302,
+      "pgd_kinh_do": 105.7871934,
+      "pgd_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_CTG_005",
+      "pgd_ten": "VietinBank (Cơ sở 5)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923821242",
+      "pgd_vi_do": 10.0229661,
+      "pgd_kinh_do": 105.771734,
+      "pgd_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_STB_009",
+      "pgd_ten": "Sacombank (Cơ sở 9)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Xã Phong Điền",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 9.9984332,
+      "pgd_kinh_do": 105.6663432,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31299"
+    },
+    {
+      "pgd_ma": "PGD_VCB_008",
+      "pgd_ten": "Vietcombank (Cơ sở 8)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Xã Phong Điền",
+      "pgd_sdt": "02923820445",
+      "pgd_vi_do": 9.9983183,
+      "pgd_kinh_do": 105.6664686,
+      "pgd_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31299"
+    },
+    {
+      "pgd_ma": "PGD_AGR_008",
+      "pgd_ten": "Agribank (Cơ sở 8)",
+      "pgd_so_nha": "",
+      "pgd_ten_duong": "Khu vực Phường Ninh Kiều",
+      "pgd_sdt": "02923821985",
+      "pgd_vi_do": 10.0319475,
+      "pgd_kinh_do": 105.786423,
+      "pgd_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31135"
+    },
+    {
+      "pgd_ma": "PGD_STB_010",
+      "pgd_ten": "Sacombank (Cơ sở 10)",
+      "pgd_so_nha": "160",
+      "pgd_ten_duong": "Đường 3 Tháng 2",
+      "pgd_sdt": "02923823879",
+      "pgd_vi_do": 10.0245677,
+      "pgd_kinh_do": 105.7678558,
+      "pgd_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31147"
+    }
+  ],
+  "atms": [
+    {
+      "atm_ma": "ATM_TCB_001",
+      "atm_so_hieu": "TCB-CT-001",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Techcombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0358311,
+      "atm_kinh_do": 105.7893177,
+      "atm_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_BIDV_001",
+      "atm_so_hieu": "BIDV-CT-001",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Bình Thuỷ",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Bình Thuỷ",
+      "atm_vi_do": 10.0784862,
+      "atm_kinh_do": 105.7453061,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31168"
+    },
+    {
+      "atm_ma": "ATM_CTG_001",
+      "atm_so_hieu": "CTG-CT-001",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Cái Khế",
+      "atm_mo_ta": "Trụ ATM VietinBank tại Phường Cái Khế",
+      "atm_vi_do": 10.0486728,
+      "atm_kinh_do": 105.7770335,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_VCB_001",
+      "atm_so_hieu": "VCB-CT-001",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Thới An Đông",
+      "atm_mo_ta": "Trụ ATM Vietcombank tại Phường Thới An Đông",
+      "atm_vi_do": 10.0861157,
+      "atm_kinh_do": 105.7333707,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31174"
+    },
+    {
+      "atm_ma": "ATM_AGR_001",
+      "atm_so_hieu": "AGR-CT-001",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Bình Thuỷ",
+      "atm_mo_ta": "Trụ ATM Agribank tại Phường Bình Thuỷ",
+      "atm_vi_do": 10.0801345,
+      "atm_kinh_do": 105.7421532,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31168"
+    },
+    {
+      "atm_ma": "ATM_CTG_002",
+      "atm_so_hieu": "CTG-CT-002",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM VietinBank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0320383,
+      "atm_kinh_do": 105.7868669,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_CTG_003",
+      "atm_so_hieu": "CTG-CT-003",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM VietinBank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0340152,
+      "atm_kinh_do": 105.7873561,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_TCB_002",
+      "atm_so_hieu": "TCB-CT-002",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Techcombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0385247,
+      "atm_kinh_do": 105.783652,
+      "atm_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_TCB_003",
+      "atm_so_hieu": "TCB-CT-003",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Cái Khế",
+      "atm_mo_ta": "Trụ ATM Techcombank tại Phường Cái Khế",
+      "atm_vi_do": 10.0459995,
+      "atm_kinh_do": 105.7861238,
+      "atm_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_STB_001",
+      "atm_so_hieu": "STB-CT-001",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Trần Văn Khéo",
+      "atm_mo_ta": "Trụ ATM Sacombank tại Phường Cái Khế",
+      "atm_vi_do": 10.04478,
+      "atm_kinh_do": 105.7843958,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_BIDV_002",
+      "atm_so_hieu": "BIDV-CT-002",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0307219,
+      "atm_kinh_do": 105.7871364,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_TCB_004",
+      "atm_so_hieu": "TCB-CT-004",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Techcombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0321082,
+      "atm_kinh_do": 105.787008,
+      "atm_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_TCB_005",
+      "atm_so_hieu": "TCB-CT-005",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Techcombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0350294,
+      "atm_kinh_do": 105.7857033,
+      "atm_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_VCB_002",
+      "atm_so_hieu": "VCB-CT-002",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Vietcombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0341262,
+      "atm_kinh_do": 105.7854493,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_BIDV_003",
+      "atm_so_hieu": "BIDV-CT-003",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0345292,
+      "atm_kinh_do": 105.7850451,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_STB_002",
+      "atm_so_hieu": "STB-CT-002",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Sacombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0253057,
+      "atm_kinh_do": 105.7734357,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_CTG_004",
+      "atm_so_hieu": "CTG-CT-004",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM VietinBank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0366505,
+      "atm_kinh_do": 105.7719251,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_VCB_003",
+      "atm_so_hieu": "VCB-CT-003",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Cái Khế",
+      "atm_mo_ta": "Trụ ATM Vietcombank tại Phường Cái Khế",
+      "atm_vi_do": 10.0500471,
+      "atm_kinh_do": 105.7862515,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_STB_003",
+      "atm_so_hieu": "STB-CT-003",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Sacombank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0337683,
+      "atm_kinh_do": 105.7884311,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_BIDV_004",
+      "atm_so_hieu": "BIDV-CT-004",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Cái Khế",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Cái Khế",
+      "atm_vi_do": 10.0426199,
+      "atm_kinh_do": 105.7907983,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_VCB_004",
+      "atm_so_hieu": "VCB-CT-004",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Tân An",
+      "atm_mo_ta": "ATM Đông Á Bank, Vietcombank",
+      "atm_vi_do": 10.0353334,
+      "atm_kinh_do": 105.7566217,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31147"
+    },
+    {
+      "atm_ma": "ATM_VCB_005",
+      "atm_so_hieu": "VCB-CT-005",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Tân An",
+      "atm_mo_ta": "Trụ ATM Vietcombank tại Phường Tân An",
+      "atm_vi_do": 10.0354,
+      "atm_kinh_do": 105.757,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31147"
+    },
+    {
+      "atm_ma": "ATM_BIDV_005",
+      "atm_so_hieu": "BIDV-CT-005",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Tân An",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Tân An",
+      "atm_vi_do": 10.035,
+      "atm_kinh_do": 105.756,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31147"
+    },
+    {
+      "atm_ma": "ATM_AGR_002",
+      "atm_so_hieu": "AGR-CT-002",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM Agribank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0290338,
+      "atm_kinh_do": 105.7711959,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_STB_004",
+      "atm_so_hieu": "STB-CT-004",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Cái Khế",
+      "atm_mo_ta": "Trụ ATM Sacombank tại Phường Cái Khế",
+      "atm_vi_do": 10.0441492,
+      "atm_kinh_do": 105.7648471,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_BIDV_006",
+      "atm_so_hieu": "BIDV-CT-006",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Ninh Kiều",
+      "atm_vi_do": 10.0344483,
+      "atm_kinh_do": 105.7735723,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_STB_005",
+      "atm_so_hieu": "STB-CT-005",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Nguyễn Văn Linh",
+      "atm_mo_ta": "Trụ ATM Sacombank tại Phường Tân An",
+      "atm_vi_do": 10.0201011,
+      "atm_kinh_do": 105.7671753,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31147"
+    },
+    {
+      "atm_ma": "ATM_VCB_006",
+      "atm_so_hieu": "VCB-CT-006",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường An Bình",
+      "atm_mo_ta": "ATM Vietcombank",
+      "atm_vi_do": 10.0173383,
+      "atm_kinh_do": 105.7385668,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31150"
+    },
+    {
+      "atm_ma": "ATM_CTG_005",
+      "atm_so_hieu": "CTG-CT-005",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường An Bình",
+      "atm_mo_ta": "VietinBank",
+      "atm_vi_do": 10.0172009,
+      "atm_kinh_do": 105.7384327,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31150"
+    },
+    {
+      "atm_ma": "ATM_TCB_006",
+      "atm_so_hieu": "TCB-CT-006",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Techcom bank",
+      "atm_vi_do": 10.0298506,
+      "atm_kinh_do": 105.780554,
+      "atm_trang_thai": 1,
+      "nh_ma": "TCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_AGR_003",
+      "atm_so_hieu": "AGR-CT-003",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Vĩnh Châu",
+      "atm_mo_ta": "Agribank",
+      "atm_vi_do": 9.324035,
+      "atm_kinh_do": 105.9812705,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31783"
+    },
+    {
+      "atm_ma": "ATM_VCB_007",
+      "atm_so_hieu": "VCB-CT-007",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường An Bình",
+      "atm_mo_ta": "Trụ ATM Vietcombank tại Phường An Bình",
+      "atm_vi_do": 10.0200018,
+      "atm_kinh_do": 105.7418952,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31150"
+    },
+    {
+      "atm_ma": "ATM_AGR_004",
+      "atm_so_hieu": "AGR-CT-004",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Agribank",
+      "atm_vi_do": 10.035795,
+      "atm_kinh_do": 105.7873137,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_AGR_005",
+      "atm_so_hieu": "AGR-CT-005",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Agribank",
+      "atm_vi_do": 10.0318024,
+      "atm_kinh_do": 105.7863579,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_AGR_006",
+      "atm_so_hieu": "AGR-CT-006",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Tân An",
+      "atm_mo_ta": "Trụ ATM Agribank tại Phường Tân An",
+      "atm_vi_do": 10.0174186,
+      "atm_kinh_do": 105.7661801,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31147"
+    },
+    {
+      "atm_ma": "ATM_CTG_006",
+      "atm_so_hieu": "CTG-CT-006",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM VietinBank tại Phường Ninh Kiều",
+      "atm_vi_do": 10.022835,
+      "atm_kinh_do": 105.7717862,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_BIDV_007",
+      "atm_so_hieu": "BIDV-CT-007",
+      "atm_so_nha": "",
+      "atm_ten_duong": "Khu vực Phường Ninh Kiều",
+      "atm_mo_ta": "Trụ ATM BIDV tại Phường Ninh Kiều",
+      "atm_vi_do": 10.024345,
+      "atm_kinh_do": 105.7736152,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_VCB_008",
+      "atm_so_hieu": "VCB-CT-008",
+      "atm_so_nha": "Khu II",
+      "atm_ten_duong": "Đường 3 Tháng 2",
+      "atm_mo_ta": "Cụm ATM Cổng A ĐH Cần Thơ - Máy số 01 (Rút/Nạp CDM)",
+      "atm_vi_do": 10.02993,
+      "atm_kinh_do": 105.770615,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_VCB_009",
+      "atm_so_hieu": "VCB-CT-009",
+      "atm_so_nha": "Khu II",
+      "atm_ten_duong": "Đường 3 Tháng 2",
+      "atm_mo_ta": "Cụm ATM Cổng A ĐH Cần Thơ - Máy số 02",
+      "atm_vi_do": 10.02993,
+      "atm_kinh_do": 105.770615,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_VCB_010",
+      "atm_so_hieu": "VCB-CT-010",
+      "atm_so_nha": "Khu II",
+      "atm_ten_duong": "Đường 3 Tháng 2",
+      "atm_mo_ta": "Cụm ATM Cổng A ĐH Cần Thơ - Máy số 03",
+      "atm_vi_do": 10.02993,
+      "atm_kinh_do": 105.770615,
+      "atm_trang_thai": 1,
+      "nh_ma": "VCB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_BIDV_008",
+      "atm_so_hieu": "BIDV-CT-008",
+      "atm_so_nha": "12",
+      "atm_ten_duong": "Đại lộ Hòa Bình",
+      "atm_mo_ta": "Sảnh giao dịch BIDV Chi nhánh Cần Thơ - Máy 01",
+      "atm_vi_do": 10.03418,
+      "atm_kinh_do": 105.78495,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_BIDV_009",
+      "atm_so_hieu": "BIDV-CT-009",
+      "atm_so_nha": "12",
+      "atm_ten_duong": "Đại lộ Hòa Bình",
+      "atm_mo_ta": "Sảnh giao dịch BIDV Chi nhánh Cần Thơ - Máy 02 (CRM)",
+      "atm_vi_do": 10.03418,
+      "atm_kinh_do": 105.78495,
+      "atm_trang_thai": 1,
+      "nh_ma": "BIDV",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_STB_006",
+      "atm_so_hieu": "STB-CT-006",
+      "atm_so_nha": "01",
+      "atm_ten_duong": "Đại lộ Hòa Bình",
+      "atm_mo_ta": "TTTM Sense City Cần Thơ - Cổng chính Máy 01",
+      "atm_vi_do": 10.03462,
+      "atm_kinh_do": 105.78752,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_STB_007",
+      "atm_so_hieu": "STB-CT-007",
+      "atm_so_nha": "01",
+      "atm_ten_duong": "Đại lộ Hòa Bình",
+      "atm_mo_ta": "TTTM Sense City Cần Thơ - Cổng chính Máy 02",
+      "atm_vi_do": 10.03462,
+      "atm_kinh_do": 105.78752,
+      "atm_trang_thai": 1,
+      "nh_ma": "STB",
+      "xp_ma": "31135"
+    },
+    {
+      "atm_ma": "ATM_CTG_007",
+      "atm_so_hieu": "CTG-CT-007",
+      "atm_so_nha": "84",
+      "atm_ten_duong": "Đường Mậu Thân",
+      "atm_mo_ta": "Siêu thị Lotte Mart Cần Thơ - Khu vực sảnh Tầng 1 Máy 01",
+      "atm_vi_do": 10.04391,
+      "atm_kinh_do": 105.76895,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_CTG_008",
+      "atm_so_hieu": "CTG-CT-008",
+      "atm_so_nha": "84",
+      "atm_ten_duong": "Đường Mậu Thân",
+      "atm_mo_ta": "Siêu thị Lotte Mart Cần Thơ - Khu vực sảnh Tầng 1 Máy 02",
+      "atm_vi_do": 10.04391,
+      "atm_kinh_do": 105.76895,
+      "atm_trang_thai": 1,
+      "nh_ma": "CTG",
+      "xp_ma": "31120"
+    },
+    {
+      "atm_ma": "ATM_AGR_007",
+      "atm_so_hieu": "AGR-CT-007",
+      "atm_so_nha": "315",
+      "atm_ten_duong": "Đường Nguyễn Văn Linh",
+      "atm_mo_ta": "Cổng Bệnh viện Đa khoa Trung ương Cần Thơ - Máy 01",
+      "atm_vi_do": 10.02735,
+      "atm_kinh_do": 105.75621,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31147"
+    },
+    {
+      "atm_ma": "ATM_AGR_008",
+      "atm_so_hieu": "AGR-CT-008",
+      "atm_so_nha": "315",
+      "atm_ten_duong": "Đường Nguyễn Văn Linh",
+      "atm_mo_ta": "Cổng Bệnh viện Đa khoa Trung ương Cần Thơ - Máy 02",
+      "atm_vi_do": 10.02735,
+      "atm_kinh_do": 105.75621,
+      "atm_trang_thai": 1,
+      "nh_ma": "AGR",
+      "xp_ma": "31147"
+    }
+  ],
+  "loai_giao_dich": [
+    {
+      "lgd_ma": "RUT_TIEN",
+      "lgd_ten": "Rút tiền mặt",
+      "lgd_mo_ta": "Giao dịch rút tiền mặt ngoại mạng tại máy ATM liên kết"
+    },
+    {
+      "lgd_ma": "CHUYEN_KHOAN",
+      "lgd_ten": "Chuyển khoản liên ngân hàng",
+      "lgd_mo_ta": "Giao dịch chuyển khoản qua số thẻ/số tài khoản tại trụ ATM"
+    },
+    {
+      "lgd_ma": "VAN_TIN",
+      "lgd_ten": "Vấn tin số dư",
+      "lgd_mo_ta": "Kiểm tra số dư khả dụng của tài khoản thẻ trên màn hình ATM"
+    },
+    {
+      "lgd_ma": "IN_SAO_KE",
+      "lgd_ten": "In sao kê giao dịch",
+      "lgd_mo_ta": "In hóa đơn/sao kê các giao dịch gần nhất tại trụ ATM"
+    }
+  ],
+  "chap_nhan_the": [
+    {
+      "nh_chu_quan": "VCB",
+      "nh_phat_hanh": "BIDV",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (VCB chấp nhận thẻ BIDV)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "VCB",
+      "nh_phat_hanh": "AGR",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (VCB chấp nhận thẻ AGR)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "VCB",
+      "nh_phat_hanh": "CTG",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (VCB chấp nhận thẻ CTG)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "VCB",
+      "nh_phat_hanh": "STB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (VCB chấp nhận thẻ STB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "VCB",
+      "nh_phat_hanh": "TCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (VCB chấp nhận thẻ TCB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "BIDV",
+      "nh_phat_hanh": "VCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (BIDV chấp nhận thẻ VCB)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "BIDV",
+      "nh_phat_hanh": "AGR",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (BIDV chấp nhận thẻ AGR)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "BIDV",
+      "nh_phat_hanh": "CTG",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (BIDV chấp nhận thẻ CTG)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "BIDV",
+      "nh_phat_hanh": "STB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (BIDV chấp nhận thẻ STB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "BIDV",
+      "nh_phat_hanh": "TCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (BIDV chấp nhận thẻ TCB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 5500,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "AGR",
+      "nh_phat_hanh": "VCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (AGR chấp nhận thẻ VCB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 6600,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "AGR",
+      "nh_phat_hanh": "BIDV",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (AGR chấp nhận thẻ BIDV)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 6600,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "AGR",
+      "nh_phat_hanh": "CTG",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (AGR chấp nhận thẻ CTG)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 6600,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "AGR",
+      "nh_phat_hanh": "STB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (AGR chấp nhận thẻ STB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 6600,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "AGR",
+      "nh_phat_hanh": "TCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (AGR chấp nhận thẻ TCB)",
+      "fees": {
+        "RUT_TIEN": 3300,
+        "CHUYEN_KHOAN": 6600,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 1100
+      }
+    },
+    {
+      "nh_chu_quan": "CTG",
+      "nh_phat_hanh": "VCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (CTG chấp nhận thẻ VCB)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 4400,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "CTG",
+      "nh_phat_hanh": "BIDV",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (CTG chấp nhận thẻ BIDV)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 4400,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "CTG",
+      "nh_phat_hanh": "AGR",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (CTG chấp nhận thẻ AGR)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 4400,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "CTG",
+      "nh_phat_hanh": "STB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (CTG chấp nhận thẻ STB)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 4400,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "CTG",
+      "nh_phat_hanh": "TCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (CTG chấp nhận thẻ TCB)",
+      "fees": {
+        "RUT_TIEN": 2200,
+        "CHUYEN_KHOAN": 4400,
+        "VAN_TIN": 550,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "STB",
+      "nh_phat_hanh": "VCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (STB chấp nhận thẻ VCB)",
+      "fees": {
+        "RUT_TIEN": 3000,
+        "CHUYEN_KHOAN": 5000,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1000
+      }
+    },
+    {
+      "nh_chu_quan": "STB",
+      "nh_phat_hanh": "BIDV",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (STB chấp nhận thẻ BIDV)",
+      "fees": {
+        "RUT_TIEN": 3000,
+        "CHUYEN_KHOAN": 5000,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1000
+      }
+    },
+    {
+      "nh_chu_quan": "STB",
+      "nh_phat_hanh": "AGR",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (STB chấp nhận thẻ AGR)",
+      "fees": {
+        "RUT_TIEN": 3000,
+        "CHUYEN_KHOAN": 5000,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1000
+      }
+    },
+    {
+      "nh_chu_quan": "STB",
+      "nh_phat_hanh": "CTG",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (STB chấp nhận thẻ CTG)",
+      "fees": {
+        "RUT_TIEN": 3000,
+        "CHUYEN_KHOAN": 5000,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1000
+      }
+    },
+    {
+      "nh_chu_quan": "STB",
+      "nh_phat_hanh": "TCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (STB chấp nhận thẻ TCB)",
+      "fees": {
+        "RUT_TIEN": 3000,
+        "CHUYEN_KHOAN": 5000,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 1000
+      }
+    },
+    {
+      "nh_chu_quan": "TCB",
+      "nh_phat_hanh": "VCB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (TCB chấp nhận thẻ VCB)",
+      "fees": {
+        "RUT_TIEN": 0,
+        "CHUYEN_KHOAN": 0,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "TCB",
+      "nh_phat_hanh": "BIDV",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (TCB chấp nhận thẻ BIDV)",
+      "fees": {
+        "RUT_TIEN": 0,
+        "CHUYEN_KHOAN": 0,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "TCB",
+      "nh_phat_hanh": "AGR",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (TCB chấp nhận thẻ AGR)",
+      "fees": {
+        "RUT_TIEN": 0,
+        "CHUYEN_KHOAN": 0,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "TCB",
+      "nh_phat_hanh": "CTG",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (TCB chấp nhận thẻ CTG)",
+      "fees": {
+        "RUT_TIEN": 0,
+        "CHUYEN_KHOAN": 0,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    },
+    {
+      "nh_chu_quan": "TCB",
+      "nh_phat_hanh": "STB",
+      "ghi_chu": "Liên minh thẻ nội địa NAPAS (TCB chấp nhận thẻ STB)",
+      "fees": {
+        "RUT_TIEN": 0,
+        "CHUYEN_KHOAN": 0,
+        "VAN_TIN": 0,
+        "IN_SAO_KE": 550
+      }
+    }
+  ]
+}
