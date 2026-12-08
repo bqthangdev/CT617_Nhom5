@@ -50,10 +50,10 @@ class DichVuQuanLyMangLuoiPGDVaATM
             throw new InvalidArgumentException('Vui lòng nhập Tên phòng giao dịch.');
         }
 
-        $dup = PhongGiaoDich::where('NH_Ma', $nhMa)
+        $existing = PhongGiaoDich::where('NH_Ma', $nhMa)
             ->whereRaw('LOWER("PGD_Ten") = ?', [mb_strtolower($tenPGD, 'UTF-8')])
-            ->exists();
-        if ($dup) {
+            ->first();
+        if ($existing && (int) $existing->PGD_TrangThai === 1) {
             throw new InvalidArgumentException('Tên phòng giao dịch đã tồn tại trong cùng Ngân hàng.');
         }
 
@@ -61,6 +61,20 @@ class DichVuQuanLyMangLuoiPGDVaATM
         if ($tenDuong === '') {
             $auto = $this->gisService->autoFillDiaChiTuViTri($viDo, $kinhDo);
             $tenDuong = $auto['tenDuong'] ?: ('Khu vực ' . $xp->XP_Ten);
+        }
+
+        // Nếu trùng tên một PGD đã xóa mềm trước đó (PGD_TrangThai = 0) -> kích hoạt lại và cập nhật thông tin mới
+        if ($existing && (int) $existing->PGD_TrangThai === 0) {
+            $existing->capNhatPGD([
+                'PGD_Ten' => $tenPGD,
+                'PGD_SoNha' => !empty($pgd['soNha']) ? trim((string) $pgd['soNha']) : null,
+                'PGD_TenDuong' => $tenDuong,
+                'PGD_SoDienThoai' => trim((string) ($pgd['soDienThoai'] ?? $nh->NH_SoDienThoai)),
+                'PGD_ViDo' => round($viDo, 7),
+                'PGD_KinhDo' => round($kinhDo, 7),
+                'PGD_TrangThai' => 1,
+            ], $xp);
+            return $existing->fresh(['xaPhuong', 'nganHang']);
         }
 
         $pgdMa = $this->taoMaDinhDanhMoi('PHONG_GIAO_DICH', 'PGD_Ma', 'PGD_' . $nhMa . '_');
@@ -157,10 +171,10 @@ class DichVuQuanLyMangLuoiPGDVaATM
             throw new InvalidArgumentException('Vui lòng nhập Số hiệu trụ ATM.');
         }
 
-        $dup = TruATM::where('NH_Ma', $nhMa)
+        $existing = TruATM::where('NH_Ma', $nhMa)
             ->whereRaw('LOWER("ATM_SoHieu") = ?', [mb_strtolower($soHieu, 'UTF-8')])
-            ->exists();
-        if ($dup) {
+            ->first();
+        if ($existing && (int) $existing->ATM_TrangThai === 1) {
             throw new InvalidArgumentException("Số hiệu trụ ATM '{$soHieu}' đã tồn tại trong Ngân hàng {$nh->NH_TenVietTat}.");
         }
 
@@ -169,6 +183,18 @@ class DichVuQuanLyMangLuoiPGDVaATM
         // Kịch bản phụ UC07.1: nhân bản nhanh vị trí từ trụ ATM mẫu tại cùng địa điểm
         if ($lapLaiViTri && !empty($atm['atmMaMau'])) {
             $mau = TruATM::where('ATM_Ma', $atm['atmMaMau'])->where('NH_Ma', $nhMa)->firstOrFail();
+            if ($existing && (int) $existing->ATM_TrangThai === 0) {
+                $existing->capNhatATM([
+                    'ATM_SoHieu' => $soHieu,
+                    'ATM_SoNha' => $mau->ATM_SoNha,
+                    'ATM_TenDuong' => $mau->ATM_TenDuong,
+                    'ATM_MoTaViTri' => !empty($atm['atmMoTaViTri']) ? trim((string) $atm['atmMoTaViTri']) : $mau->ATM_MoTaViTri,
+                    'ATM_ViDo' => $mau->ATM_ViDo,
+                    'ATM_KinhDo' => $mau->ATM_KinhDo,
+                    'ATM_TrangThai' => 1,
+                ], $mau->xaPhuong);
+                return $existing->fresh(['xaPhuong', 'nganHang']);
+            }
             $copy = $mau->nhanBanViTriCungDiaDiem($atmMa, $soHieu, $atm['atmMoTaViTri'] ?? null);
             return $copy->load(['xaPhuong', 'nganHang']);
         }
@@ -184,6 +210,20 @@ class DichVuQuanLyMangLuoiPGDVaATM
         if ($tenDuong === '') {
             $auto = $this->gisService->autoFillDiaChiTuViTri($viDo, $kinhDo);
             $tenDuong = $auto['tenDuong'] ?: ('Khu vực ' . $xp->XP_Ten);
+        }
+
+        // Nếu trùng số hiệu một trụ ATM đã xóa mềm trước đó (ATM_TrangThai = 0) -> kích hoạt lại và cập nhật thông tin mới
+        if ($existing && (int) $existing->ATM_TrangThai === 0) {
+            $existing->capNhatATM([
+                'ATM_SoHieu' => $soHieu,
+                'ATM_SoNha' => !empty($atm['soNha']) ? trim((string) $atm['soNha']) : null,
+                'ATM_TenDuong' => $tenDuong,
+                'ATM_MoTaViTri' => !empty($atm['atmMoTaViTri']) ? trim((string) $atm['atmMoTaViTri']) : null,
+                'ATM_ViDo' => round($viDo, 7),
+                'ATM_KinhDo' => round($kinhDo, 7),
+                'ATM_TrangThai' => 1,
+            ], $xp);
+            return $existing->fresh(['xaPhuong', 'nganHang']);
         }
 
         $record = TruATM::taoMoiATM([

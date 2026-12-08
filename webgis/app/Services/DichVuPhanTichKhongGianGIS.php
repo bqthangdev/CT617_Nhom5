@@ -45,17 +45,25 @@ class DichVuPhanTichKhongGianGIS
     public function autoFillDiaChiTuViTri(float $viDo, float $kinhDo): array
     {
         $xp = $this->xacDinhXaPhuongTuToaDo($viDo, $kinhDo);
-        if (!$xp) {
-            return [
-                'trongDiaBanCanTho' => false,
-                'thongBao' => 'Tọa độ vừa chọn trên bản đồ nằm ngoài địa bàn TP. Cần Thơ. Vui lòng chấm chọn lại trong ranh giới 103 xã/phường TP. Cần Thơ.',
-                'viDo' => round($viDo, 7),
-                'kinhDo' => round($kinhDo, 7),
-            ];
-        }
-
         $geo = $this->dichVuViTri->reverseGeocode($viDo, $kinhDo);
         $tenDuong = $geo['tenDuong'] !== '' ? $geo['tenDuong'] : '';
+
+        if (!$xp) {
+            $diaChiGoiY = trim((string) ($geo['displayName'] ?? ''));
+            $thongBao = $diaChiGoiY !== ''
+                ? "Vị trí hiện tại ({$diaChiGoiY}) nằm ngoài địa bàn 103 xã/phường TP. Cần Thơ. Vui lòng chấm chọn lại trong ranh giới TP. Cần Thơ."
+                : 'Tọa độ vừa chọn trên bản đồ nằm ngoài địa bàn TP. Cần Thơ. Vui lòng chấm chọn lại trong ranh giới 103 xã/phường TP. Cần Thơ.';
+
+            return [
+                'trongDiaBanCanTho' => false,
+                'thongBao' => $thongBao,
+                'viDo' => round($viDo, 7),
+                'kinhDo' => round($kinhDo, 7),
+                'soNha' => $geo['soNha'] ?? '',
+                'tenDuong' => $tenDuong,
+                'goiYDayDu' => $diaChiGoiY,
+            ];
+        }
 
         return [
             'trongDiaBanCanTho' => true,

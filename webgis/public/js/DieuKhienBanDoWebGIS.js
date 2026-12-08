@@ -11,7 +11,7 @@ class DieuKhienBanDoWebGIS {
         this.layerATM = L.layerGroup();
         this.layerMatDoXP = null;
         this.routingControl = L.layerGroup();
-        this.viTriHienTai = { lat: 10.0342, lng: 105.7876 };
+        this.viTriHienTai = null;
 
         // Các lớp bản đồ bổ trợ trên workspace PUBLIC (Google Maps - không cần API Key)
         this.tileGMap = null;
@@ -20,12 +20,15 @@ class DieuKhienBanDoWebGIS {
         this.radiusLayer = L.layerGroup();
         this.userMarker = null;
         this.pickingUserOrigin = false;
+        this.pendingOriginAction = null;
         this.pickCallback = null;
 
-        // Trạng thái dẫn đường chủ động (UC14: 3 phương tiện + tự động tính lại khi kéo chấm xanh)
+        // Trạng thái dẫn đường chủ động (UC14: 3 phương tiện + nhiều tuyến gợi ý + tự động tính lại khi kéo chấm xanh)
         this.routeMode = 'xe_may';
         this.activeRouteTarget = null;
         this.activeRouteBounds = null;
+        this.activeRoutes = [];
+        this.selectedRouteIndex = 0;
         this._routeReqSeq = 0;
 
         // Trạng thái danh mục & bộ lọc PUBLIC
@@ -110,10 +113,16 @@ class DieuKhienBanDoWebGIS {
 
     khoiTaoBanDoCanTho() {
         const cfg = window.GIS_CONFIG || { lat: 10.0342, lng: 105.7876 };
-        this.viTriHienTai = { lat: cfg.lat || 10.0342, lng: cfg.lng || 105.7876 };
+        const centerLat = cfg.lat || 10.0342;
+        const centerLng = cfg.lng || 105.7876;
 
-        this.leafletMap = L.map('publicMap', { zoomControl: false }).setView([this.viTriHienTai.lat, this.viTriHienTai.lng], 13);
+        this.leafletMap = L.map('publicMap', { zoomControl: false }).setView([centerLat, centerLng], 13);
         L.control.zoom({ position: 'bottomright' }).addTo(this.leafletMap);
+        this.themNutViTriHienTai(this.leafletMap, {
+            id: 'mapLocateBtn',
+            position: 'bottomright',
+            onClick: () => this.layViTriHienTai()
+        });
 
         this.tileGMap = this.taoLopNenChinh();
         this.tileGSat = this.taoLopNenVeTinh();
@@ -126,25 +135,19 @@ class DieuKhienBanDoWebGIS {
         this.layerPGD.addTo(this.leafletMap);
         this.layerATM.addTo(this.leafletMap);
 
-        // Chấm xanh vị trí hiện tại của người dùng (UC13 - kéo thả được)
-        const dotIcon = L.divIcon({ className: 'user-dot-marker', iconSize: [18, 18], iconAnchor: [9, 9] });
-        this.userMarker = L.marker([this.viTriHienTai.lat, this.viTriHienTai.lng], {
-            icon: dotIcon,
-            draggable: true,
-            zIndexOffset: 900
-        }).addTo(this.leafletMap);
-        this.userMarker.bindTooltip('Vị trí của bạn (kéo để đổi)', { direction: 'top', offset: [0, -10] });
-        this.userMarker.on('dragend', (e) => {
-            const p = e.target.getLatLng();
-            this.capNhatToaDoNguoiDung(p.lat, p.lng, false);
-            this.toast('Đã cập nhật vị trí xuất phát');
-        });
-
+        // Không tự tạo chấm xanh mặc định lúc vừa mở trang;
+        // chấm xanh chỉ hiển thị khi user lấy GPS hoặc tự chấm vị trí trên bản đồ (UC13).
         this.leafletMap.on('click', (e) => {
             if (this.pickingUserOrigin) {
+                const pendingAction = this.pendingOriginAction;
+                this.pendingOriginAction = null;
+                this.togglePickUserOrigin(false, { keepPending: true });
                 this.capNhatToaDoNguoiDung(e.latlng.lat, e.latlng.lng, false);
-                this.togglePickUserOrigin(false);
-                this.toast('Đã chọn vị trí xuất phát trên bản đồ');
+                if (typeof pendingAction === 'function') {
+                    pendingAction();
+                } else {
+                    this.toast('Đã chọn vị trí xuất phát trên bản đồ');
+                }
             } else if (this.pickCallback) {
                 this.pickCallback(e.latlng.lat, e.latlng.lng);
             }
@@ -200,37 +203,207 @@ class DieuKhienBanDoWebGIS {
     }
 
     /**
-     * UC13: Định vị GPS tự động qua trình duyệt hoặc giữ chấm xanh tại Cần Thơ để kéo thả.
+     * Nút "Vị trí hiện tại của bạn" kiểu Google Maps dùng chung cho mọi bản đồ trong hệ thống.
+     * - Trên bản đồ công khai: đặt/cập nhật chấm xanh vị trí xuất phát (UC13).
+     * - Trên bản đồ chấm tọa độ (Đăng ký NH, PGD, ATM, Hồ sơ NH): di chuyển ghim tới GPS & tự động điền địa chỉ (UC09).
+     * - Trên bản đồ tổng quan / thống kê / chi tiết: hiển thị chấm xanh GPS và di chuyển khung nhìn tới vị trí hiện tại.
      */
-    layViTriHienTai() {
-        return new Promise((resolve) => {
-            if (!navigator.geolocation) {
-                this.toast('Trình duyệt không hỗ trợ định vị tự động, hãy kéo chấm xanh trên bản đồ');
-                resolve(this.viTriHienTai);
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    const lat = pos.coords.latitude;
-                    const lng = pos.coords.longitude;
-                    if (!this.isInsideCanTho(lat, lng)) {
-                        this.toast('Vị trí GPS hiện ở ngoài TP. Cần Thơ, giữ tâm tại trung tâm Ninh Kiều (bạn có thể kéo chấm xanh)');
-                        this.leafletMap.setView([this.viTriHienTai.lat, this.viTriHienTai.lng], 14);
-                        resolve(this.viTriHienTai);
+    themNutViTriHienTai(targetMap = null, opts = {}) {
+        const mapObj = targetMap || this.leafletMap;
+        if (!mapObj) return;
+        const self = this;
+        const position = opts.position || 'bottomright';
+        const title = opts.title || 'Hiển thị vị trí hiện tại của bạn';
+        const zoomLevel = opts.zoom || 16;
+
+        const LocateControl = L.Control.extend({
+            options: { position },
+            onAdd() {
+                const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-locate');
+                const btn = L.DomUtil.create('a', '', container);
+                if (opts.id) btn.id = opts.id;
+                btn.href = '#';
+                btn.setAttribute('role', 'button');
+                btn.setAttribute('aria-label', title);
+                btn.title = title;
+                btn.innerHTML = `
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="7"/>
+                        <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+                        <line x1="12" y1="2" x2="12" y2="5"/>
+                        <line x1="12" y1="19" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="5" y2="12"/>
+                        <line x1="19" y1="12" x2="22" y2="12"/>
+                    </svg>
+                `;
+
+                L.DomEvent.disableClickPropagation(container);
+                L.DomEvent.disableScrollPropagation(container);
+                L.DomEvent.on(btn, 'click', (e) => {
+                    L.DomEvent.preventDefault(e);
+                    if (typeof opts.onClick === 'function') {
+                        opts.onClick(btn);
                         return;
                     }
-                    this.capNhatToaDoNguoiDung(lat, lng, true);
-                    this.toast('Đã xác định vị trí GPS hiện tại của bạn');
-                    resolve(this.viTriHienTai);
-                },
-                () => {
-                    this.toast('Không thể lấy GPS tự động, bạn có thể kéo chấm xanh hoặc bấm "Chấm bản đồ"');
-                    this.leafletMap.setView([this.viTriHienTai.lat, this.viTriHienTai.lng], 14);
-                    resolve(this.viTriHienTai);
-                },
-                { enableHighAccuracy: true, timeout: 6000 }
-            );
+                    self.dinhViTrenBanDoPhu(mapObj, btn, {
+                        zoom: zoomLevel,
+                        isPicker: Boolean(opts.onLocated),
+                        onLocated: opts.onLocated
+                    });
+                });
+                return container;
+            }
         });
+        new LocateControl().addTo(mapObj);
+    }
+
+    /**
+     * Lấy tọa độ GPS thực tế từ trình duyệt (tự động thử lại chế độ Wi-Fi/mạng nếu GPS chính xác cao bị timeout trên PC).
+     */
+    async layToaDoGpsTrinhDuyet() {
+        if (!navigator.geolocation) {
+            return { ok: false, code: 0, message: 'Trình duyệt hiện tại không hỗ trợ định vị GPS' };
+        }
+        if (window.isSecureContext === false) {
+            return {
+                ok: false,
+                code: 1,
+                message: 'Trình duyệt chặn định vị GPS trên tên miền HTTP không bảo mật (chỉ hỗ trợ HTTPS hoặc http://localhost)'
+            };
+        }
+
+        const requestPos = (options) => new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, options);
+        });
+
+        try {
+            const pos = await requestPos({ enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 });
+            return { ok: true, lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
+        } catch (err1) {
+            // Trên laptop/desktop Windows, enableHighAccuracy=true thường bị TIMEOUT (3) hoặc UNAVAILABLE (2) -> thử lại bằng định vị mạng
+            if (err1 && (err1.code === 2 || err1.code === 3)) {
+                try {
+                    const pos2 = await requestPos({ enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+                    return { ok: true, lat: pos2.coords.latitude, lng: pos2.coords.longitude, accuracy: pos2.coords.accuracy };
+                } catch (err2) {
+                    err1 = err2 || err1;
+                }
+            }
+
+            let msg = 'Không thể lấy vị trí GPS tự động từ trình duyệt';
+            if (err1?.code === 1) {
+                msg = 'Trình duyệt đang chặn quyền Vị trí (Location). Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép';
+            } else if (err1?.code === 2) {
+                msg = 'Thiết bị hiện không xác định được vị trí GPS (hãy kiểm tra dịch vụ Location trên Windows)';
+            } else if (err1?.code === 3) {
+                msg = 'Hết thời gian chờ lấy vị trí GPS từ trình duyệt';
+            }
+            return { ok: false, code: err1?.code || 0, message: msg };
+        }
+    }
+
+    /**
+     * Xin GPS thực tế của trình duyệt cho các bản đồ phụ (đăng ký, form PGD/ATM, hồ sơ, tổng quan, thống kê).
+     */
+    async dinhViTrenBanDoPhu(mapObj, btnEl, opts = {}) {
+        const setLoading = (flag) => {
+            if (btnEl) btnEl.classList.toggle('is-loading', flag);
+        };
+        const hintSuffix = opts.isPicker ? ' — bạn vẫn có thể chạm trực tiếp lên bản đồ để chọn tọa độ' : '';
+
+        setLoading(true);
+        const gps = await this.layToaDoGpsTrinhDuyet();
+        setLoading(false);
+
+        if (!gps.ok) {
+            this.toast(`${gps.message}${hintSuffix}`);
+            return;
+        }
+
+        const { lat, lng } = gps;
+        if (btnEl) btnEl.classList.add('is-located');
+        mapObj.setView([lat, lng], opts.zoom || 16);
+
+        if (typeof opts.onLocated === 'function') {
+            const ok = await opts.onLocated(lat, lng, { fromLocate: true });
+            if (ok !== false) {
+                this.toast('Đã lấy vị trí hiện tại và tự động điền địa chỉ vào biểu mẫu');
+            }
+            return;
+        }
+
+        // Với bản đồ xem tổng quan / thống kê / chi tiết: hiển thị chấm xanh vị trí hiện tại
+        if (!mapObj._locateDotMarker) {
+            const dotIcon = L.divIcon({ className: 'user-dot-marker', iconSize: [18, 18], iconAnchor: [9, 9] });
+            const dot = L.marker([lat, lng], { icon: dotIcon, zIndexOffset: 900 }).addTo(mapObj);
+            dot._isLocateDot = true;
+            dot.bindTooltip('Vị trí hiện tại của bạn', { direction: 'top', offset: [0, -10] });
+            mapObj._locateDotMarker = dot;
+        } else {
+            mapObj._locateDotMarker.setLatLng([lat, lng]);
+            if (!mapObj.hasLayer(mapObj._locateDotMarker)) {
+                mapObj._locateDotMarker.addTo(mapObj);
+            }
+        }
+        const outsideNote = this.isInsideCanTho(lat, lng) ? '' : ' (đang ở ngoài địa bàn TP. Cần Thơ)';
+        this.toast(`Đã định vị vị trí hiện tại của bạn${outsideNote}`);
+    }
+
+    /**
+     * UC13: Định vị GPS thực tế qua trình duyệt; không tự gán tọa độ giả định nếu thất bại hoặc ngoài TP. Cần Thơ.
+     */
+    async layViTriHienTai(opts = {}) {
+        const enablePickOnFail = opts.enablePickOnFail !== false;
+        const locateBtn = document.getElementById('mapLocateBtn');
+        const setLoading = (flag) => {
+            if (locateBtn) locateBtn.classList.toggle('is-loading', flag);
+        };
+
+        setLoading(true);
+        const gps = await this.layToaDoGpsTrinhDuyet();
+        setLoading(false);
+
+        if (!gps.ok) {
+            this.toast(`${gps.message} — hãy chạm vào bản đồ để chọn điểm xuất phát`);
+            if (enablePickOnFail) this.togglePickUserOrigin(true, { silent: true });
+            return null;
+        }
+
+        const { lat, lng } = gps;
+        if (!this.isInsideCanTho(lat, lng)) {
+            this.toast(`Vị trí GPS hiện tại (${lat.toFixed(4)}, ${lng.toFixed(4)}) đang ở ngoài TP. Cần Thơ — hãy chạm vào bản đồ để chọn điểm xuất phát`);
+            if (enablePickOnFail) this.togglePickUserOrigin(true, { silent: true });
+            return null;
+        }
+
+        if (this.pickingUserOrigin) {
+            this.togglePickUserOrigin(false, { keepPending: true });
+        }
+        this.capNhatToaDoNguoiDung(lat, lng, true);
+        this.toast('Đã xác định vị trí GPS hiện tại của bạn');
+        if (!opts.fromEnsure && typeof this.pendingOriginAction === 'function') {
+            const pendingAction = this.pendingOriginAction;
+            this.pendingOriginAction = null;
+            pendingAction();
+        }
+        return this.viTriHienTai;
+    }
+
+    /**
+     * Đảm bảo đã có vị trí xuất phát trước khi tìm bán kính (UC12) hoặc chỉ đường (UC14).
+     * Nếu đã có (từ GPS hoặc user đã chấm) -> dùng ngay; nếu chưa -> xin GPS, thất bại thì chờ user chấm trên map.
+     */
+    async damBaoViTriXuatPhat(onPickedCallback = null) {
+        if (this.viTriHienTai) {
+            return this.viTriHienTai;
+        }
+        this.toast('Đang yêu cầu vị trí hiện tại của bạn...');
+        const pos = await this.layViTriHienTai({ enablePickOnFail: true, fromEnsure: true });
+        if (pos) {
+            return pos;
+        }
+        this.pendingOriginAction = typeof onPickedCallback === 'function' ? onPickedCallback : null;
+        return null;
     }
 
     /**
@@ -251,8 +424,8 @@ class DieuKhienBanDoWebGIS {
     }
 
     /**
-     * UC14: Vẽ đường đa tuyến lộ trình mượt (smoothFactor=0 + bo tròn góc giao + đường chấm nối lòng đường),
-     * căn khung bản đồ tránh bị bảng hai bên che khuất & hiển thị bảng hướng dẫn tiếng Việt.
+     * UC14: Vẽ nhiều tuyến đường gợi ý (kiểu Google Maps: tuyến chọn nổi xanh dương, tuyến phụ xám bấm chọn trực tiếp),
+     * bo mượt góc giao (smoothFactor=0), đường chấm nối lòng đường & bảng hướng dẫn tiếng Việt.
      */
     veTuyenDuongTiengViet(loTrinh, destName = 'Điểm giao dịch', destAddr = '') {
         this.routingControl.clearLayers();
@@ -264,37 +437,142 @@ class DieuKhienBanDoWebGIS {
             this.capNhatNutPhuongTien(loTrinh.phuongTien);
         }
 
-        if (!loTrinh || !loTrinh.geometry) return;
+        if (!loTrinh) return;
 
-        const rawCoords = loTrinh.geometry.coordinates || [];
-        const routeLatLngs = rawCoords
-            .filter((pt) => Array.isArray(pt) && pt.length >= 2)
-            .map((pt) => [Number(pt[1]), Number(pt[0])]);
+        const rawList = (Array.isArray(loTrinh.cacTuyenGoiY) && loTrinh.cacTuyenGoiY.length > 0)
+            ? loTrinh.cacTuyenGoiY
+            : [loTrinh];
 
-        if (routeLatLngs.length < 2) return;
+        const prepared = rawList
+            .map((rt, idx) => {
+                const rawCoords = rt?.geometry?.coordinates || [];
+                const routeLatLngs = rawCoords
+                    .filter((pt) => Array.isArray(pt) && pt.length >= 2)
+                    .map((pt) => [Number(pt[1]), Number(pt[0])]);
+                if (routeLatLngs.length < 2) return null;
+                const isEstimate = Boolean(rt.laUocLuong);
+                const smoothLatLngs = isEstimate ? routeLatLngs : this.lamMuotGocTuyenDuong(routeLatLngs);
+                return {
+                    ...rt,
+                    tuyenIndex: idx,
+                    smoothLatLngs
+                };
+            })
+            .filter(Boolean);
 
-        const mode = loTrinh.phuongTien || this.routeMode || 'xe_may';
-        const isWalking = mode === 'di_bo';
-        const isEstimate = Boolean(loTrinh.laUocLuong);
+        if (!prepared.length) return;
 
-        const smoothLatLngs = isEstimate ? routeLatLngs : this.lamMuotGocTuyenDuong(routeLatLngs);
-        const startPt = Array.isArray(loTrinh.diemXuatPhat)
-            ? [Number(loTrinh.diemXuatPhat[0]), Number(loTrinh.diemXuatPhat[1])]
-            : [this.viTriHienTai.lat, this.viTriHienTai.lng];
-        const destPt = Array.isArray(loTrinh.diemDich)
-            ? [Number(loTrinh.diemDich[0]), Number(loTrinh.diemDich[1])]
-            : (this.activeRouteTarget ? [this.activeRouteTarget.lat, this.activeRouteTarget.lng] : smoothLatLngs[smoothLatLngs.length - 1]);
+        this.activeRoutes = prepared;
+        this.selectedRouteIndex = 0;
+        this.renderCacTuyenDuongTrenBanDo(0, { fitAll: true });
+    }
 
-        const snapStart = smoothLatLngs[0];
-        const snapEnd = smoothLatLngs[smoothLatLngs.length - 1];
+    chonTuyenDuong(idx) {
+        if (!Array.isArray(this.activeRoutes) || idx < 0 || idx >= this.activeRoutes.length) return;
+        if (idx === this.selectedRouteIndex) return;
+        this.selectedRouteIndex = idx;
+        this.renderCacTuyenDuongTrenBanDo(idx, { fitAll: false });
+    }
 
-        // 1. Vẽ đường chấm nối mượt từ vị trí đứng & điểm đích ra lòng đường
-        if (!isEstimate) {
-            this.veDuongChamNoiLongDuong(startPt, snapStart);
-            this.veDuongChamNoiLongDuong(destPt, snapEnd);
+    /**
+     * Tìm điểm đặt nhãn thời gian trên tuyến phụ ở đoạn tách xa tuyến chính nhất để tránh đè nhãn.
+     */
+    timDiemDatNhanTuyen(targetPts, otherRoutesPts) {
+        const n = targetPts.length;
+        if (n < 3) return targetPts[Math.floor(n / 2)];
+        const startIdx = Math.max(1, Math.floor(n * 0.22));
+        const endIdx = Math.min(n - 2, Math.floor(n * 0.78));
+        if (!otherRoutesPts || otherRoutesPts.length === 0) {
+            return targetPts[Math.floor(n / 2)];
         }
 
-        // 2. Vẽ tuyến đường chính (giữ nguyên toàn bộ đỉnh smoothFactor=0, bo tròn đầu & khớp nối)
+        const sampleStep = Math.max(1, Math.floor((endIdx - startIdx) / 18));
+        let bestPt = targetPts[Math.floor(n / 2)];
+        let bestScore = -1;
+
+        for (let i = startIdx; i <= endIdx; i += sampleStep) {
+            const pt = targetPts[i];
+            let minDist = Infinity;
+            for (const otherPts of otherRoutesPts) {
+                const oStep = Math.max(1, Math.floor(otherPts.length / 25));
+                for (let j = 0; j < otherPts.length; j += oStep) {
+                    const d = this.khoangCachMet2Diem(pt, otherPts[j]);
+                    if (d < minDist) minDist = d;
+                }
+            }
+            if (minDist > bestScore) {
+                bestScore = minDist;
+                bestPt = pt;
+            }
+        }
+        return bestPt;
+    }
+
+    renderCacTuyenDuongTrenBanDo(selectedIdx = 0, opts = {}) {
+        this.routingControl.clearLayers();
+        const routes = this.activeRoutes || [];
+        const active = routes[selectedIdx] || routes[0];
+        if (!active) return;
+
+        const mode = active.phuongTien || this.routeMode || 'xe_may';
+        const isWalking = mode === 'di_bo';
+        const isEstimate = Boolean(active.laUocLuong);
+        const hasMulti = routes.length > 1;
+
+        const startPt = Array.isArray(active.diemXuatPhat)
+            ? [Number(active.diemXuatPhat[0]), Number(active.diemXuatPhat[1])]
+            : (this.viTriHienTai ? [this.viTriHienTai.lat, this.viTriHienTai.lng] : active.smoothLatLngs[0]);
+        const destPt = Array.isArray(active.diemDich)
+            ? [Number(active.diemDich[0]), Number(active.diemDich[1])]
+            : (this.activeRouteTarget ? [this.activeRouteTarget.lat, this.activeRouteTarget.lng] : active.smoothLatLngs[active.smoothLatLngs.length - 1]);
+
+        const bounds = L.latLngBounds([startPt, destPt]);
+
+        // 1. Vẽ các tuyến gợi ý phụ (nằm dưới, màu xám viền trắng, click trực tiếp để chuyển tuyến)
+        routes.forEach((rt, idx) => {
+            rt.smoothLatLngs.forEach((pt) => bounds.extend(pt));
+            if (idx === selectedIdx) return;
+
+            const dashOpts = isWalking ? { dashArray: '2, 11' } : {};
+            const casing = L.polyline(rt.smoothLatLngs, {
+                color: '#FFFFFF',
+                weight: 8.5,
+                opacity: 0.92,
+                lineCap: 'round',
+                lineJoin: 'round',
+                smoothFactor: 0,
+                interactive: false,
+                ...dashOpts
+            }).addTo(this.routingControl);
+
+            const altLine = L.polyline(rt.smoothLatLngs, {
+                color: '#94A3B8',
+                weight: 5,
+                opacity: 0.92,
+                lineCap: 'round',
+                lineJoin: 'round',
+                smoothFactor: 0,
+                ...dashOpts
+            }).addTo(this.routingControl);
+
+            altLine.on('click', (e) => {
+                L.DomEvent.stopPropagation(e);
+                this.chonTuyenDuong(idx);
+            });
+            altLine.on('mouseover', () => altLine.setStyle({ color: '#64748B', weight: 5.5 }));
+            altLine.on('mouseout', () => altLine.setStyle({ color: '#94A3B8', weight: 5 }));
+            if (altLine.getElement()) altLine.getElement().style.cursor = 'pointer';
+            void casing;
+        });
+
+        // 2. Vẽ đường chấm nối mượt từ vị trí đứng & điểm đích ra lòng đường cho tuyến đang chọn
+        const smoothLatLngs = active.smoothLatLngs;
+        if (!isEstimate) {
+            this.veDuongChamNoiLongDuong(startPt, smoothLatLngs[0]);
+            this.veDuongChamNoiLongDuong(destPt, smoothLatLngs[smoothLatLngs.length - 1]);
+        }
+
+        // 3. Vẽ tuyến đang chọn nổi trên cùng
         if (isWalking || isEstimate) {
             L.polyline(smoothLatLngs, {
                 color: '#FFFFFF',
@@ -317,11 +595,10 @@ class DieuKhienBanDoWebGIS {
                 dashArray: '2, 11'
             }).addTo(this.routingControl);
         } else {
-            // Viền đổ bóng mờ nhẹ giúp tách tuyến đường khỏi nền bản đồ Google
             L.polyline(smoothLatLngs, {
                 color: '#1D4B86',
-                weight: 10,
-                opacity: 0.18,
+                weight: 10.5,
+                opacity: 0.2,
                 lineCap: 'round',
                 lineJoin: 'round',
                 smoothFactor: 0,
@@ -330,7 +607,7 @@ class DieuKhienBanDoWebGIS {
 
             L.polyline(smoothLatLngs, {
                 color: '#FFFFFF',
-                weight: 8,
+                weight: 8.2,
                 opacity: 0.96,
                 lineCap: 'round',
                 lineJoin: 'round',
@@ -340,12 +617,40 @@ class DieuKhienBanDoWebGIS {
 
             L.polyline(smoothLatLngs, {
                 color: mode === 'o_to' ? '#1D4ED8' : '#2E72C6',
-                weight: 5,
+                weight: 5.2,
                 opacity: 0.98,
                 lineCap: 'round',
                 lineJoin: 'round',
                 smoothFactor: 0
             }).addTo(this.routingControl);
+        }
+
+        // 4. Khi có >= 2 tuyến gợi ý: gắn nhãn thời gian nổi (pill) trên bản đồ để so sánh & click chọn nhanh
+        if (hasMulti) {
+            routes.forEach((rt, idx) => {
+                const isSelected = idx === selectedIdx;
+                const otherPts = routes
+                    .filter((_, j) => j !== idx)
+                    .map((r) => r.smoothLatLngs);
+                const anchorPt = this.timDiemDatNhanTuyen(rt.smoothLatLngs, otherPts);
+                const distLabel = (rt.khoangCachMet || 0) < 1000
+                    ? `${rt.khoangCachMet} m`
+                    : `${Number(rt.khoangCachKm).toFixed(1).replace('.', ',')} km`;
+                const pillIcon = L.divIcon({
+                    className: 'route-pill-icon',
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0],
+                    html: `<div class="route-label-pill ${isSelected ? 'is-active' : 'is-alt'}" title="${this.esc(rt.tenTuyenChinh || '')}">${rt.thoiGianPhut} phút • ${distLabel}</div>`
+                });
+                const pillMarker = L.marker(anchorPt, {
+                    icon: pillIcon,
+                    zIndexOffset: isSelected ? 750 : 650
+                }).addTo(this.routingControl);
+                pillMarker.on('click', (e) => {
+                    L.DomEvent.stopPropagation(e);
+                    this.chonTuyenDuong(idx);
+                });
+            });
         }
 
         // Điểm neo đích gọn gàng
@@ -358,19 +663,18 @@ class DieuKhienBanDoWebGIS {
             interactive: false
         }).addTo(this.routingControl);
 
-        // 3. Căn khung bản đồ thông minh tránh bị bảng bộ lọc (trái) và bảng chỉ đường (phải) che khuất
-        const bounds = L.latLngBounds(smoothLatLngs);
-        bounds.extend(startPt);
-        bounds.extend(destPt);
+        // 5. Căn khung bản đồ tránh bảng 2 bên khi mới tải tuyến
         this.activeRouteBounds = bounds;
-        this.canKhungLoTrinhTranhChe(bounds);
+        if (opts.fitAll) {
+            this.canKhungLoTrinhTranhChe(bounds);
+        }
 
-        // 4. Cập nhật số liệu & danh sách chỉ dẫn tiếng Việt
-        const met = loTrinh.khoangCachMet || 0;
-        document.getElementById('dirTotalDist').textContent = met < 1000 ? `${met} m` : `${loTrinh.khoangCachKm} km`;
-        document.getElementById('dirTotalTime').textContent = `${loTrinh.thoiGianPhut} phút`;
+        // 6. Cập nhật số liệu & danh sách chỉ dẫn tiếng Việt cho tuyến đang chọn (tuyến gợi ý chỉ hiển thị trên bản đồ)
+        const met = active.khoangCachMet || 0;
+        document.getElementById('dirTotalDist').textContent = met < 1000 ? `${met} m` : `${active.khoangCachKm} km`;
+        document.getElementById('dirTotalTime').textContent = `${active.thoiGianPhut} phút`;
 
-        const steps = loTrinh.cacBuocChiDan || [];
+        const steps = active.cacBuocChiDan || [];
         document.getElementById('dirStepsList').innerHTML = steps.map((s, idx) => {
             const isFirst = idx === 0;
             const isLast = idx === steps.length - 1;
@@ -697,6 +1001,7 @@ class DieuKhienBanDoWebGIS {
         if (!mapObj) {
             mapObj = L.map(`${scope}StatsMap`).setView([9.88, 105.77], 9.5);
             this.taoLopNenSang().addTo(mapObj);
+            this.themNutViTriHienTai(mapObj, { position: 'topleft', zoom: 13 });
             this.statsMaps[scope] = mapObj;
         }
         mapObj.invalidateSize();
@@ -942,7 +1247,10 @@ class DieuKhienBanDoWebGIS {
             throw new Error(json.thongBao || 'Phiên đăng nhập đã hết hạn.');
         }
         if (!res.ok || json.thanhCong === false) {
-            throw new Error(json.thongBao || `Lỗi yêu cầu máy chủ (${res.status})`);
+            const err = new Error(json.thongBao || `Lỗi yêu cầu máy chủ (${res.status})`);
+            err.status = res.status;
+            err.payload = json;
+            throw err;
         }
         return json;
     }
@@ -1025,7 +1333,8 @@ class DieuKhienBanDoWebGIS {
 
         setTimeout(() => {
             if (!this.regMap) {
-                this.regMap = L.map('regMap').setView([lat, lng], 14);
+                this.regMap = L.map('regMap', { zoomControl: false }).setView([lat, lng], 14);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.regMap);
                 this.taoLopNenChinh().addTo(this.regMap);
                 this.regMarker = L.marker([lat, lng], { draggable: true }).addTo(this.regMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
@@ -1036,6 +1345,11 @@ class DieuKhienBanDoWebGIS {
                     streetId: 'regStreet',
                     wardId: 'regWard',
                     hintId: 'regGeoHint'
+                });
+                this.themNutViTriHienTai(this.regMap, {
+                    position: 'bottomright',
+                    title: 'Lấy vị trí hiện tại cho trụ sở Ngân hàng',
+                    onLocated: onPick
                 });
                 this.batCheDoChamToaDo(onPick, this.regMap);
                 this.regMarker.on('dragend', (e) => {
@@ -1133,24 +1447,44 @@ class DieuKhienBanDoWebGIS {
 
         try {
             const res = await this.api(`/api/dia-chi/tu-dong?viDo=${lat}&kinhDo=${lng}`);
-            const d = res.duLieu;
+            const d = res.duLieu || {};
             if (cfg.wardId && d.xpMa) {
                 document.getElementById(cfg.wardId).value = d.xpMa;
             }
-            if (cfg.streetId && d.tenDuong) {
-                document.getElementById(cfg.streetId).value = d.tenDuong;
+            if (cfg.streetId) {
+                document.getElementById(cfg.streetId).value = d.tenDuong || '';
             }
-            if (cfg.houseId && d.soNha && !document.getElementById(cfg.houseId).value) {
-                document.getElementById(cfg.houseId).value = d.soNha;
+            if (cfg.houseId) {
+                const houseEl = document.getElementById(cfg.houseId);
+                if (d.soNha) {
+                    houseEl.value = d.soNha;
+                    houseEl.dataset.autoFilled = '1';
+                } else if (houseEl.dataset.autoFilled === '1') {
+                    houseEl.value = '';
+                    delete houseEl.dataset.autoFilled;
+                }
             }
             if (hintEl) {
                 hintEl.innerHTML = `<span class="text-emerald-700 font-medium">✓ Vị trí thuộc: ${this.esc(d.tenDuong ? d.tenDuong + ', ' : '')}${this.esc(d.xpTen)}, TP. Cần Thơ</span>`;
             }
+            return true;
         } catch (err) {
+            const d = err?.payload?.duLieu || null;
+            if (d) {
+                if (cfg.streetId && d.tenDuong) {
+                    document.getElementById(cfg.streetId).value = d.tenDuong;
+                }
+                if (cfg.houseId && d.soNha) {
+                    const houseEl = document.getElementById(cfg.houseId);
+                    houseEl.value = d.soNha;
+                    houseEl.dataset.autoFilled = '1';
+                }
+            }
             if (hintEl) {
                 hintEl.innerHTML = `<span class="text-red-600 font-medium">⚠ ${this.esc(err.message)}</span>`;
             }
             this.toast(err.message);
+            return false;
         }
     }
 
@@ -1310,10 +1644,32 @@ class DieuKhienBanDoWebGIS {
 
     capNhatToaDoNguoiDung(lat, lng, pan = false) {
         this.viTriHienTai = { lat: parseFloat(lat.toFixed(6)), lng: parseFloat(lng.toFixed(6)) };
-        if (this.userMarker) this.userMarker.setLatLng([lat, lng]);
+        if (this.leafletMap) {
+            if (!this.userMarker) {
+                const dotIcon = L.divIcon({ className: 'user-dot-marker', iconSize: [18, 18], iconAnchor: [9, 9] });
+                this.userMarker = L.marker([lat, lng], {
+                    icon: dotIcon,
+                    draggable: true,
+                    zIndexOffset: 900
+                }).addTo(this.leafletMap);
+                this.userMarker.bindTooltip('Vị trí của bạn (kéo để đổi)', { direction: 'top', offset: [0, -10] });
+                this.userMarker.on('dragend', (e) => {
+                    const p = e.target.getLatLng();
+                    this.capNhatToaDoNguoiDung(p.lat, p.lng, false);
+                    this.toast('Đã cập nhật vị trí xuất phát');
+                });
+            } else {
+                this.userMarker.setLatLng([lat, lng]);
+                if (!this.leafletMap.hasLayer(this.userMarker)) {
+                    this.userMarker.addTo(this.leafletMap);
+                }
+            }
+        }
         const lbl = document.getElementById('userPosCoordLabel');
-        if (lbl) lbl.textContent = 'Đã cập nhật điểm xuất phát (kéo chấm xanh để đổi)';
-        if (pan && !this.activeRouteTarget) this.leafletMap.setView([lat, lng], 15);
+        if (lbl) lbl.textContent = 'Đã đặt điểm xuất phát (kéo chấm xanh để đổi)';
+        const locateBtn = document.getElementById('mapLocateBtn');
+        if (locateBtn) locateBtn.classList.add('is-located');
+        if (pan && !this.activeRouteTarget && this.leafletMap) this.leafletMap.setView([lat, lng], 15);
 
         // Tự động tính lại lộ trình nếu đang mở bảng chỉ đường
         const dirPanel = document.getElementById('directionsPanel');
@@ -1323,10 +1679,14 @@ class DieuKhienBanDoWebGIS {
         }
     }
 
-    togglePickUserOrigin(force = null) {
+    togglePickUserOrigin(force = null, opts = {}) {
         this.pickingUserOrigin = force !== null ? force : !this.pickingUserOrigin;
+        if (!this.pickingUserOrigin && !opts.keepPending) {
+            this.pendingOriginAction = null;
+        }
         const btn = document.getElementById('btnPickUserOrigin');
-        document.getElementById('publicMap').style.cursor = this.pickingUserOrigin ? 'crosshair' : '';
+        const mapEl = document.getElementById('publicMap');
+        if (mapEl) mapEl.style.cursor = this.pickingUserOrigin ? 'crosshair' : '';
         if (btn) {
             btn.classList.toggle('bg-primary-600', this.pickingUserOrigin);
             btn.classList.toggle('hover:bg-primary-700', this.pickingUserOrigin);
@@ -1339,8 +1699,8 @@ class DieuKhienBanDoWebGIS {
             btn.classList.toggle('text-slate-700', !this.pickingUserOrigin);
             btn.classList.toggle('border-slate-300/90', !this.pickingUserOrigin);
         }
-        if (this.pickingUserOrigin) {
-            this.toast('Chạm vào vị trí bất kỳ trên bản đồ để đặt điểm đứng của bạn');
+        if (this.pickingUserOrigin && !opts.silent) {
+            this.toast('Chạm vào vị trí bất kỳ trên bản đồ để đặt điểm xuất phát của bạn');
         }
     }
 
@@ -1377,7 +1737,10 @@ class DieuKhienBanDoWebGIS {
             return;
         }
 
-        const { lat, lng } = this.viTriHienTai;
+        const origin = await this.damBaoViTriXuatPhat(() => this.runNearbySearch());
+        if (!origin) return;
+
+        const { lat, lng } = origin;
         let url = `/api/tim-kiem/ban-kinh?lat=${lat}&lng=${lng}&rKm=${rKm}`;
 
         if (this.searchMode === 'BANK') {
@@ -1477,6 +1840,10 @@ class DieuKhienBanDoWebGIS {
 
     async showDirections(destLat, destLng, destName, destAddr, opts = {}) {
         if (!opts.silentOpen && this.leafletMap) this.leafletMap.closePopup();
+
+        const origin = await this.damBaoViTriXuatPhat(() => this.showDirections(destLat, destLng, destName, destAddr, opts));
+        if (!origin) return;
+
         this.activeRouteTarget = {
             lat: Number(destLat),
             lng: Number(destLng),
@@ -1493,7 +1860,7 @@ class DieuKhienBanDoWebGIS {
         document.getElementById('directionsPanel').classList.remove('hidden');
 
         try {
-            const { lat, lng } = this.viTriHienTai;
+            const { lat, lng } = origin;
             const qs = new URLSearchParams({
                 tuLat: String(lat),
                 tuLng: String(lng),
@@ -1515,6 +1882,8 @@ class DieuKhienBanDoWebGIS {
         this._routeReqSeq++;
         this.activeRouteTarget = null;
         this.activeRouteBounds = null;
+        this.activeRoutes = [];
+        this.selectedRouteIndex = 0;
         this.routingControl.clearLayers();
         document.getElementById('directionsPanel').classList.add('hidden');
     }
@@ -1634,10 +2003,12 @@ class DieuKhienBanDoWebGIS {
         const nh = this.phien.nganHang;
         setTimeout(() => {
             if (!this.bankPgdMap) {
-                this.bankPgdMap = L.map('bankPgdOverviewMap').setView([nh.viDo || 10.0342, nh.kinhDo || 105.7876], 12);
+                this.bankPgdMap = L.map('bankPgdOverviewMap', { zoomControl: false }).setView([nh.viDo || 10.0342, nh.kinhDo || 105.7876], 12);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.bankPgdMap);
+                this.themNutViTriHienTai(this.bankPgdMap, { position: 'bottomright', zoom: 15 });
                 this.taoLopNenChinh().addTo(this.bankPgdMap);
             } else {
-                this.bankPgdMap.eachLayer((l) => { if (l instanceof L.Marker) this.bankPgdMap.removeLayer(l); });
+                this.bankPgdMap.eachLayer((l) => { if (l instanceof L.Marker && !l._isLocateDot) this.bankPgdMap.removeLayer(l); });
             }
             const icon = this.taoDivIconNganHang('PGD', this.bankByCode[nh.nhMa] || nh, nh.iconPGD, 1);
             const bounds = [];
@@ -1677,7 +2048,8 @@ class DieuKhienBanDoWebGIS {
 
         setTimeout(() => {
             if (!this.pgdFormMap) {
-                this.pgdFormMap = L.map('pgdFormMap').setView([lat, lng], 15);
+                this.pgdFormMap = L.map('pgdFormMap', { zoomControl: false }).setView([lat, lng], 15);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.pgdFormMap);
                 this.taoLopNenChinh().addTo(this.pgdFormMap);
                 this.pgdFormMarker = L.marker([lat, lng], { draggable: true }).addTo(this.pgdFormMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
@@ -1688,6 +2060,11 @@ class DieuKhienBanDoWebGIS {
                     streetId: 'pgdFormStreet',
                     wardId: 'pgdFormWard',
                     hintId: 'pgdGeoHint'
+                });
+                this.themNutViTriHienTai(this.pgdFormMap, {
+                    position: 'bottomright',
+                    title: 'Lấy vị trí hiện tại cho Phòng giao dịch',
+                    onLocated: onPick
                 });
                 this.batCheDoChamToaDo(onPick, this.pgdFormMap);
                 this.pgdFormMarker.on('dragend', (e) => onPick(e.target.getLatLng().lat, e.target.getLatLng().lng));
@@ -1801,10 +2178,12 @@ class DieuKhienBanDoWebGIS {
         const nh = this.phien.nganHang;
         setTimeout(() => {
             if (!this.bankAtmMap) {
-                this.bankAtmMap = L.map('bankAtmOverviewMap').setView([nh.viDo || 10.0342, nh.kinhDo || 105.7876], 12);
+                this.bankAtmMap = L.map('bankAtmOverviewMap', { zoomControl: false }).setView([nh.viDo || 10.0342, nh.kinhDo || 105.7876], 12);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.bankAtmMap);
+                this.themNutViTriHienTai(this.bankAtmMap, { position: 'bottomright', zoom: 15 });
                 this.taoLopNenChinh().addTo(this.bankAtmMap);
             } else {
-                this.bankAtmMap.eachLayer((l) => { if (l instanceof L.Marker) this.bankAtmMap.removeLayer(l); });
+                this.bankAtmMap.eachLayer((l) => { if (l instanceof L.Marker && !l._isLocateDot) this.bankAtmMap.removeLayer(l); });
             }
 
             const groups = {};
@@ -1865,7 +2244,8 @@ class DieuKhienBanDoWebGIS {
 
         setTimeout(() => {
             if (!this.atmFormMap) {
-                this.atmFormMap = L.map('atmFormMap').setView([lat, lng], 15);
+                this.atmFormMap = L.map('atmFormMap', { zoomControl: false }).setView([lat, lng], 15);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.atmFormMap);
                 this.taoLopNenChinh().addTo(this.atmFormMap);
                 this.atmFormMarker = L.marker([lat, lng], { draggable: true }).addTo(this.atmFormMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
@@ -1876,6 +2256,11 @@ class DieuKhienBanDoWebGIS {
                     streetId: 'atmFormStreet',
                     wardId: 'atmFormWard',
                     hintId: 'atmGeoHint'
+                });
+                this.themNutViTriHienTai(this.atmFormMap, {
+                    position: 'bottomright',
+                    title: 'Lấy vị trí hiện tại cho Trụ ATM',
+                    onLocated: onPick
                 });
                 this.batCheDoChamToaDo(onPick, this.atmFormMap);
                 this.atmFormMarker.on('dragend', (e) => onPick(e.target.getLatLng().lat, e.target.getLatLng().lng));
@@ -2133,7 +2518,8 @@ class DieuKhienBanDoWebGIS {
 
         setTimeout(() => {
             if (!this.bankInfoMap) {
-                this.bankInfoMap = L.map('bankInfoMap').setView([nh.viDo, nh.kinhDo], 15);
+                this.bankInfoMap = L.map('bankInfoMap', { zoomControl: false }).setView([nh.viDo, nh.kinhDo], 15);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.bankInfoMap);
                 this.taoLopNenChinh().addTo(this.bankInfoMap);
                 this.bankInfoMarker = L.marker([nh.viDo, nh.kinhDo], { draggable: true }).addTo(this.bankInfoMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
@@ -2143,6 +2529,11 @@ class DieuKhienBanDoWebGIS {
                     houseId: 'infoHouse',
                     streetId: 'infoStreet',
                     wardId: 'infoWard'
+                });
+                this.themNutViTriHienTai(this.bankInfoMap, {
+                    position: 'bottomright',
+                    title: 'Lấy vị trí hiện tại cho trụ sở Ngân hàng',
+                    onLocated: onPick
                 });
                 this.batCheDoChamToaDo(onPick, this.bankInfoMap);
                 this.bankInfoMarker.on('dragend', (e) => onPick(e.target.getLatLng().lat, e.target.getLatLng().lng));
@@ -2317,7 +2708,9 @@ class DieuKhienBanDoWebGIS {
         setTimeout(() => {
             const pinIcon = this.taoDivIconNganHang('PGD', b, b.iconPGD, 1);
             if (!this.adminDetailMap) {
-                this.adminDetailMap = L.map('adminBankDetailMap').setView([b.viDo, b.kinhDo], 15);
+                this.adminDetailMap = L.map('adminBankDetailMap', { zoomControl: false }).setView([b.viDo, b.kinhDo], 15);
+                L.control.zoom({ position: 'bottomright' }).addTo(this.adminDetailMap);
+                this.themNutViTriHienTai(this.adminDetailMap, { position: 'bottomright', zoom: 15 });
                 this.taoLopNenChinh().addTo(this.adminDetailMap);
                 this.adminDetailMarker = L.marker([b.viDo, b.kinhDo], { icon: pinIcon }).addTo(this.adminDetailMap);
             } else {

@@ -54,6 +54,32 @@ body {
     background-color: #F0F6FC !important;
     color: #255FA8 !important;
 }
+.leaflet-bottom .leaflet-control-locate {
+    margin-bottom: 8px !important;
+}
+.leaflet-top .leaflet-control-locate {
+    margin-top: 8px !important;
+}
+.leaflet-control-locate a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #334155 !important;
+    border-bottom: none !important;
+    cursor: pointer;
+}
+.leaflet-control-locate a.is-located {
+    color: #2E72C6 !important;
+}
+.leaflet-control-locate a.is-loading svg {
+    animation: locatePulse 1s ease-in-out infinite;
+    color: #2E72C6;
+}
+@keyframes locatePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.9); }
+}
 .leaflet-control-attribution {
     background: rgba(255, 255, 255, 0.85) !important;
     backdrop-filter: blur(4px);
@@ -99,6 +125,45 @@ body {
 .choropleth-map .leaflet-popup-close-button:hover {
     color: #0F172A !important;
     background: #E2E8F0 !important;
+}
+
+/* Nhãn thời gian nổi trên các tuyến đường gợi ý (UC14 - kiểu Google Maps) */
+.route-pill-icon {
+    background: transparent !important;
+    border: none !important;
+}
+.route-label-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    font-variant-numeric: tabular-nums;
+}
+.route-label-pill.is-active {
+    background: #2E72C6;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(29, 75, 134, 0.35);
+}
+.route-label-pill.is-alt {
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #94A3B8;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+.route-label-pill.is-alt:hover {
+    background: #F0F6FC;
+    color: #1D4B86;
+    border-color: #2E72C6;
+    transform: translate(-50%, -50%) scale(1.06);
 }
 
 /* Chấm xanh vị trí người dùng (UC13) */

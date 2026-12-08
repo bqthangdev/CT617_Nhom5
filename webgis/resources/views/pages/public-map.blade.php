@@ -88,7 +88,7 @@
                             Chấm bản đồ
                         </button>
                     </div>
-                    <p id="userPosCoordLabel" class="text-[11px] text-slate-500 text-center">Kéo chấm xanh trên bản đồ để đổi điểm xuất phát</p>
+                    <p id="userPosCoordLabel" class="text-[11px] text-slate-500 text-center">Chưa chọn vị trí — bấm "Vị trí GPS" hoặc "Chấm bản đồ"</p>
                 </div>
 
                 <!-- 3 chế độ tìm kiếm bán kính -->
@@ -196,7 +196,7 @@
             </div>
         </div>
 
-        <div class="px-4 py-3 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-3">
+        <div class="px-4 py-3 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-3 shrink-0">
             <div class="bg-white rounded-xl border border-slate-200/90 px-3 py-2">
                 <span class="text-[10.5px] font-medium text-slate-500 block">Tổng quãng đường</span>
                 <span id="dirTotalDist" class="text-sm font-bold text-slate-900 tabular-nums">0 km</span>

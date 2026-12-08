@@ -97,10 +97,20 @@ class DichVuDanDuongTiengViet
                 'geometries' => 'geojson',
                 'overview' => 'full',
                 'steps' => 'true',
+                'alternatives' => 'true',
                 'language' => $this->ngonNguMacDinh,
             ]);
-            if ($res->successful() && !empty($res->json('routes.0'))) {
-                return $this->chuanHoaLoTrinhOsrm($res->json('routes.0'), 'mapbox', $tuLat, $tuLng, $denLat, $denLng, $mode);
+            $rawRoutes = $res->json('routes');
+            if ($res->successful() && is_array($rawRoutes) && !empty($rawRoutes)) {
+                $normalized = [];
+                foreach (array_slice($rawRoutes, 0, 3) as $rt) {
+                    if (is_array($rt)) {
+                        $normalized[] = $this->chuanHoaLoTrinhOsrm($rt, 'mapbox', $tuLat, $tuLng, $denLat, $denLng, $mode);
+                    }
+                }
+                if (!empty($normalized)) {
+                    return $this->dongGoiNhieuTuyen($normalized);
+                }
             }
         } catch (Throwable $e) {
             // Tiếp tục sang động cơ kế tiếp
@@ -123,6 +133,7 @@ class DichVuDanDuongTiengViet
                 ['lat' => $denLat, 'lon' => $denLng, 'type' => 'break', 'search_cutoff' => 2500],
             ],
             'costing' => $costing,
+            'alternates' => 2,
             'language' => 'vi-VN',
             'directions_options' => [
                 'units' => 'kilometers',
@@ -140,7 +151,7 @@ class DichVuDanDuongTiengViet
         }
 
         try {
-            $res = Http::timeout(8)
+            $res = Http::timeout(10)
                 ->withHeaders([
                     'User-Agent' => 'CT617-WebGIS-CanTho/1.0',
                     'Accept' => 'application/json',
@@ -149,7 +160,19 @@ class DichVuDanDuongTiengViet
 
             $leg = $res->json('trip.legs.0');
             if ($res->successful() && is_array($leg) && !empty($leg['shape'])) {
-                return $this->chuanHoaLoTrinhValhalla($leg, $tuLat, $tuLng, $denLat, $denLng, $mode);
+                $normalized = [
+                    $this->chuanHoaLoTrinhValhalla($leg, $tuLat, $tuLng, $denLat, $denLng, $mode),
+                ];
+                $alternates = $res->json('alternates');
+                if (is_array($alternates)) {
+                    foreach (array_slice($alternates, 0, 2) as $alt) {
+                        $altLeg = $alt['trip']['legs'][0] ?? null;
+                        if (is_array($altLeg) && !empty($altLeg['shape'])) {
+                            $normalized[] = $this->chuanHoaLoTrinhValhalla($altLeg, $tuLat, $tuLng, $denLat, $denLng, $mode);
+                        }
+                    }
+                }
+                return $this->dongGoiNhieuTuyen($normalized);
             }
         } catch (Throwable $e) {
             // Chuyển sang dự phòng OSRM
@@ -189,20 +212,30 @@ class DichVuDanDuongTiengViet
                         'overview' => 'full',
                         'geometries' => 'geojson',
                         'steps' => 'true',
+                        'alternatives' => '3',
                         'continue_straight' => 'default',
                     ]);
 
-                if ($res->successful() && $res->json('code') === 'Ok' && !empty($res->json('routes.0'))) {
-                    return $this->chuanHoaLoTrinhOsrm(
-                        $res->json('routes.0'),
-                        $cand['source'],
-                        $tuLat,
-                        $tuLng,
-                        $denLat,
-                        $denLng,
-                        $mode,
-                        $cand['nativeMode']
-                    );
+                $rawRoutes = $res->json('routes');
+                if ($res->successful() && $res->json('code') === 'Ok' && is_array($rawRoutes) && !empty($rawRoutes)) {
+                    $normalized = [];
+                    foreach (array_slice($rawRoutes, 0, 3) as $rt) {
+                        if (is_array($rt)) {
+                            $normalized[] = $this->chuanHoaLoTrinhOsrm(
+                                $rt,
+                                $cand['source'],
+                                $tuLat,
+                                $tuLng,
+                                $denLat,
+                                $denLng,
+                                $mode,
+                                $cand['nativeMode']
+                            );
+                        }
+                    }
+                    if (!empty($normalized)) {
+                        return $this->dongGoiNhieuTuyen($normalized);
+                    }
                 }
             } catch (Throwable $e) {
                 continue;
@@ -399,7 +432,7 @@ class DichVuDanDuongTiengViet
         $phut = max(1, (int) ceil($durationSec / 60));
         $tenPT = $this->tenHienThiPhuongTien($mode);
 
-        return [
+        $fallbackRoute = [
             'nguon' => 'fallback',
             'phuongTien' => $mode,
             'tenPhuongTien' => $tenPT,
@@ -442,6 +475,187 @@ class DichVuDanDuongTiengViet
                 mb_strtolower($tenPT, 'UTF-8')
             ),
         ];
+
+        return $this->dongGoiNhieuTuyen([$fallbackRoute]);
+    }
+
+    /**
+     * Lọc trùng, sắp xếp theo thời gian di chuyển tăng dần, gắn tên tuyến đường đặc trưng & nhãn gợi ý (kiểu Google Maps).
+     * Giữ nguyên mọi trường của tuyến nhanh nhất ở cấp root để tương thích ngược tuyệt đối.
+     */
+    private function dongGoiNhieuTuyen(array $routes): array
+    {
+        // 1. Sắp xếp theo thời gian tăng dần, sau đó khoảng cách tăng dần
+        usort($routes, function (array $a, array $b): int {
+            $cmpTime = ($a['thoiGianGiay'] ?? 0) <=> ($b['thoiGianGiay'] ?? 0);
+            if ($cmpTime !== 0) {
+                return $cmpTime;
+            }
+            return ($a['khoangCachMet'] ?? 0) <=> ($b['khoangCachMet'] ?? 0);
+        });
+
+        // 2. Lọc bỏ các tuyến trùng lặp hoặc đi vòng vô nghĩa so với tuyến chính (nhanh nhất)
+        $unique = [];
+        $baseDist = max(1, (int) ($routes[0]['khoangCachMet'] ?? 1));
+        $baseTime = max(1, (int) ($routes[0]['thoiGianGiay'] ?? 1));
+
+        foreach ($routes as $rawIdx => $rt) {
+            $coords = $rt['geometry']['coordinates'] ?? [];
+            $altDist = (int) ($rt['khoangCachMet'] ?? 0);
+            $altTime = (int) ($rt['thoiGianGiay'] ?? 0);
+
+            if ($rawIdx > 0) {
+                // Nếu tuyến chính quá ngắn (< 400 m) thì không cần gợi ý tuyến vòng
+                if ($baseDist < 400) {
+                    continue;
+                }
+                // Loại tuyến đi vòng quá xa (> 135% quãng đường tuyến chính)
+                if ($altDist > $baseDist * 1.35) {
+                    continue;
+                }
+                // Loại tuyến chậm hơn quá nhiều (> 135% thời gian và chậm >= 3 phút, hoặc chậm >= 10 phút)
+                $diffSec = $altTime - $baseTime;
+                if (($altTime > $baseTime * 1.35 && $diffSec >= 180) || $diffSec >= 600) {
+                    continue;
+                }
+                // Loại tuyến gần như trùng đường với một tuyến đã giữ lại (>= 85% điểm nằm trong hành lang 45 m)
+                $isTooSimilar = false;
+                foreach ($unique as $kept) {
+                    if ($this->tyLeTrungLapHinhHoc($coords, $kept['geometry']['coordinates'] ?? []) >= 0.85) {
+                        $isTooSimilar = true;
+                        break;
+                    }
+                }
+                if ($isTooSimilar) {
+                    continue;
+                }
+            }
+
+            $unique[] = $rt;
+            if (count($unique) >= 3) {
+                break;
+            }
+        }
+
+        // 3. Thống kê tên đường theo độ dài để đặt tên tuyến dễ phân biệt ("Qua Đường 30/4", ...)
+        $streetMaps = [];
+        foreach ($unique as $idx => $rt) {
+            $streetMaps[$idx] = $this->thongKeDuongTheoDoDai($rt['cacBuocChiDan'] ?? []);
+        }
+
+        $primaryStreets = array_keys($streetMaps[0] ?? []);
+        $primaryTopStreet = $primaryStreets[0] ?? '';
+
+        $minDist = min(array_map(fn (array $r) => (int) ($r['khoangCachMet'] ?? PHP_INT_MAX), $unique));
+        $baseMinutes = (int) ($unique[0]['thoiGianPhut'] ?? 1);
+
+        $finalList = [];
+        foreach ($unique as $idx => $rt) {
+            $streets = $streetMaps[$idx] ?? [];
+            $tenDuongChinh = $this->chonTenTuyenDacTrung($streets, $idx === 0 ? '' : $primaryTopStreet, $idx);
+
+            $nhanGoiY = 'Tuyến thay thế';
+            if ($idx === 0) {
+                $nhanGoiY = 'Nhanh nhất';
+            } elseif ((int) ($rt['khoangCachMet'] ?? 0) === $minDist && $minDist < (int) ($unique[0]['khoangCachMet'] ?? 0)) {
+                $nhanGoiY = 'Ngắn nhất';
+            } else {
+                $diffMin = (int) ($rt['thoiGianPhut'] ?? 1) - $baseMinutes;
+                if ($diffMin > 0) {
+                    $nhanGoiY = '+' . $diffMin . ' phút';
+                } elseif ($diffMin === 0) {
+                    $nhanGoiY = 'Cùng thời gian';
+                }
+            }
+
+            $rt['tuyenIndex'] = $idx;
+            $rt['tenTuyenChinh'] = $tenDuongChinh;
+            $rt['nhanGoiY'] = $nhanGoiY;
+            $finalList[] = $rt;
+        }
+
+        $primary = $finalList[0];
+        $primary['soLuongTuyen'] = count($finalList);
+        $primary['cacTuyenGoiY'] = $finalList;
+
+        return $primary;
+    }
+
+    /**
+     * Ước lượng tỷ lệ trùng lặp hình học (0..1) giữa tuyến ứng viên và tuyến đã chọn (ngưỡng hành lang 45 m).
+     */
+    private function tyLeTrungLapHinhHoc(array $coordsA, array $coordsB, float $thresholdMeters = 45.0): float
+    {
+        $nA = count($coordsA);
+        $nB = count($coordsB);
+        if ($nA < 2 || $nB < 2) {
+            return 1.0;
+        }
+
+        $samples = 20;
+        $stepB = max(1, (int) floor($nB / 60));
+        $matched = 0;
+
+        for ($i = 0; $i < $samples; $i++) {
+            $idxA = (int) floor(($i + 0.5) * $nA / $samples);
+            $idxA = min($nA - 1, max(0, $idxA));
+            $aLng = (float) ($coordsA[$idxA][0] ?? 0);
+            $aLat = (float) ($coordsA[$idxA][1] ?? 0);
+
+            $minMet = PHP_FLOAT_MAX;
+            for ($j = 0; $j < $nB; $j += $stepB) {
+                $bLng = (float) ($coordsB[$j][0] ?? 0);
+                $bLat = (float) ($coordsB[$j][1] ?? 0);
+                $dy = ($bLat - $aLat) * 111320.0;
+                $dx = ($bLng - $aLng) * 111320.0 * cos(deg2rad(($aLat + $bLat) * 0.5));
+                $dist = hypot($dx, $dy);
+                if ($dist < $minMet) {
+                    $minMet = $dist;
+                    if ($minMet <= $thresholdMeters) {
+                        break;
+                    }
+                }
+            }
+            if ($minMet <= $thresholdMeters) {
+                $matched++;
+            }
+        }
+
+        return $matched / $samples;
+    }
+
+    private function thongKeDuongTheoDoDai(array $steps): array
+    {
+        $totals = [];
+        foreach ($steps as $s) {
+            $rawName = trim((string) ($s['tenDuong'] ?? ''));
+            if ($rawName === '') {
+                continue;
+            }
+            $name = trim(explode(',', $rawName)[0]);
+            if ($name === '') {
+                continue;
+            }
+            $totals[$name] = ($totals[$name] ?? 0) + max(1, (int) ($s['khoangCachMet'] ?? 0));
+        }
+        arsort($totals);
+        return $totals;
+    }
+
+    private function chonTenTuyenDacTrung(array $streets, string $avoidPrimaryStreet, int $idx): string
+    {
+        $names = array_keys($streets);
+        if (empty($names)) {
+            return 'Tuyến đường ' . ($idx + 1);
+        }
+        if ($avoidPrimaryStreet !== '') {
+            foreach ($names as $name) {
+                if (mb_strtolower($name, 'UTF-8') !== mb_strtolower($avoidPrimaryStreet, 'UTF-8')) {
+                    return 'Qua ' . $name;
+                }
+            }
+        }
+        return 'Qua ' . $names[0];
     }
 
     /**
