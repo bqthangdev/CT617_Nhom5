@@ -1,93 +1,93 @@
-# H? Th?ng WebGIS Qu?n L� Ng�n H�ng � Ph�ng Giao D?ch � Tr? ATM TP. C?n Tho (CT617)
+# Hệ Thống WebGIS Quản Lý Ngân Hàng – Phòng Giao Dịch – Trụ ATM TP. Cần Thơ (CT617)
 
-D? �n B�i t?p nh�m h?c ph?n **H? th?ng th�ng tin d?a l� GIS (`CT617` � K32)**, Khoa H? th?ng Th�ng tin, Tru?ng CNTT&TT � �?i h?c C?n Tho.
+Dự án Bài tập nhóm học phần **Hệ thống thông tin địa lý GIS (`CT617` – K32)**, Khoa Hệ thống Thông tin, Trường CNTT&TT – Đại học Cần Thơ.
 
-H? th?ng v?n h�nh theo m� h�nh **C?ng th�ng tin WebGIS li�n ng�n h�ng (C?n Tho BankMap)** cho ph�p qu?n l� t?p trung m?ng lu?i Ng�n h�ng, Ph�ng giao d?ch (PGD), Tr? ATM, th? ch?p nh?n & bi?u ph� ngo?i m?ng tr�n d?a b�n **103 X�/Phu?ng TP. C?n Tho** (d?a gi?i h�nh ch�nh 2 c?p `v5.2.0`), ph?c v? 3 nh�m t�c nh�n v?i **29 Use Cases** (`UC01`�`UC14` v� 15 Use Case chuy�n bi?t h�a):
+Hệ thống vận hành theo mô hình **Cổng thông tin WebGIS liên ngân hàng (Cần Thơ BankMap)** cho phép quản lý tập trung mạng lưới Ngân hàng, Phòng giao dịch (PGD), Trụ ATM, thẻ chấp nhận & biểu phí ngoại mạng trên địa bàn **103 Xã/Phường TP. Cần Thơ** (địa giới hành chính 2 cấp `v5.2.0`), phục vụ 3 nhóm tác nhân với **29 Use Cases** (`UC01`–`UC14` và 15 Use Case chuyên biệt hóa):
 
-- **Ngu?i d�ng / Kh�ch h�ng (`USER` � kh�ng c?n dang nh?p)**: Xem b?n d? PGD/ATM ph�n bi?t theo b? icon ri�ng c?a t?ng ng�n h�ng (`UC10`), l?c theo 3 ti�u ch� (`UC11`), d?nh v? GPS / ch?m b?n d? / k�o th? ch?m xanh (`UC13`), t�m ki?m theo ph?m vi b�n k�nh 3 ch? d? (`UC12`), v� xem ch? du?ng ti?ng Vi?t theo 3 phuong ti?n **Xe m�y / � t� / �i b?** (`UC14`).
-- **�?i di?n Ng�n h�ng (`BANK`)**: �ang k� h? so Ng�n h�ng & b? Icon ri�ng k�m t? d?ng di?n d?a ch? t? t?a d? (`UC04`, `UC09`); sau khi du?c duy?t s? dang nh?p (`UC01`) d? c?p nh?t h? so & bi?u tu?ng (`UC05`), qu?n l� PGD (`UC06`), qu?n l� Tr? ATM h? tr? nhi?u m�y c�ng t?a d? (`UC07`), qu?n l� Th? ch?p nh?n & Bi?u ph� ngo?i m?ng (`UC08`), xem th?ng k� bi?u d? c?t + b?n d? m?t d? Choropleth c?a don v? m�nh (`UC03`), v� chuy?n d?i tr?c ti?p sang B?n d? c�ng khai ngay trong phi�n dang nh?p.
-- **Qu?n tr? vi�n h? th?ng (`ADMIN`)**: �ang nh?p (`UC01`), ki?m duy?t ph� duy?t/t? ch?i h? so dang k� Ng�n h�ng (`UC02`), xem th?ng k� bi?u d? c?t + b?n d? m?t d? Choropleth to�n TP. C?n Tho (`UC03`), v� chuy?n d?i tr?c ti?p sang B?n d? c�ng khai.
+- **Người dùng / Khách hàng (`USER` – không cần đăng nhập)**: Xem bản đồ PGD/ATM phân biệt theo bộ icon riêng của từng ngân hàng (`UC10`), lọc theo 3 tiêu chí (`UC11`), định vị GPS / chấm bản đồ / kéo thả chấm xanh (`UC13`), tìm kiếm theo phạm vi bán kính 3 chế độ (`UC12`), và xem chỉ đường tiếng Việt theo 3 phương tiện **Xe máy / Ô tô / Đi bộ** (`UC14`).
+- **Đại diện Ngân hàng (`BANK`)**: Đăng ký hồ sơ Ngân hàng & bộ Icon riêng kèm tự động điền địa chỉ từ tọa độ (`UC04`, `UC09`); sau khi được duyệt sẽ đăng nhập (`UC01`) để cập nhật hồ sơ & biểu tượng (`UC05`), quản lý PGD (`UC06`), quản lý Trụ ATM hỗ trợ nhiều máy cùng tọa độ (`UC07`), quản lý Thẻ chấp nhận & Biểu phí ngoại mạng (`UC08`), xem thống kê biểu đồ cột + bản đồ mật độ Choropleth của đơn vị mình (`UC03`), và chuyển đổi trực tiếp sang Bản đồ công khai ngay trong phiên đăng nhập.
+- **Quản trị viên hệ thống (`ADMIN`)**: Đăng nhập (`UC01`), kiểm duyệt phê duyệt/từ chối hồ sơ đăng ký Ngân hàng (`UC02`), xem thống kê biểu đồ cột + bản đồ mật độ Choropleth toàn TP. Cần Thơ (`UC03`), và chuyển đổi trực tiếp sang Bản đồ công khai.
 
 ---
 
-## 1. Ki?n Tr�c & C�ng Ngh? S? D?ng
+## 1. Kiến Trúc & Công Nghệ Sử Dụng
 
-| Th�nh ph?n | C�ng ngh? / Chi ti?t |
+| Thành phần | Công nghệ / Chi tiết |
 | :--- | :--- |
-| **Backend & �?nh tuy?n** | **PHP 8.3+** (khuy?n ngh? 8.5) + **Laravel 13** theo m� h�nh **Laravel MPA** (`routes/web.php`, `TrangWebGISController`, x�c th?c `Laravel Session` qua `XacThucPhienWebMiddleware`) k?t h?p **REST API n?i trang** (`routes/api.php`, x�c th?c `JWT HS256` qua `XacThucJwtMiddleware`). |
-| **CSDL Kh�ng gian** | **PostgreSQL 16 + PostGIS 3.4** (Docker Compose c?ng `5433`), 8 b?ng chu?n 3NF, h? quy chi?u `SRID = 4326`, ch? m?c kh�ng gian `GIST`. |
-| **D? li?u h�nh ch�nh GIS** | G�i d? li?u 2 c?p `v5.2.0` (`thanglequoc/vietnamese-provinces-database`) g?m **103 X�/Phu?ng TP. C?n Tho** (31 Phu?ng, 72 X�), d� d�ng g�i s?n trong `webgis/database/seeders/data/`. |
-| **B?n d? & Tr?c quan h�a** | **Leaflet 1.9.4** (n?n Google Maps B?n d? / V? tinh), **Chart.js 4.4** (Bi?u d? c?t), **Choropleth Map & Legend**, Tailwind CSS & Lucide Icons. |
-| **D?ch v? GIS & Ch? du?ng** | *Point-in-Polygon* (`ST_Contains`) x�c d?nh X�/Phu?ng + **Nominatim / MapBox** Reverse Geocoding l?y t�n du?ng (`UC09`); d?nh tuy?n uu ti�n **Valhalla** (`Xe m�y` / `� t�` / `�i b?`, gi?i m� Polyline6 & ch? d?n ti?ng Vi?t) d? ph�ng **OSRM / MapBox** (`UC14`). |
+| **Backend & Định tuyến** | **PHP 8.3+** (khuyến nghị 8.5) + **Laravel 13** theo mô hình **Laravel MPA** (`routes/web.php`, `TrangWebGISController`, xác thực `Laravel Session` qua `XacThucPhienWebMiddleware`) kết hợp **REST API nội trang** (`routes/api.php`, xác thực `JWT HS256` qua `XacThucJwtMiddleware`). |
+| **CSDL Không gian** | **PostgreSQL 16 + PostGIS 3.4** (Docker Compose cổng `5433`), 8 bảng chuẩn 3NF, hệ quy chiếu `SRID = 4326`, chỉ mục không gian `GIST`. |
+| **Dữ liệu hành chính GIS** | Gói dữ liệu 2 cấp `v5.2.0` (`thanglequoc/vietnamese-provinces-database`) gồm **103 Xã/Phường TP. Cần Thơ** (31 Phường, 72 Xã), đã đóng gói sẵn trong `webgis/database/seeders/data/`. |
+| **Bản đồ & Trực quan hóa** | **Leaflet 1.9.4** (nền Google Maps Bản đồ / Vệ tinh), **Chart.js 4.4** (Biểu đồ cột), **Choropleth Map & Legend**, Tailwind CSS & Lucide Icons. |
+| **Dịch vụ GIS & Chỉ đường** | *Point-in-Polygon* (`ST_Contains`) xác định Xã/Phường + **Nominatim / MapBox** Reverse Geocoding lấy tên đường (`UC09`); định tuyến ưu tiên **Valhalla** (`Xe máy` / `Ô tô` / `Đi bộ`, giải mã Polyline6 & chỉ dẫn tiếng Việt) dự phòng **OSRM / MapBox** (`UC14`). |
 
 ---
 
-## 2. C?u Tr�c Thu M?c D? �n
+## 2. Cấu Trúc Thư Mục Dự Án
 
 ```text
 .
-+-- diagrams/                              # H? so thi?t k? StarUML & ?nh so d? chu?n
-�   +-- DeTai1_GIS_CanTho_StarUML.mdj      # Workspace StarUML h?p nh?t (Use Case, ERD, Class)
-�   +-- UseCase_DeTai1_GIS_CanTho.png      # So d? Ho?t v? (29 UC + 2 k? th?a Actor)
-�   +-- ERD_DeTai1_GIS_CanTho.png          # So d? ERD m?c quan ni?m
-�   +-- Class_DeTai1_GIS_CanTho.png        # So d? L?p chi ti?t (3 g�i / 19 l?p)
-+-- docs/
-�   +-- requirements/                      # �? b�i g?c h?c ph?n CT617
-�   +-- srs/                               # B? 3 b�o c�o d?c t? Ph?n 1 (UC), Ph?n 2 (ERD), Ph?n 3 (Class)
-+-- webgis/                                # M� ngu?n ?ng d?ng Laravel 13 WebGIS
-�   +-- app/
-�   �   +-- Http/Controllers/Web/          # TrangWebGISController (14 route MPA)
-�   �   +-- Http/Controllers/Api/          # 3 REST API Controllers (28 endpoints)
-�   �   +-- Http/Middleware/               # XacThucPhienWebMiddleware (Session) & XacThucJwtMiddleware (JWT)
-�   �   +-- Services/                      # 6 l?p D?ch v? Nghi?p v?, GIS & Ch? du?ng
-�   �   +-- Models/                        # 9 l?p Th?c th? Mi?n l�i (k? th?a DiaDiemNganHang)
-�   +-- database/                          # Migrations 8 b?ng 3NF & Seeders (103 X�/Phu?ng + d? li?u m?u)
-�   +-- docker/                            # Script init-postgis.sql
-�   +-- public/                            # CSS (webgis.css), JS (DieuKhienBanDoWebGIS.js), icons SVG
-�   +-- resources/views/                   # 3 Blade Layouts & 10 trang MPA d?c l?p
-�   +-- routes/                            # web.php (MPA) & api.php (REST API)
-�   +-- docker-compose.yml                 # Container PostgreSQL 16 + PostGIS 3.4 (c?ng 5433)
-�   +-- php.ini                            # M?u c?u h�nh PHP b?t pdo_pgsql & CA cert tr�n Windows
-�   +-- start_webgis.bat                   # Script kh?i ch?y nhanh tr�n Windows
-+-- README.md
+├── diagrams/                              # Hồ sơ thiết kế StarUML & ảnh sơ đồ chuẩn
+│   ├── DeTai1_GIS_CanTho_StarUML.mdj      # Workspace StarUML hợp nhất (Use Case, ERD, Class)
+│   ├── UseCase_DeTai1_GIS_CanTho.png      # Sơ đồ Hoạt vụ (29 UC + 2 kế thừa Actor)
+│   ├── ERD_DeTai1_GIS_CanTho.png          # Sơ đồ ERD mức quan niệm
+│   └── Class_DeTai1_GIS_CanTho.png        # Sơ đồ Lớp chi tiết (3 gói / 19 lớp)
+├── docs/
+│   ├── requirements/                      # Đề bài gốc học phần CT617
+│   └── srs/                               # Bộ 3 báo cáo đặc tả Phần 1 (UC), Phần 2 (ERD), Phần 3 (Class)
+├── webgis/                                # Mã nguồn ứng dụng Laravel 13 WebGIS
+│   ├── app/
+│   │   ├── Http/Controllers/Web/          # TrangWebGISController (14 route MPA)
+│   │   ├── Http/Controllers/Api/          # 3 REST API Controllers (28 endpoints)
+│   │   ├── Http/Middleware/               # XacThucPhienWebMiddleware (Session) & XacThucJwtMiddleware (JWT)
+│   │   ├── Services/                      # 6 lớp Dịch vụ Nghiệp vụ, GIS & Chỉ đường
+│   │   └── Models/                        # 9 lớp Thực thể Miền lõi (kế thừa DiaDiemNganHang)
+│   ├── database/                          # Migrations 8 bảng 3NF & Seeders (103 Xã/Phường + dữ liệu mẫu)
+│   ├── docker/                            # Script init-postgis.sql
+│   ├── public/                            # CSS (webgis.css), JS (DieuKhienBanDoWebGIS.js), icons SVG
+│   ├── resources/views/                   # 3 Blade Layouts & 10 trang MPA độc lập
+│   ├── routes/                            # web.php (MPA) & api.php (REST API)
+│   ├── docker-compose.yml                 # Container PostgreSQL 16 + PostGIS 3.4 (cổng 5433)
+│   ├── php.ini                            # Mẫu cấu hình PHP bật pdo_pgsql & CA cert trên Windows
+│   └── start_webgis.bat                   # Script khởi chạy nhanh trên Windows
+└── README.md
 ```
 
 ---
 
-## 3. Y�u C?u M�i Tru?ng Tru?c Khi C�i �?t
+## 3. Yêu Cầu Môi Trường Trước Khi Cài Đặt
 
-�? c�i d?t v� ch?y d? �n sau khi clone, m�y t�nh c?n c�:
+Để cài đặt và chạy dự án sau khi clone, máy tính cần có:
 
-1. **Git** d? clone m� ngu?n.
-2. **PHP `>= 8.3`** (khuy?n ngh? PHP 8.3 � 8.5, c�i qua XAMPP, Laragon, Homebrew ho?c g�i h? th?ng) c� b?t c�c extension:
-   - B?t bu?c: `pdo_pgsql`, `pgsql`, `curl`, `openssl`, `mbstring`, `fileinfo`, `gd`, `intl`, `zip`.
-3. **Composer `>= 2.x`** d? c�i d?t c�c g�i PHP trong `webgis/vendor/`.
-4. **Docker Desktop** (khuy?n ngh? � d? ch?y s?n PostgreSQL 16 + PostGIS 3.4 ch? b?ng 1 l?nh).
-   - *Ho?c c�i tr?c ti?p PostgreSQL 16 k�m extension PostGIS 3.4 tr�n m�y v� ch?nh th�ng tin k?t n?i trong `.env`.*
-5. **K?t n?i Internet** d? t?i b?n d? n?n Google Maps, g?i Nominatim (Reverse Geocoding) v� Valhalla/OSRM (ch? du?ng).
+1. **Git** để clone mã nguồn.
+2. **PHP `>= 8.3`** (khuyến nghị PHP 8.3 – 8.5, cài qua XAMPP, Laragon, Homebrew hoặc gói hệ thống) có bật các extension:
+   - Bắt buộc: `pdo_pgsql`, `pgsql`, `curl`, `openssl`, `mbstring`, `fileinfo`, `gd`, `intl`, `zip`.
+3. **Composer `>= 2.x`** để cài đặt các gói PHP trong `webgis/vendor/`.
+4. **Docker Desktop** (khuyến nghị — để chạy sẵn PostgreSQL 16 + PostGIS 3.4 chỉ bằng 1 lệnh).
+   - *Hoặc cài trực tiếp PostgreSQL 16 kèm extension PostGIS 3.4 trên máy và chỉnh thông tin kết nối trong `.env`.*
+5. **Kết nối Internet** để tải bản đồ nền Google Maps, gọi Nominatim (Reverse Geocoding) và Valhalla/OSRM (chỉ đường).
 
-> **Luu �:** Kh�ng b?t bu?c c�i Node.js hay ch?y `npm run build` v� giao di?n s? d?ng Tailwind CSS, Leaflet, Chart.js v� Lucide qua CDN c�ng t�i nguy�n tinh trong `webgis/public/`.
+> **Lưu ý:** Không bắt buộc cài Node.js hay chạy `npm run build` vì giao diện sử dụng Tailwind CSS, Leaflet, Chart.js và Lucide qua CDN cùng tài nguyên tĩnh trong `webgis/public/`.
 
 ---
 
-## 4. Hu?ng D?n C�i �?t & Kh?i Ch?y T? �?u
+## 4. Hướng Dẫn Cài Đặt & Khởi Chạy Từ Đầu
 
-### Bu?c 1: Clone d? �n v� m? thu m?c `webgis`
+### Bước 1: Clone dự án và mở thư mục `webgis`
 
 ```bash
 git clone <URL_REPOSITORY_CUA_BAN>
 cd <TEN_THU_MUC_DU_AN>/webgis
 ```
 
-### Bu?c 2: C�i d?t thu vi?n ph? thu?c PHP (Composer)
+### Bước 2: Cài đặt thư viện phụ thuộc PHP (Composer)
 
 ```bash
 composer install
 ```
 
-### Bu?c 3: C?u h�nh file m�i tru?ng `.env` v� sinh kh�a ?ng d?ng
+### Bước 3: Cấu hình file môi trường `.env` và sinh khóa ứng dụng
 
-Sao ch�p file m?u `.env.example` th�nh `.env`:
+Sao chép file mẫu `.env.example` thành `.env`:
 
 - **Windows (PowerShell / CMD)**:
   ```powershell
@@ -104,7 +104,7 @@ Sinh `APP_KEY` cho Laravel:
 php artisan key:generate
 ```
 
-Ki?m tra c�c th�ng s? m?c d?nh trong `webgis/.env` (d� kh?p s?n v?i `docker-compose.yml`):
+Kiểm tra các thông số mặc định trong `webgis/.env` (đã khớp sẵn với `docker-compose.yml`):
 
 ```ini
 APP_URL=http://127.0.0.1:8000
@@ -128,75 +128,75 @@ GIS_OSRM_ENDPOINT=https://router.project-osrm.org
 MAPBOX_ACCESS_TOKEN=
 ```
 
-> *(T�y ch?n)* N?u mu?n d�ng MapBox cho Reverse Geocoding ho?c ch? du?ng, ch? c?n di?n `MAPBOX_ACCESS_TOKEN` v� d?i `GIS_GEOCODING_PROVIDER=mapbox` / `GIS_ROUTING_PROVIDER=mapbox`.
+> *(Tùy chọn)* Nếu muốn dùng MapBox cho Reverse Geocoding hoặc chỉ đường, chỉ cần điền `MAPBOX_ACCESS_TOKEN` và đổi `GIS_GEOCODING_PROVIDER=mapbox` / `GIS_ROUTING_PROVIDER=mapbox`.
 
-### Bu?c 4: C?u h�nh PHP Extensions & Ch?ng ch? SSL (quan tr?ng tr�n Windows / XAMPP)
+### Bước 4: Cấu hình PHP Extensions & Chứng chỉ SSL (quan trọng trên Windows / XAMPP)
 
-Ki?m tra xem PHP tr�n m�y d� b?t `pdo_pgsql` v� `pgsql` chua:
+Kiểm tra xem PHP trên máy đã bật `pdo_pgsql` và `pgsql` chưa:
 
 ```bash
 php -m
 ```
 
-- N?u **d� c�** `pdo_pgsql`, `pgsql`, `curl`, `openssl` v� c?u h�nh SSL ho?t d?ng b�nh thu?ng th� c� th? b? qua bu?c n�y.
-- N?u d�ng **XAMPP tr�n Windows** (thu?ng m?c d?nh t?t `pdo_pgsql` v� thi?u CA bundle cho cURL HTTPS):
-  1. M? file `webgis/php.ini` c� s?n trong d? �n.
-  2. C?p nh?t l?i 3 du?ng d?n cho d�ng v?i m�y c?a b?n:
+- Nếu **đã có** `pdo_pgsql`, `pgsql`, `curl`, `openssl` và cấu hình SSL hoạt động bình thường thì có thể bỏ qua bước này.
+- Nếu dùng **XAMPP trên Windows** (thường mặc định tắt `pdo_pgsql` và thiếu CA bundle cho cURL HTTPS):
+  1. Mở file `webgis/php.ini` có sẵn trong dự án.
+  2. Cập nhật lại 3 đường dẫn cho đúng với máy của bạn:
      ```ini
      extension_dir = "C:\xampp\php\ext"
      curl.cainfo = "<DUONG_DAN_TUYET_DOI_TOI>\webgis\storage\certs\cacert.pem"
      openssl.cafile = "<DUONG_DAN_TUYET_DOI_TOI>\webgis\storage\certs\cacert.pem"
      ```
-  3. Khi ch?y c�c l?nh `php` b�n du?i, truy?n k�m c? `-c php.ini` (v� d?: `C:\xampp\php\php.exe -c php.ini artisan ...`).
+  3. Khi chạy các lệnh `php` bên dưới, truyền kèm cờ `-c php.ini` (ví dụ: `C:\xampp\php\php.exe -c php.ini artisan ...`).
 
-### Bu?c 5: Kh?i d?ng Co s? d? li?u PostgreSQL 16 + PostGIS 3.4
+### Bước 5: Khởi động Cơ sở dữ liệu PostgreSQL 16 + PostGIS 3.4
 
-M? **Docker Desktop**, sau d� ch?y l?nh sau trong thu m?c `webgis/`:
+Mở **Docker Desktop**, sau đó chạy lệnh sau trong thư mục `webgis/`:
 
 ```bash
 docker compose up -d --wait
 ```
 
-L?nh n�y s? t? d?ng k�o ?nh `postgis/postgis:16-3.4`, t?o database `webgis_cantho` t?i c?ng **`5433`**, v� k�ch ho?t s?n extension `postgis`.
+Lệnh này sẽ tự động kéo ảnh `postgis/postgis:16-3.4`, tạo database `webgis_cantho` tại cổng **`5433`**, và kích hoạt sẵn extension `postgis`.
 
-### Bu?c 6: Kh?i t?o 8 b?ng 3NF v� n?p d? li?u GIS m?u
+### Bước 6: Khởi tạo 8 bảng 3NF và nạp dữ liệu GIS mẫu
 
-Ch?y l?nh migration & seed (n?p 103 da gi�c X�/Phu?ng TP. C?n Tho `v5.2.0`, t�i kho?n `ADMIN`, 28 h? so Ng�n h�ng [6 ho?t d?ng, 12 ch? duy?t, 10 b? t? ch?i], to�n b? PGD, Tr? ATM, th? li�n minh & bi?u ph� ngo?i m?ng):
+Chạy lệnh migration & seed (nạp 103 đa giác Xã/Phường TP. Cần Thơ `v5.2.0`, tài khoản `ADMIN`, 28 hồ sơ Ngân hàng [6 hoạt động, 12 chờ duyệt, 10 bị từ chối], toàn bộ PGD, Trụ ATM, thẻ liên minh & biểu phí ngoại mạng):
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-*(N?u d�ng `php.ini` ri�ng tr�n Windows/XAMPP)*:
+*(Nếu dùng `php.ini` riêng trên Windows/XAMPP)*:
 ```powershell
 C:\xampp\php\php.exe -c php.ini artisan migrate:fresh --seed
 ```
 
-### Bu?c 7: Kh?i ch?y m�y ch? WebGIS
+### Bước 7: Khởi chạy máy chủ WebGIS
 
-Ch?n m?t trong hai c�ch sau trong thu m?c `webgis/`:
+Chọn một trong hai cách sau trong thư mục `webgis/`:
 
-- **C�ch A � Ch?y b?ng Laravel Artisan (macOS / Linux / Windows d� c?u h�nh PHP h? th?ng)**:
+- **Cách A — Chạy bằng Laravel Artisan (macOS / Linux / Windows đã cấu hình PHP hệ thống)**:
   ```bash
   php artisan serve --host=127.0.0.1 --port=8000
   ```
-- **C�ch B � Ch?y b?ng PHP t�ch h?p k�m `php.ini` c?c b? (Windows / XAMPP)**:
+- **Cách B — Chạy bằng PHP tích hợp kèm `php.ini` cục bộ (Windows / XAMPP)**:
   ```powershell
   C:\xampp\php\php.exe -c php.ini -S 127.0.0.1:8000 -t public
   ```
-- **C�ch C � Ch?y nhanh cho c�c l?n sau tr�n Windows**:
-  Ch?nh du?ng d?n `C:\xampp\php\php.exe` trong `webgis/start_webgis.bat` (n?u c�i PHP ? thu m?c kh�c) r?i nh?p d�p ch?y `webgis/start_webgis.bat`.
+- **Cách C — Chạy nhanh cho các lần sau trên Windows**:
+  Chỉnh đường dẫn `C:\xampp\php\php.exe` trong `webgis/start_webgis.bat` (nếu cài PHP ở thư mục khác) rồi nhấp đúp chạy `webgis/start_webgis.bat`.
 
-Sau khi kh?i ch?y th�nh c�ng theo C�ch A/B/C, m? tr�nh duy?t truy c?p:
+Sau khi khởi chạy thành công theo Cách A/B/C, mở trình duyệt truy cập:
 **`http://127.0.0.1:8000`**
 
 ---
 
-### C�ch D � C?u h�nh VirtualHost (vhost) ch?y local v?i Apache (t�n mi?n ?o `http://cantho-bankmap.local`)
+### Cách D — Cấu hình VirtualHost (vhost) chạy local với Apache (tên miền ảo `http://cantho-bankmap.local`)
 
-> Ch?y b?ng Apache thay v� ch?y l?nh `php artisan serve`.
+> Chạy bằng Apache thay vì chạy lệnh `php artisan serve`.
 
-1. **Khai b�o VirtualHost:
+1. **Khai báo VirtualHost**:
    ```apache
    <VirtualHost *:80>
        ServerName cantho-bankmap.local
@@ -212,48 +212,48 @@ Sau khi kh?i ch?y th�nh c�ng theo C�ch A/B/C, m? tr�nh duy?t truy c?p:
        CustomLog "logs/cantho-bankmap-access.log" common
    </VirtualHost>
    ```
-   > **Luu �:** `AllowOverride All` l� **b?t bu?c** d? Apache d?c file `webgis/public/.htaccess` (x? l� to�n b? route MPA Laravel v� chuy?n ti?p header `Authorization: Bearer` cho API).
+   > **Lưu ý:** `AllowOverride All` là **bắt buộc** để Apache đọc file `webgis/public/.htaccess` (xử lý toàn bộ route MPA Laravel và chuyển tiếp header `Authorization: Bearer` cho API).
 
-2. **�nh x? t�n mi?n ?o trong file `hosts` c?a Windows**:
-   M? **Notepad b?ng quy?n Administrator** (`Run as administrator`), m? file `C:\Windows\System32\drivers\etc\hosts` v� th�m d�ng sau v�o cu?i file:
+2. **Ánh xạ tên miền ảo trong file `hosts` của Windows**:
+   Mở **Notepad bằng quyền Administrator** (`Run as administrator`), mở file `C:\Windows\System32\drivers\etc\hosts` và thêm dòng sau vào cuối file:
    ```text
    127.0.0.1    cantho-bankmap.local
    ```
 
-3. **C?p nh?t `APP_URL` trong `webgis/.env`**:
+3. **Cập nhật `APP_URL` trong `webgis/.env`**:
    ```ini
    APP_URL=http://cantho-bankmap.local
    ```
 
-4. **Kh?i d?ng l?i Apache** v� d?m b?o Docker PostGIS dang ch?y (`docker compose up -d`), sau d� m? tr�nh duy?t t?i:
+4. **Khởi động lại Apache** và đảm bảo Docker PostGIS đang chạy (`docker compose up -d`), sau đó mở trình duyệt tại:
    **`http://cantho-bankmap.local`**
 
-## 5. T�i Kho?n M?u Ki?m Th? & C�c �u?ng D?n Ch�nh
+## 5. Tài Khoản Mẫu Kiểm Thử & Các Đường Dẫn Chính
 
-### T�i kho?n m?u (t?o s?n sau khi ch?y `--seed`)
+### Tài khoản mẫu (tạo sẵn sau khi chạy `--seed`)
 
-| Vai tr� | T�n dang nh?p | M?t kh?u | Tr?ng th�i & Ch?c nang ki?m th? |
+| Vai trò | Tên đăng nhập | Mật khẩu | Trạng thái & Chức năng kiểm thử |
 | :--- | :--- | :--- | :--- |
-| **Qu?n tr? vi�n (`ADMIN`)** | `admin` | `Admin@123` | Ph� duy?t/t? ch?i h? so Ng�n h�ng (`UC02`), th?ng k� & b?n d? m?t d? to�n th�nh ph? (`UC03`), chuy?n sang b?n d? c�ng khai. |
-| **�?i di?n Ng�n h�ng (`BANK`)** | `vcb_cantho`<br>`bidv_cantho`<br>`agribank_cantho`<br>`vietinbank_cantho`<br>`sacombank_cantho`<br>`techcombank_cantho` | `Bank@123` | **�ang ho?t d?ng** � C?p nh?t Ng�n h�ng & Icon (`UC05`), qu?n l� PGD (`UC06`), Tr? ATM (`UC07`), Th? & Bi?u ph� (`UC08`), Th?ng k� don v? (`UC03`). |
-| **Ng�n h�ng ch? duy?t (`BANK`)** | `acb_cantho`<br>`vpbank_cantho` | `Bank@123` | **Ch? duy?t** � D�ng ki?m th? th�ng b�o t? ch?i dang nh?p ? `UC01` v� lu?ng ph� duy?t/t? ch?i ? `UC02`. |
-| **Ngu?i d�ng (`USER`)** | *(Kh�ng c?n dang nh?p)* | � | Truy c?p tr?c ti?p `/` d? xem, l?c, t�m quanh d�y v� xem ch? du?ng ti?ng Vi?t (`UC10`�`UC14`). |
+| **Quản trị viên (`ADMIN`)** | `admin` | `Admin@123` | Phê duyệt/từ chối hồ sơ Ngân hàng (`UC02`), thống kê & bản đồ mật độ toàn thành phố (`UC03`), chuyển sang bản đồ công khai. |
+| **Đại diện Ngân hàng (`BANK`)** | `vcb_cantho`<br>`bidv_cantho`<br>`agribank_cantho`<br>`vietinbank_cantho`<br>`sacombank_cantho`<br>`techcombank_cantho` | `Bank@123` | **Đang hoạt động** — Cập nhật Ngân hàng & Icon (`UC05`), quản lý PGD (`UC06`), Trụ ATM (`UC07`), Thẻ & Biểu phí (`UC08`), Thống kê đơn vị (`UC03`). |
+| **Ngân hàng chờ duyệt (`BANK`)** | `acb_cantho`<br>`vpbank_cantho` | `Bank@123` | **Chờ duyệt** — Dùng kiểm thử thông báo từ chối đăng nhập ở `UC01` và luồng phê duyệt/từ chối ở `UC02`. |
+| **Người dùng (`USER`)** | *(Không cần đăng nhập)* | — | Truy cập trực tiếp `/` để xem, lọc, tìm quanh đây và xem chỉ đường tiếng Việt (`UC10`–`UC14`). |
 
-### C�c du?ng d?n MPA ch�nh (`routes/web.php`)
+### Các đường dẫn MPA chính (`routes/web.php`)
 
-- **C�ng khai & X�c th?c**: `/` (B?n d? WebGIS c�ng khai), `/dang-nhap`, `/dang-ky`.
-- **C?ng �?i di?n Ng�n h�ng (`BANK`)**: `/ngan-hang/phong-giao-dich`, `/ngan-hang/tru-atm`, `/ngan-hang/the-va-bieu-phi`, `/ngan-hang/thong-tin`, `/ngan-hang/thong-ke`.
-- **C?ng Qu?n tr? vi�n (`ADMIN`)**: `/quan-tri/phe-duyet`, `/quan-tri/thong-ke`.
+- **Công khai & Xác thực**: `/` (Bản đồ WebGIS công khai), `/dang-nhap`, `/dang-ky`.
+- **Cổng Đại diện Ngân hàng (`BANK`)**: `/ngan-hang/phong-giao-dich`, `/ngan-hang/tru-atm`, `/ngan-hang/the-va-bieu-phi`, `/ngan-hang/thong-tin`, `/ngan-hang/thong-ke`.
+- **Cổng Quản trị viên (`ADMIN`)**: `/quan-tri/phe-duyet`, `/quan-tri/thong-ke`.
 
 ---
 
-## 6. X? L� Nhanh M?t S? L?i Thu?ng G?p
+## 6. Xử Lý Nhanh Một Số Lỗi Thường Gặp
 
-| L?i g?p ph?i | Nguy�n nh�n & C�ch kh?c ph?c |
+| Lỗi gặp phải | Nguyên nhân & Cách khắc phục |
 | :--- | :--- |
-| `could not find driver` khi ch?y `migrate` | PHP chua b?t `pdo_pgsql` / `pgsql`. B?t 2 extension n�y trong `php.ini` c?a h? th?ng ho?c truy?n c? `-c php.ini` khi ch?y l?nh `php`. |
-| `Connection refused` t?i `127.0.0.1:5433` | Container PostGIS chua ch?y. B?t Docker Desktop v� ch?y `docker compose up -d --wait` trong `webgis/`. |
-| L?i ch?ng ch? SSL (`cURL error 60`) khi ch?m t?a d? (`UC09`) ho?c ch? du?ng (`UC14`) tr�n Windows | �u?ng d?n `curl.cainfo` / `openssl.cafile` trong `webgis/php.ini` chua tr? d�ng file `webgis/storage/certs/cacert.pem` tr�n m�y b?n. C?p nh?t l?i du?ng d?n tuy?t d?i r?i kh?i d?ng l?i server PHP. |
-| C?ng `8000` ho?c `5433` d� b? ?ng d?ng kh�c chi?m | �?i c?ng web sang `--port=8001` (v� s?a `APP_URL`), ho?c d?i �nh x? c?ng trong `docker-compose.yml` (`"5434:5432"`) v� `DB_PORT=5434` trong `.env`. |
-| Mu?n kh�i ph?c l?i d? li?u m?u s?ch nhu ban d?u | Ch?y l?i `php artisan migrate:fresh --seed` trong thu m?c `webgis/`. |
-| Mu?n d?ng CSDL Docker khi kh�ng s? d?ng | Ch?y `docker compose down` trong thu m?c `webgis/` *(th�m `-v` n?u mu?n x�a s?ch volume d? li?u)*. |
+| `could not find driver` khi chạy `migrate` | PHP chưa bật `pdo_pgsql` / `pgsql`. Bật 2 extension này trong `php.ini` của hệ thống hoặc truyền cờ `-c php.ini` khi chạy lệnh `php`. |
+| `Connection refused` tới `127.0.0.1:5433` | Container PostGIS chưa chạy. Bật Docker Desktop và chạy `docker compose up -d --wait` trong `webgis/`. |
+| Lỗi chứng chỉ SSL (`cURL error 60`) khi chấm tọa độ (`UC09`) hoặc chỉ đường (`UC14`) trên Windows | Đường dẫn `curl.cainfo` / `openssl.cafile` trong `webgis/php.ini` chưa trỏ đúng file `webgis/storage/certs/cacert.pem` trên máy bạn. Cập nhật lại đường dẫn tuyệt đối rồi khởi động lại server PHP. |
+| Cổng `8000` hoặc `5433` đã bị ứng dụng khác chiếm | Đổi cổng web sang `--port=8001` (và sửa `APP_URL`), hoặc đổi ánh xạ cổng trong `docker-compose.yml` (`"5434:5432"`) và `DB_PORT=5434` trong `.env`. |
+| Muốn khôi phục lại dữ liệu mẫu sạch như ban đầu | Chạy lại `php artisan migrate:fresh --seed` trong thư mục `webgis/`. |
+| Muốn dừng CSDL Docker khi không sử dụng | Chạy `docker compose down` trong thư mục `webgis/` *(thêm `-v` nếu muốn xóa sạch volume dữ liệu)*. |
