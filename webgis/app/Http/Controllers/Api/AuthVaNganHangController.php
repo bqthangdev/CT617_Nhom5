@@ -139,7 +139,7 @@ class AuthVaNganHangController extends Controller
 
             return response()->json([
                 'thanhCong' => true,
-                'thongBao' => 'Đăng ký hồ sơ Ngân hàng thành công! Hồ sơ đang ở trạng thái Chờ Quản trị viên hệ thống phê duyệt.',
+                'thongBao' => 'Đăng ký hồ sơ Ngân hàng thành công! Hồ sơ đang chờ Quản trị viên phê duyệt — quý vị có thể đăng nhập để theo dõi tiến độ hoặc bổ sung thông tin.',
                 'duLieu' => $this->authVaNHService->formatNganHangInfo($nh),
             ], 201);
         } catch (InvalidArgumentException $e) {
@@ -238,6 +238,10 @@ class AuthVaNganHangController extends Controller
         }
 
         try {
+            /** @var TaiKhoan $authTk */
+            $authTk = $request->attributes->get('auth_tk');
+            $truocKhiSua = (int) optional($authTk->nganHang)->NH_TrangThaiDuyet;
+
             $updated = $this->authVaNHService->capNhatThongTinNganHang(
                 $nhMa,
                 $payload,
@@ -245,9 +249,17 @@ class AuthVaNganHangController extends Controller
                 $request->file('iconATM')
             );
 
+            $daGuiDuyetLai = ($truocKhiSua === 2 && (int) $updated->NH_TrangThaiDuyet === 0);
+            $thongBao = $daGuiDuyetLai
+                ? 'Đã cập nhật thông tin và gửi duyệt lại hồ sơ Ngân hàng thành công!'
+                : ((int) $updated->NH_TrangThaiDuyet === 0
+                    ? 'Đã cập nhật bổ sung hồ sơ Ngân hàng đang chờ phê duyệt.'
+                    : 'Cập nhật thông tin Ngân hàng và đồng bộ biểu tượng thành công.');
+
             return response()->json([
                 'thanhCong' => true,
-                'thongBao' => 'Cập nhật thông tin Ngân hàng và đồng bộ biểu tượng thành công.',
+                'thongBao' => $thongBao,
+                'daGuiDuyetLai' => $daGuiDuyetLai,
                 'duLieu' => $this->authVaNHService->formatNganHangInfo($updated),
             ]);
         } catch (InvalidArgumentException $e) {
@@ -278,5 +290,30 @@ class AuthVaNganHangController extends Controller
             'thongBao' => $ketQua['thongBao'] ?? 'Đã tự động xác định địa chỉ hành chính từ tọa độ.',
             'duLieu' => $ketQua,
         ], $ketQua['trongDiaBanCanTho'] ? 200 : 422);
+    }
+
+    /**
+     * Đồng bộ 2 chiều (Form địa chỉ -> Tọa độ Pointer trên bản đồ):
+     * Tìm tọa độ từ Số nhà, Tên đường, Phường/Xã trong địa bàn TP. Cần Thơ.
+     */
+    public function getTimToaDoTuDiaChi(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'soNha' => ['nullable', 'string', 'max:50'],
+            'tenDuong' => ['nullable', 'string', 'max:120'],
+            'xpMa' => ['nullable', 'string', 'max:15'],
+        ]);
+
+        $ketQua = $this->gisService->timToaDoTuDiaChi(
+            $validated['soNha'] ?? null,
+            $validated['tenDuong'] ?? null,
+            $validated['xpMa'] ?? null
+        );
+
+        return response()->json([
+            'thanhCong' => (bool) ($ketQua['timThay'] ?? false),
+            'thongBao' => $ketQua['thongBao'] ?? 'Đã tìm thấy tọa độ từ địa chỉ.',
+            'duLieu' => $ketQua,
+        ], !empty($ketQua['timThay']) ? 200 : 404);
     }
 }

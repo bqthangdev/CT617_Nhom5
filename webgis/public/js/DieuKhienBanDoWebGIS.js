@@ -67,6 +67,12 @@ class DieuKhienBanDoWebGIS {
         this.adminDetailMap = null;
         this.adminDetailMarker = null;
 
+        // Trạng thái đồng bộ 2 chiều Địa chỉ (Form) <-> Ghim bản đồ (Pointer)
+        this._addrSyncBound = {};
+        this._addrSyncTimers = {};
+        this._addrSyncSeq = {};
+        this._addrSyncSuppress = {};
+
         this.statsMaps = { bank: null, admin: null };
         this.statsGeoLayers = { bank: null, admin: null };
         this.statsWardLayers = { bank: {}, admin: {} };
@@ -1332,19 +1338,25 @@ class DieuKhienBanDoWebGIS {
         const lng = cfg.lng || 105.7876;
 
         setTimeout(() => {
+            const regSyncCfg = {
+                formKey: 'reg',
+                getMap: () => this.regMap,
+                getMarker: () => this.regMarker,
+                latId: 'regLat',
+                lngId: 'regLng',
+                houseId: 'regHouse',
+                streetId: 'regStreet',
+                wardId: 'regWard',
+                hintId: 'regGeoHint'
+            };
             if (!this.regMap) {
                 this.regMap = L.map('regMap', { zoomControl: false }).setView([lat, lng], 14);
                 L.control.zoom({ position: 'bottomright' }).addTo(this.regMap);
                 this.taoLopNenChinh().addTo(this.regMap);
                 this.regMarker = L.marker([lat, lng], { draggable: true }).addTo(this.regMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
-                    marker: this.regMarker,
-                    latId: 'regLat',
-                    lngId: 'regLng',
-                    houseId: 'regHouse',
-                    streetId: 'regStreet',
-                    wardId: 'regWard',
-                    hintId: 'regGeoHint'
+                    ...regSyncCfg,
+                    marker: this.regMarker
                 });
                 this.themNutViTriHienTai(this.regMap, {
                     position: 'bottomright',
@@ -1357,15 +1369,11 @@ class DieuKhienBanDoWebGIS {
                     onPick(p.lat, p.lng);
                 });
             }
+            this.bindAddressToMapSync('reg', regSyncCfg);
             this.lamMoiKichThuocBanDo(this.regMap);
             this.autoFillCoordinatesToFields(lat, lng, {
-                marker: this.regMarker,
-                latId: 'regLat',
-                lngId: 'regLng',
-                houseId: 'regHouse',
-                streetId: 'regStreet',
-                wardId: 'regWard',
-                hintId: 'regGeoHint'
+                ...regSyncCfg,
+                marker: this.regMarker
             });
         }, 100);
     }
@@ -1433,8 +1441,17 @@ class DieuKhienBanDoWebGIS {
         }
     }
 
-    // UC09: Gọi API PostGIS ST_Contains + Nominatim điền tự động Tên đường & Phường/Xã
+    // UC09 (Chiều 1: Pointer bản đồ -> Form): Gọi API PostGIS ST_Contains + Nominatim điền tự động Địa chỉ
     async autoFillCoordinatesToFields(lat, lng, cfg) {
+        const formKey = cfg.formKey || null;
+        if (formKey) {
+            if (this._addrSyncTimers[formKey]) {
+                clearTimeout(this._addrSyncTimers[formKey]);
+                this._addrSyncTimers[formKey] = null;
+            }
+            this._addrSyncSeq[formKey] = (this._addrSyncSeq[formKey] || 0) + 1;
+        }
+
         if (cfg.marker) cfg.marker.setLatLng([lat, lng]);
         if (cfg.latId) document.getElementById(cfg.latId).value = Number(lat).toFixed(6);
         if (cfg.lngId) document.getElementById(cfg.lngId).value = Number(lng).toFixed(6);
@@ -1448,21 +1465,26 @@ class DieuKhienBanDoWebGIS {
         try {
             const res = await this.api(`/api/dia-chi/tu-dong?viDo=${lat}&kinhDo=${lng}`);
             const d = res.duLieu || {};
-            if (cfg.wardId && d.xpMa) {
-                document.getElementById(cfg.wardId).value = d.xpMa;
-            }
-            if (cfg.streetId) {
-                document.getElementById(cfg.streetId).value = d.tenDuong || '';
-            }
-            if (cfg.houseId) {
-                const houseEl = document.getElementById(cfg.houseId);
-                if (d.soNha) {
-                    houseEl.value = d.soNha;
-                    houseEl.dataset.autoFilled = '1';
-                } else if (houseEl.dataset.autoFilled === '1') {
-                    houseEl.value = '';
-                    delete houseEl.dataset.autoFilled;
+            if (formKey) this._addrSyncSuppress[formKey] = true;
+            try {
+                if (cfg.wardId && d.xpMa) {
+                    document.getElementById(cfg.wardId).value = d.xpMa;
                 }
+                if (cfg.streetId) {
+                    document.getElementById(cfg.streetId).value = d.tenDuong || '';
+                }
+                if (cfg.houseId) {
+                    const houseEl = document.getElementById(cfg.houseId);
+                    if (d.soNha) {
+                        houseEl.value = d.soNha;
+                        houseEl.dataset.autoFilled = '1';
+                    } else if (houseEl.dataset.autoFilled === '1') {
+                        houseEl.value = '';
+                        delete houseEl.dataset.autoFilled;
+                    }
+                }
+            } finally {
+                if (formKey) this._addrSyncSuppress[formKey] = false;
             }
             if (hintEl) {
                 hintEl.innerHTML = `<span class="text-emerald-700 font-medium">✓ Vị trí thuộc: ${this.esc(d.tenDuong ? d.tenDuong + ', ' : '')}${this.esc(d.xpTen)}, TP. Cần Thơ</span>`;
@@ -1471,13 +1493,18 @@ class DieuKhienBanDoWebGIS {
         } catch (err) {
             const d = err?.payload?.duLieu || null;
             if (d) {
-                if (cfg.streetId && d.tenDuong) {
-                    document.getElementById(cfg.streetId).value = d.tenDuong;
-                }
-                if (cfg.houseId && d.soNha) {
-                    const houseEl = document.getElementById(cfg.houseId);
-                    houseEl.value = d.soNha;
-                    houseEl.dataset.autoFilled = '1';
+                if (formKey) this._addrSyncSuppress[formKey] = true;
+                try {
+                    if (cfg.streetId && d.tenDuong) {
+                        document.getElementById(cfg.streetId).value = d.tenDuong;
+                    }
+                    if (cfg.houseId && d.soNha) {
+                        const houseEl = document.getElementById(cfg.houseId);
+                        houseEl.value = d.soNha;
+                        houseEl.dataset.autoFilled = '1';
+                    }
+                } finally {
+                    if (formKey) this._addrSyncSuppress[formKey] = false;
                 }
             }
             if (hintEl) {
@@ -1485,6 +1512,110 @@ class DieuKhienBanDoWebGIS {
             }
             this.toast(err.message);
             return false;
+        }
+    }
+
+    // Đồng bộ 2 chiều (Chiều 2: Form địa chỉ -> Pointer bản đồ): Gắn listener có debounce & chống vòng lặp
+    bindAddressToMapSync(formKey, cfg) {
+        if (this._addrSyncBound[formKey]) return;
+        this._addrSyncBound[formKey] = true;
+
+        const schedule = (delayMs) => {
+            if (this._addrSyncSuppress[formKey]) return;
+            if (this._addrSyncTimers[formKey]) {
+                clearTimeout(this._addrSyncTimers[formKey]);
+            }
+            this._addrSyncTimers[formKey] = setTimeout(() => {
+                this._addrSyncTimers[formKey] = null;
+                this.syncMapFromAddressFields(formKey, cfg);
+            }, delayMs);
+        };
+
+        const houseEl = cfg.houseId ? document.getElementById(cfg.houseId) : null;
+        const streetEl = cfg.streetId ? document.getElementById(cfg.streetId) : null;
+        const wardEl = cfg.wardId ? document.getElementById(cfg.wardId) : null;
+
+        [houseEl, streetEl].forEach((el) => {
+            if (!el) return;
+            el.addEventListener('input', () => {
+                if (el === houseEl) delete el.dataset.autoFilled;
+                schedule(700);
+            });
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    schedule(0);
+                }
+            });
+            el.addEventListener('change', () => schedule(120));
+        });
+
+        if (wardEl) {
+            wardEl.addEventListener('change', () => schedule(0));
+        }
+    }
+
+    async syncMapFromAddressFields(formKey, cfg) {
+        if (this._addrSyncSuppress[formKey]) return;
+        const map = cfg.getMap ? cfg.getMap() : null;
+        const marker = cfg.getMarker ? cfg.getMarker() : null;
+        if (!map || !marker) return;
+
+        const soNha = cfg.houseId ? (document.getElementById(cfg.houseId)?.value || '').trim() : '';
+        const tenDuong = cfg.streetId ? (document.getElementById(cfg.streetId)?.value || '').trim() : '';
+        const xpMa = cfg.wardId ? (document.getElementById(cfg.wardId)?.value || '').trim() : '';
+
+        if (!tenDuong && !xpMa) return;
+
+        const seq = (this._addrSyncSeq[formKey] || 0) + 1;
+        this._addrSyncSeq[formKey] = seq;
+
+        const hintEl = cfg.hintId ? document.getElementById(cfg.hintId) : null;
+        if (hintEl) {
+            hintEl.innerHTML = '<span class="text-primary-700 font-medium">⟳ Đang cập nhật ghim trên bản đồ theo địa chỉ...</span>';
+        }
+
+        try {
+            const qs = new URLSearchParams({ soNha, tenDuong, xpMa }).toString();
+            const res = await this.api(`/api/dia-chi/tim-toa-do?${qs}`);
+            if (seq !== this._addrSyncSeq[formKey]) return;
+
+            const d = res.duLieu || {};
+            if (!d.timThay || typeof d.viDo !== 'number' || typeof d.kinhDo !== 'number') return;
+
+            marker.setLatLng([d.viDo, d.kinhDo]);
+            map.setView([d.viDo, d.kinhDo], d.zoom || 16, { animate: true });
+
+            if (cfg.latId) document.getElementById(cfg.latId).value = Number(d.viDo).toFixed(6);
+            if (cfg.lngId) document.getElementById(cfg.lngId).value = Number(d.kinhDo).toFixed(6);
+            if (cfg.latId === 'infoLat') {
+                const pill = document.getElementById('infoCoordsPill');
+                if (pill) pill.textContent = `${Number(d.viDo).toFixed(5)}, ${Number(d.kinhDo).toFixed(5)}`;
+            }
+
+            if (cfg.wardId && d.xpMa) {
+                const wardEl = document.getElementById(cfg.wardId);
+                if (wardEl && wardEl.value !== d.xpMa) {
+                    this._addrSyncSuppress[formKey] = true;
+                    try {
+                        wardEl.value = d.xpMa;
+                    } finally {
+                        this._addrSyncSuppress[formKey] = false;
+                    }
+                }
+            }
+
+            if (hintEl) {
+                const isExact = d.timThayChinhXac && d.nguon !== 'tam_xa_phuong';
+                const cls = isExact ? 'text-emerald-700' : 'text-amber-700';
+                const sym = isExact ? '✓' : 'ℹ';
+                hintEl.innerHTML = `<span class="${cls} font-medium">${sym} ${this.esc(d.thongBao || res.thongBao || '')}</span>`;
+            }
+        } catch (err) {
+            if (seq !== this._addrSyncSeq[formKey]) return;
+            if (hintEl) {
+                hintEl.innerHTML = `<span class="text-amber-700 font-medium">⚠ ${this.esc(err.message)}</span>`;
+            }
         }
     }
 
@@ -2047,19 +2178,25 @@ class DieuKhienBanDoWebGIS {
         document.getElementById('pgdModal').classList.remove('hidden');
 
         setTimeout(() => {
+            const pgdSyncCfg = {
+                formKey: 'pgd',
+                getMap: () => this.pgdFormMap,
+                getMarker: () => this.pgdFormMarker,
+                latId: 'pgdFormLat',
+                lngId: 'pgdFormLng',
+                houseId: 'pgdFormHouse',
+                streetId: 'pgdFormStreet',
+                wardId: 'pgdFormWard',
+                hintId: 'pgdGeoHint'
+            };
             if (!this.pgdFormMap) {
                 this.pgdFormMap = L.map('pgdFormMap', { zoomControl: false }).setView([lat, lng], 15);
                 L.control.zoom({ position: 'bottomright' }).addTo(this.pgdFormMap);
                 this.taoLopNenChinh().addTo(this.pgdFormMap);
                 this.pgdFormMarker = L.marker([lat, lng], { draggable: true }).addTo(this.pgdFormMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
-                    marker: this.pgdFormMarker,
-                    latId: 'pgdFormLat',
-                    lngId: 'pgdFormLng',
-                    houseId: 'pgdFormHouse',
-                    streetId: 'pgdFormStreet',
-                    wardId: 'pgdFormWard',
-                    hintId: 'pgdGeoHint'
+                    ...pgdSyncCfg,
+                    marker: this.pgdFormMarker
                 });
                 this.themNutViTriHienTai(this.pgdFormMap, {
                     position: 'bottomright',
@@ -2072,16 +2209,12 @@ class DieuKhienBanDoWebGIS {
                 this.pgdFormMap.setView([lat, lng], 15);
                 this.pgdFormMarker.setLatLng([lat, lng]);
             }
+            this.bindAddressToMapSync('pgd', pgdSyncCfg);
             this.lamMoiKichThuocBanDo(this.pgdFormMap);
             if (!p) {
                 this.autoFillCoordinatesToFields(lat, lng, {
-                    marker: this.pgdFormMarker,
-                    latId: 'pgdFormLat',
-                    lngId: 'pgdFormLng',
-                    houseId: 'pgdFormHouse',
-                    streetId: 'pgdFormStreet',
-                    wardId: 'pgdFormWard',
-                    hintId: 'pgdGeoHint'
+                    ...pgdSyncCfg,
+                    marker: this.pgdFormMarker
                 });
             }
         }, 120);
@@ -2243,19 +2376,25 @@ class DieuKhienBanDoWebGIS {
         document.getElementById('atmModal').classList.remove('hidden');
 
         setTimeout(() => {
+            const atmSyncCfg = {
+                formKey: 'atm',
+                getMap: () => this.atmFormMap,
+                getMarker: () => this.atmFormMarker,
+                latId: 'atmFormLat',
+                lngId: 'atmFormLng',
+                houseId: 'atmFormHouse',
+                streetId: 'atmFormStreet',
+                wardId: 'atmFormWard',
+                hintId: 'atmGeoHint'
+            };
             if (!this.atmFormMap) {
                 this.atmFormMap = L.map('atmFormMap', { zoomControl: false }).setView([lat, lng], 15);
                 L.control.zoom({ position: 'bottomright' }).addTo(this.atmFormMap);
                 this.taoLopNenChinh().addTo(this.atmFormMap);
                 this.atmFormMarker = L.marker([lat, lng], { draggable: true }).addTo(this.atmFormMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
-                    marker: this.atmFormMarker,
-                    latId: 'atmFormLat',
-                    lngId: 'atmFormLng',
-                    houseId: 'atmFormHouse',
-                    streetId: 'atmFormStreet',
-                    wardId: 'atmFormWard',
-                    hintId: 'atmGeoHint'
+                    ...atmSyncCfg,
+                    marker: this.atmFormMarker
                 });
                 this.themNutViTriHienTai(this.atmFormMap, {
                     position: 'bottomright',
@@ -2268,16 +2407,12 @@ class DieuKhienBanDoWebGIS {
                 this.atmFormMap.setView([lat, lng], 15);
                 this.atmFormMarker.setLatLng([lat, lng]);
             }
+            this.bindAddressToMapSync('atm', atmSyncCfg);
             this.lamMoiKichThuocBanDo(this.atmFormMap);
             if (!src) {
                 this.autoFillCoordinatesToFields(lat, lng, {
-                    marker: this.atmFormMarker,
-                    latId: 'atmFormLat',
-                    lngId: 'atmFormLng',
-                    houseId: 'atmFormHouse',
-                    streetId: 'atmFormStreet',
-                    wardId: 'atmFormWard',
-                    hintId: 'atmGeoHint'
+                    ...atmSyncCfg,
+                    marker: this.atmFormMarker
                 });
             }
         }, 120);
@@ -2495,10 +2630,76 @@ class DieuKhienBanDoWebGIS {
         }
     }
 
-    // 5.4 Cập nhật Thông tin Ngân hàng (UC05)
+    // 5.4 Cập nhật Thông tin Ngân hàng & Nộp duyệt lại hồ sơ (UC05)
     renderBankInfo() {
         const nh = this.phien.nganHang;
         if (!nh) return;
+        const trangThai = Number(nh.trangThaiDuyet ?? 1);
+
+        // Render banner trạng thái hồ sơ (0: Chờ duyệt, 2: Bị từ chối) & nút thao tác phù hợp
+        const bannerEl = document.getElementById('bankApprovalBanner');
+        const saveBtn = document.getElementById('infoSaveBtn');
+        const saveHint = document.getElementById('infoSaveHint');
+        const sidebarStatusWrap = document.getElementById('bankSidebarStatusWrap');
+
+        if (bannerEl) {
+            if (trangThai === 2) {
+                bannerEl.className = 'shrink-0 rounded-2xl border border-red-200 bg-red-50/90 p-4 text-xs text-red-900 shadow-sm space-y-1.5';
+                bannerEl.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold text-red-800">
+                        <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
+                        <span>Hồ sơ đăng ký Ngân hàng bị từ chối phê duyệt</span>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/90 border border-red-200/80 text-red-700 leading-relaxed">
+                        <strong>Lý do từ chối từ Quản trị viên:</strong> ${this.esc(nh.lyDoTuChoi || 'Hồ sơ chưa đầy đủ thông tin theo quy định.')}
+                    </div>
+                    <p class="text-[11.5px] text-red-800/90 leading-relaxed">
+                        Vui lòng chỉnh sửa lại các thông tin, vị trí trụ sở hoặc bộ biểu tượng PGD/ATM bên dưới rồi nhấn <strong>“Cập nhật &amp; Gửi duyệt lại”</strong> để chuyển hồ sơ trở lại hàng đợi thẩm định của Quản trị viên.
+                    </p>
+                `;
+            } else if (trangThai === 0) {
+                const prevReasonHtml = nh.lyDoTuChoi
+                    ? `<div class="p-2 rounded-xl bg-white/85 border border-amber-200/80 text-[11.5px] text-amber-900"><strong>Đã nộp bổ sung</strong> — Lý do từ chối lần trước: ${this.esc(nh.lyDoTuChoi)}</div>`
+                    : '';
+                bannerEl.className = 'shrink-0 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-xs text-amber-900 shadow-sm space-y-1.5';
+                bannerEl.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold text-amber-900">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                        <span>Hồ sơ Ngân hàng đang chờ Quản trị viên thẩm định</span>
+                    </div>
+                    ${prevReasonHtml}
+                    <p class="text-[11.5px] text-amber-900/90 leading-relaxed">
+                        Bạn có thể xem lại hoặc cập nhật bổ sung thông tin hồ sơ trước khi Quản trị viên phê duyệt. Các chức năng quản lý PGD, Trụ ATM, Biểu phí và Thống kê sẽ tự động mở khóa ngay sau khi hồ sơ được duyệt.
+                    </p>
+                `;
+            } else {
+                bannerEl.className = 'hidden shrink-0 rounded-2xl border p-4 text-xs shadow-sm';
+                bannerEl.innerHTML = '';
+            }
+        }
+
+        if (saveBtn) {
+            saveBtn.textContent = trangThai === 2
+                ? 'Cập nhật & Gửi duyệt lại'
+                : (trangThai === 0 ? 'Cập nhật hồ sơ chờ duyệt' : 'Lưu thay đổi');
+        }
+        if (saveHint) {
+            saveHint.textContent = trangThai === 2
+                ? 'Sau khi gửi, hồ sơ sẽ tự động chuyển về hàng đợi Chờ duyệt của Quản trị viên'
+                : (trangThai === 0
+                    ? 'Thông tin chỉnh sửa sẽ được cập nhật trực tiếp vào hồ sơ đang chờ thẩm định'
+                    : 'Thay đổi biểu tượng sẽ tự động đồng bộ toàn hệ thống');
+        }
+        if (sidebarStatusWrap) {
+            if (trangThai === 2) {
+                sidebarStatusWrap.innerHTML = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-red-50 text-red-700 border border-red-200"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Bị từ chối – Cần bổ sung</span>';
+            } else if (trangThai === 0) {
+                sidebarStatusWrap.innerHTML = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-amber-50 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Đang chờ phê duyệt</span>';
+            } else {
+                sidebarStatusWrap.innerHTML = '';
+            }
+        }
+
         document.getElementById('infoShortName').value = nh.nhTenVietTat || '';
         document.getElementById('infoFullName').value = nh.nhTenDayDu || '';
         document.getElementById('infoPhone').value = nh.soDienThoai || '';
@@ -2517,18 +2718,25 @@ class DieuKhienBanDoWebGIS {
         document.getElementById('infoPreviewAtm').innerHTML = `<img src="${this.esc(nh.iconATM)}" class="w-8 h-9 object-contain">`;
 
         setTimeout(() => {
+            const infoSyncCfg = {
+                formKey: 'info',
+                getMap: () => this.bankInfoMap,
+                getMarker: () => this.bankInfoMarker,
+                latId: 'infoLat',
+                lngId: 'infoLng',
+                houseId: 'infoHouse',
+                streetId: 'infoStreet',
+                wardId: 'infoWard',
+                hintId: 'infoGeoHint'
+            };
             if (!this.bankInfoMap) {
                 this.bankInfoMap = L.map('bankInfoMap', { zoomControl: false }).setView([nh.viDo, nh.kinhDo], 15);
                 L.control.zoom({ position: 'bottomright' }).addTo(this.bankInfoMap);
                 this.taoLopNenChinh().addTo(this.bankInfoMap);
                 this.bankInfoMarker = L.marker([nh.viDo, nh.kinhDo], { draggable: true }).addTo(this.bankInfoMap);
                 const onPick = (la, ln) => this.autoFillCoordinatesToFields(la, ln, {
-                    marker: this.bankInfoMarker,
-                    latId: 'infoLat',
-                    lngId: 'infoLng',
-                    houseId: 'infoHouse',
-                    streetId: 'infoStreet',
-                    wardId: 'infoWard'
+                    ...infoSyncCfg,
+                    marker: this.bankInfoMarker
                 });
                 this.themNutViTriHienTai(this.bankInfoMap, {
                     position: 'bottomright',
@@ -2541,6 +2749,7 @@ class DieuKhienBanDoWebGIS {
                 this.bankInfoMap.setView([nh.viDo, nh.kinhDo], 15);
                 this.bankInfoMarker.setLatLng([nh.viDo, nh.kinhDo]);
             }
+            this.bindAddressToMapSync('info', infoSyncCfg);
             this.lamMoiKichThuocBanDo(this.bankInfoMap);
         }, 100);
     }
@@ -2565,12 +2774,15 @@ class DieuKhienBanDoWebGIS {
             const res = await this.api(`/api/bank/ngan-hang/${encodeURIComponent(nh.nhMa)}`, { method: 'POST', body: fd });
             this.phien.nganHang = res.duLieu;
             this.luuPhien(this.phien);
-            document.getElementById('bankSidebarName').textContent = `${res.duLieu.nhTenVietTat} Cần Thơ`;
-            document.getElementById('bankSidebarIcon').innerHTML = `<img src="${this.esc(res.duLieu.iconPGD)}" class="w-7 h-8 object-contain">`;
-            document.getElementById('headerAccountName').textContent = `${res.duLieu.nhTenVietTat} Cần Thơ`;
+            const sideName = document.getElementById('bankSidebarName');
+            if (sideName) sideName.textContent = res.duLieu.nhTenVietTat || 'Ngân hàng';
+            const sideIcon = document.getElementById('bankSidebarIcon');
+            if (sideIcon) sideIcon.innerHTML = `<img src="${this.esc(res.duLieu.iconPGD)}" class="w-8 h-8 object-contain">`;
+            const hdrName = document.getElementById('headerAccountName');
+            if (hdrName) hdrName.textContent = `${res.duLieu.nhTenVietTat} Cần Thơ`;
             await this.taiDanhMucHeThong();
             this.renderBankInfo();
-            this.toast('Đã lưu thông tin Ngân hàng và đồng bộ biểu tượng');
+            this.toast(res.thongBao || 'Đã lưu thông tin Ngân hàng và đồng bộ biểu tượng');
         } catch (err) {
             this.toast(err.message);
         }
@@ -2613,9 +2825,13 @@ class DieuKhienBanDoWebGIS {
         tbody.innerHTML = list.map((b) => `
             <tr class="hover:bg-primary-50/40 transition">
                 <td class="py-3 px-4">
-                    <div class="font-bold text-slate-900">${this.esc(b.nhTenVietTat)} <span class="font-medium text-slate-600">- ${this.esc(b.nhTenDayDu)}</span></div>
+                    <div class="font-bold text-slate-900 flex items-center flex-wrap gap-1.5">
+                        <span>${this.esc(b.nhTenVietTat)} <span class="font-medium text-slate-600">- ${this.esc(b.nhTenDayDu)}</span></span>
+                        ${b.trangThaiDuyet === 0 && b.lyDoTuChoi ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary-50 text-primary-700 border border-primary-200">Nộp bổ sung</span>` : ''}
+                    </div>
                     <div class="text-[11px] text-slate-500 mt-0.5">Tài khoản: <code class="bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded text-slate-700">${this.esc(b.taiKhoan?.tenDangNhap || '')}</code> • ${this.esc(b.taiKhoan?.hoTen || '')}</div>
                     ${b.trangThaiDuyet === 2 && b.lyDoTuChoi ? `<div class="inline-block text-[11px] bg-red-50 border border-red-200/80 text-red-700 px-2 py-0.5 rounded-md mt-1.5"><strong>Lý do từ chối:</strong> ${this.esc(b.lyDoTuChoi)}</div>` : ''}
+                    ${b.trangThaiDuyet === 0 && b.lyDoTuChoi ? `<div class="inline-block text-[11px] bg-amber-50 border border-amber-200/80 text-amber-800 px-2 py-0.5 rounded-md mt-1.5"><strong>Lý do từ chối lần trước:</strong> ${this.esc(b.lyDoTuChoi)}</div>` : ''}
                 </td>
                 <td class="py-3 px-4 text-slate-700">
                     <div>${this.esc(b.diaChiDayDu)}</div>
@@ -2682,6 +2898,7 @@ class DieuKhienBanDoWebGIS {
                 </div>
             </dl>
             ${b.trangThaiDuyet === 2 && b.lyDoTuChoi ? `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed"><strong>Lý do từ chối:</strong> ${this.esc(b.lyDoTuChoi)}</div>` : ''}
+            ${b.trangThaiDuyet === 0 && b.lyDoTuChoi ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed"><strong>Hồ sơ nộp bổ sung — Lý do từ chối lần trước:</strong> ${this.esc(b.lyDoTuChoi)}</div>` : ''}
             <div class="pt-3.5 border-t border-slate-200/80">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Bộ biểu tượng đăng ký</div>
                 <div class="grid grid-cols-2 gap-3">

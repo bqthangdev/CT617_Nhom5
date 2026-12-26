@@ -16,11 +16,15 @@ Route::get('/chi-duong', [TraCuuVaThongKeController::class, 'getChiDuongTiengVie
 
 Route::post('/auth/dang-nhap', [AuthVaNganHangController::class, 'postDangNhap']);              // UC01
 Route::post('/ngan-hang/dang-ky', [AuthVaNganHangController::class, 'postDangKyNganHang']);     // UC04
-Route::get('/dia-chi/tu-dong', [AuthVaNganHangController::class, 'getAutoFillDiaChi']);         // UC09
+Route::get('/dia-chi/tu-dong', [AuthVaNganHangController::class, 'getAutoFillDiaChi']);         // UC09 (Bản đồ -> Form)
+Route::get('/dia-chi/tim-toa-do', [AuthVaNganHangController::class, 'getTimToaDoTuDiaChi']);    // Đồng bộ 2 chiều (Form -> Bản đồ)
 
 // ---------------- ADMIN + BANK ----------------
 Route::middleware('jwt.auth:ADMIN,BANK')->group(function () {
     Route::get('/auth/phien', [AuthVaNganHangController::class, 'getThongTinPhien']);
+});
+
+Route::middleware('jwt.auth:ADMIN,BANK_ACTIVE')->group(function () {
     Route::get('/thong-ke/bieu-do-cot', [TraCuuVaThongKeController::class, 'getThongKeBieuDoCotATM']);   // UC03
     Route::get('/thong-ke/choropleth', [TraCuuVaThongKeController::class, 'getBanDoMatDoChoropleth']);   // UC03
 });
@@ -31,10 +35,13 @@ Route::middleware('jwt.auth:ADMIN')->prefix('admin')->group(function () {
     Route::put('/ho-so/{nhMa}/phe-duyet', [AuthVaNganHangController::class, 'putPheDuyetHoSo']);  // UC02
 });
 
-// ---------------- BANK ----------------
+// ---------------- BANK (UC05: cập nhật & gửi duyệt lại áp dụng cho cả trạng thái 0, 1, 2) ----------------
 Route::middleware('jwt.auth:BANK')->prefix('bank')->group(function () {
     Route::match(['put', 'post'], '/ngan-hang/{nhMa}', [AuthVaNganHangController::class, 'putCapNhatNganHang']); // UC05
+});
 
+// ---------------- BANK đã phê duyệt hoạt động (UC06..UC08) ----------------
+Route::middleware('jwt.auth:BANK_ACTIVE')->prefix('bank')->group(function () {
     Route::get('/pgd', [QuanLyDiemGiaoDichController::class, 'getDanhSachPGD']);                 // UC06
     Route::post('/pgd', [QuanLyDiemGiaoDichController::class, 'postThemPGD']);                   // UC06.1
     Route::put('/pgd/{pgdMa}', [QuanLyDiemGiaoDichController::class, 'putCapNhatPGD']);          // UC06.2

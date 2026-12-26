@@ -34,23 +34,21 @@ class DichVuXacThucVaNganHang
             throw new RuntimeException('Tên đăng nhập hoặc Mật khẩu không chính xác.', 401);
         }
 
-        // Kịch bản phụ UC01: kiểm tra trạng thái phê duyệt hồ sơ Ngân hàng
+        // Kịch bản UC01 (Phương án 1):
+        // - ADMIN bắt buộc tài khoản đang hoạt động (TK_TrangThai = 1).
+        // - BANK ở trạng thái Chờ duyệt (0) hoặc Bị từ chối (2) vẫn được đăng nhập vào phiên giới hạn
+        //   tại /ngan-hang/thong-tin để theo dõi tiến độ, xem lý do từ chối và chỉnh sửa gửi duyệt lại (UC05).
         if ($tk->TK_VaiTro === 'BANK') {
-            $nh = $tk->nganHang;
-            if ($nh && (int) $nh->NH_TrangThaiDuyet === 0) {
-                throw new RuntimeException('Hồ sơ đăng ký Ngân hàng của quý vị đang chờ Quản trị viên hệ thống phê duyệt.', 403);
+            if (!$tk->nganHang) {
+                throw new RuntimeException('Tài khoản Đại diện Ngân hàng chưa gắn với hồ sơ Ngân hàng hợp lệ.', 403);
             }
-            if ($nh && (int) $nh->NH_TrangThaiDuyet === 2) {
-                $lyDo = $nh->NH_LyDoTuChoi ? (' Lý do: ' . $nh->NH_LyDoTuChoi) : '';
-                throw new RuntimeException('Hồ sơ đăng ký Ngân hàng đã bị từ chối phê duyệt.' . $lyDo, 403);
+        } else {
+            if ((int) $tk->TK_TrangThai === 0) {
+                throw new RuntimeException('Tài khoản đang ở trạng thái chờ phê duyệt.', 403);
             }
-        }
-
-        if ((int) $tk->TK_TrangThai === 0) {
-            throw new RuntimeException('Tài khoản đang ở trạng thái chờ phê duyệt.', 403);
-        }
-        if ((int) $tk->TK_TrangThai === 2) {
-            throw new RuntimeException('Tài khoản đã bị khóa hoặc từ chối kích hoạt.', 403);
+            if ((int) $tk->TK_TrangThai === 2) {
+                throw new RuntimeException('Tài khoản đã bị khóa hoặc từ chối kích hoạt.', 403);
+            }
         }
 
         $ttlHours = (int) config('gis.jwt_ttl_hours', 24);
@@ -261,8 +259,25 @@ class DichVuXacThucVaNganHang
             $updates['NH_IconATM'] = $this->luuFileIcon($iconATM, strtolower($nhMa) . '_atm_' . time());
         }
 
-        $nganHang->capNhatThongTin($updates);
-        return $nganHang->fresh(['xaPhuong', 'taiKhoan']);
+        $trangThaiHienTai = (int) $nganHang->NH_TrangThaiDuyet;
+        $canGuiDuyetLai = ($trangThaiHienTai === 2);
+
+        if ($canGuiDuyetLai) {
+            // Chuyển 2 -> 0 (Chờ duyệt lại), cập nhật thời điểm nộp lại, giữ tạm NH_LyDoTuChoi cũ để Admin đối chiếu khi duyệt lại
+            $updates['NH_TrangThaiDuyet'] = 0;
+            $updates['NH_NgayDangKy'] = now();
+        } elseif ($trangThaiHienTai === 0) {
+            $updates['NH_NgayDangKy'] = now();
+        }
+
+        return DB::transaction(function () use ($nganHang, $updates, $canGuiDuyetLai) {
+            $nganHang->capNhatThongTin($updates);
+            if ($canGuiDuyetLai && $nganHang->taiKhoan) {
+                $nganHang->taiKhoan->TK_TrangThai = 0;
+                $nganHang->taiKhoan->save();
+            }
+            return $nganHang->fresh(['xaPhuong', 'taiKhoan']);
+        });
     }
 
     public function formatNganHangInfo(NganHang $nh): array

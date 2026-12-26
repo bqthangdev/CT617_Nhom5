@@ -53,7 +53,10 @@
     @php
         $isLogged = !empty($phienWeb['token']);
         $vaiTro = $isLogged ? strtoupper((string) ($phienWeb['taiKhoan']['vaiTro'] ?? '')) : '';
-        $portalRoute = $vaiTro === 'ADMIN' ? route('admin.approval') : route('bank.pgd');
+        $bankApprovalStatus = (int) ($phienWeb['nganHang']['trangThaiDuyet'] ?? 1);
+        $portalRoute = $vaiTro === 'ADMIN'
+            ? route('admin.approval')
+            : ($bankApprovalStatus === 1 ? route('bank.pgd') : route('bank.info'));
         $isInPortal = request()->routeIs('bank.*') || request()->routeIs('admin.*');
         $isPublicMap = request()->routeIs('ban-do.index');
         $accountDisplayName = '';
@@ -65,7 +68,9 @@
             } else {
                 $nhShort = $phienWeb['nganHang']['nhTenVietTat'] ?? '';
                 $accountDisplayName = $nhShort ? ($nhShort . ' Cần Thơ') : ($phienWeb['taiKhoan']['hoTen'] ?? 'Đại diện Ngân hàng');
-                $accountRoleLabel = 'Đại diện Ngân hàng';
+                $accountRoleLabel = $bankApprovalStatus === 1
+                    ? 'Đại diện Ngân hàng'
+                    : ($bankApprovalStatus === 2 ? 'Hồ sơ bị từ chối' : 'Hồ sơ chờ phê duyệt');
             }
         }
     @endphp

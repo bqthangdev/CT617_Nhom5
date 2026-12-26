@@ -80,6 +80,137 @@ class DichVuPhanTichKhongGianGIS
         ];
     }
 
+    /**
+     * Đồng bộ chiều Form -> Bản đồ (Forward Geocoding + PostGIS ST_PointOnSurface):
+     * Tìm tọa độ từ Số nhà, Tên đường, Phường/Xã và đối chiếu đa giác 103 xã/phường TP. Cần Thơ.
+     */
+    public function timToaDoTuDiaChi(?string $soNha, ?string $tenDuong, ?string $xpMa): array
+    {
+        $soNha = trim((string) $soNha);
+        $tenDuong = trim((string) $tenDuong);
+        $xpMa = trim((string) $xpMa);
+
+        $xpRow = null;
+        $wardBbox = null;
+        if ($xpMa !== '') {
+            $xpRow = DB::selectOne('
+                SELECT
+                    "XP_Ma",
+                    "XP_Ten",
+                    "XP_CapHanhChinh",
+                    ST_Y(ST_PointOnSurface("XP_RanhGioi")) AS lat,
+                    ST_X(ST_PointOnSurface("XP_RanhGioi")) AS lng,
+                    ST_XMin("XP_RanhGioi") AS min_lng,
+                    ST_YMin("XP_RanhGioi") AS min_lat,
+                    ST_XMax("XP_RanhGioi") AS max_lng,
+                    ST_YMax("XP_RanhGioi") AS max_lat
+                FROM "XA_PHUONG"
+                WHERE "XP_Ma" = ?
+                LIMIT 1
+            ', [$xpMa]);
+
+            if ($xpRow) {
+                $wardBbox = [
+                    'minLng' => (float) $xpRow->min_lng,
+                    'minLat' => (float) $xpRow->min_lat,
+                    'maxLng' => (float) $xpRow->max_lng,
+                    'maxLat' => (float) $xpRow->max_lat,
+                ];
+            }
+        }
+
+        // Nếu người dùng có nhập Tên đường (hoặc Số nhà + Tên đường) -> tìm qua Forward Geocoder
+        if ($tenDuong !== '') {
+            $xpTen = $xpRow ? (string) $xpRow->XP_Ten : '';
+            $streetPart = $soNha !== '' ? ($soNha . ' ' . $tenDuong) : $tenDuong;
+
+            $queries = [];
+            if ($xpTen !== '') {
+                $queries[] = [$streetPart . ', ' . $xpTen . ', Cần Thơ, Việt Nam', $wardBbox];
+                if ($soNha !== '') {
+                    $queries[] = [$tenDuong . ', ' . $xpTen . ', Cần Thơ, Việt Nam', $wardBbox];
+                }
+            }
+            // Luôn có truy vấn theo toàn TP. Cần Thơ vì tên xã/phường mới (v5.2.0) có thể khác tên cũ trên OSM
+            $queries[] = [$streetPart . ', Cần Thơ, Việt Nam', null];
+            if ($soNha !== '') {
+                $queries[] = [$tenDuong . ', Cần Thơ, Việt Nam', null];
+            }
+
+            $bestFallback = null;
+            foreach ($queries as [$q, $bbox]) {
+                $candidates = $this->dichVuViTri->forwardGeocode($q, $bbox);
+                foreach ($candidates as $cand) {
+                    $lat = (float) $cand['viDo'];
+                    $lng = (float) $cand['kinhDo'];
+                    $xpFound = $this->xacDinhXaPhuongTuToaDo($lat, $lng);
+                    if (!$xpFound) {
+                        continue;
+                    }
+                    $hit = [
+                        'timThay' => true,
+                        'timThayChinhXac' => true,
+                        'nguon' => $cand['provider'] ?? 'nominatim',
+                        'zoom' => $soNha !== '' ? 17 : 16,
+                        'viDo' => round($lat, 7),
+                        'kinhDo' => round($lng, 7),
+                        'xpMa' => $xpFound->XP_Ma,
+                        'xpTen' => $xpFound->XP_Ten,
+                        'goiYDayDu' => $cand['displayName'] ?? '',
+                        'thongBao' => sprintf(
+                            'Đã định vị ghim tại %s, %s, TP. Cần Thơ',
+                            $streetPart,
+                            $xpFound->XP_Ten
+                        ),
+                    ];
+                    // Ưu tiên tuyệt đối ứng viên nằm đúng trong Phường/Xã người dùng đang chọn
+                    if (!$xpRow || $xpFound->XP_Ma === $xpRow->XP_Ma) {
+                        return $hit;
+                    }
+                    if ($bestFallback === null) {
+                        $bestFallback = $hit;
+                    }
+                }
+                // Nếu đã tìm thấy ứng viên hợp lệ trong TP. Cần Thơ ở lượt truy vấn chính thì trả ngay
+                if ($bestFallback !== null && $bbox === null) {
+                    return $bestFallback;
+                }
+            }
+
+            if ($bestFallback !== null) {
+                return $bestFallback;
+            }
+        }
+
+        // Fallback về điểm tâm nội bộ (ST_PointOnSurface) của Phường/Xã đã chọn
+        if ($xpRow) {
+            $lat = round((float) $xpRow->lat, 7);
+            $lng = round((float) $xpRow->lng, 7);
+            $msg = $tenDuong !== ''
+                ? "Chưa tìm thấy chính xác đường \"{$tenDuong}\" trên bản đồ — đã đưa ghim về {$xpRow->XP_Ten} để bạn kéo tinh chỉnh."
+                : "Đã di chuyển ghim đến khu vực {$xpRow->XP_Ten}, TP. Cần Thơ. Nhập tên đường hoặc kéo ghim để tinh chỉnh.";
+
+            return [
+                'timThay' => true,
+                'timThayChinhXac' => ($tenDuong === ''),
+                'nguon' => 'tam_xa_phuong',
+                'zoom' => 14,
+                'viDo' => $lat,
+                'kinhDo' => $lng,
+                'xpMa' => $xpRow->XP_Ma,
+                'xpTen' => $xpRow->XP_Ten,
+                'goiYDayDu' => $xpRow->XP_Ten . ', TP. Cần Thơ',
+                'thongBao' => $msg,
+            ];
+        }
+
+        return [
+            'timThay' => false,
+            'timThayChinhXac' => false,
+            'thongBao' => 'Không tìm thấy tọa độ phù hợp trong địa bàn TP. Cần Thơ. Vui lòng chọn Phường/Xã hoặc chấm trực tiếp trên bản đồ.',
+        ];
+    }
+
     public function tinhKhoangCachKm(float $lat1, float $lng1, float $lat2, float $lng2): float
     {
         $earthRadiusKm = 6371.0;

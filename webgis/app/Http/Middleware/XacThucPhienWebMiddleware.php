@@ -48,8 +48,29 @@ class XacThucPhienWebMiddleware
 
         $allowed = array_map('strtoupper', $roles);
         $currentRole = strtoupper((string) ($phien['taiKhoan']['vaiTro'] ?? ''));
+        $bankStatus = (int) ($phien['nganHang']['trangThaiDuyet'] ?? -1);
 
-        if (!in_array($currentRole, $allowed, true)) {
+        $isAuthorized = false;
+        foreach ($allowed as $rule) {
+            if ($rule === 'BANK_ACTIVE') {
+                if ($currentRole === 'BANK' && $bankStatus === 1) {
+                    $isAuthorized = true;
+                    break;
+                }
+            } elseif ($rule === $currentRole) {
+                $isAuthorized = true;
+                break;
+            }
+        }
+
+        if (!$isAuthorized) {
+            // BANK đã đăng nhập nhưng hồ sơ đang Chờ duyệt (0) hoặc Bị từ chối (2) -> tự chuyển về trang Thông tin Ngân hàng (UC05)
+            if ($currentRole === 'BANK' && in_array('BANK_ACTIVE', $allowed, true) && $bankStatus !== 1) {
+                $msg = $bankStatus === 2
+                    ? 'Hồ sơ Ngân hàng của bạn đang bị từ chối. Vui lòng chỉnh sửa và gửi duyệt lại trước khi sử dụng chức năng quản lý mạng lưới.'
+                    : 'Hồ sơ Ngân hàng của bạn đang chờ Quản trị viên phê duyệt. Chức năng quản lý mạng lưới sẽ mở ngay sau khi được duyệt.';
+                return redirect()->route('bank.info')->with('warning', $msg);
+            }
             abort(403, 'Tài khoản của bạn không có quyền truy cập trang này.');
         }
 
@@ -66,12 +87,17 @@ class XacThucPhienWebMiddleware
         try {
             $decoded = $this->authService->giaiMaToken($token);
             $tk = TaiKhoan::with('nganHang.xaPhuong')->find($decoded->tkMa ?? null);
-            if (!$tk || (int) $tk->TK_TrangThai !== 1) {
+            if (!$tk) {
                 $request->session()->forget('webgis_jwt');
                 return null;
             }
 
-            if ($tk->TK_VaiTro === 'BANK' && (!$tk->nganHang || (int) $tk->nganHang->NH_TrangThaiDuyet !== 1)) {
+            if ($tk->TK_VaiTro === 'BANK') {
+                if (!$tk->nganHang) {
+                    $request->session()->forget('webgis_jwt');
+                    return null;
+                }
+            } elseif ((int) $tk->TK_TrangThai !== 1) {
                 $request->session()->forget('webgis_jwt');
                 return null;
             }

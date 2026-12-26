@@ -309,3 +309,9 @@ body {
     max-width: 330px;
     word-break: break-word;
 }
+
+/* Ẩn nút hiện mật khẩu mặc định của Edge để tránh trùng với icon mắt tùy chỉnh */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}

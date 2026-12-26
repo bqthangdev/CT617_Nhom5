@@ -18,7 +18,7 @@ Hệ thống vận hành theo mô hình **Cổng thông tin WebGIS liên ngân h
 | **CSDL Không gian** | **PostgreSQL 16 + PostGIS 3.4** (Docker Compose cổng `5433`), 8 bảng chuẩn 3NF, hệ quy chiếu `SRID = 4326`, chỉ mục không gian `GIST`. |
 | **Dữ liệu hành chính GIS** | Gói dữ liệu 2 cấp `v5.2.0` (`thanglequoc/vietnamese-provinces-database`) gồm **103 Xã/Phường TP. Cần Thơ** (31 Phường, 72 Xã), đã đóng gói sẵn trong `webgis/database/seeders/data/`. |
 | **Bản đồ & Trực quan hóa** | **Leaflet 1.9.4** (nền Google Maps Bản đồ / Vệ tinh), **Chart.js 4.4** (Biểu đồ cột), **Choropleth Map & Legend**, Tailwind CSS & Lucide Icons. |
-| **Dịch vụ GIS & Chỉ đường** | *Point-in-Polygon* (`ST_Contains`) xác định Xã/Phường + **Nominatim / MapBox** Reverse Geocoding lấy tên đường (`UC09`); định tuyến ưu tiên **Valhalla** (`Xe máy` / `Ô tô` / `Đi bộ`, giải mã Polyline6 & chỉ dẫn tiếng Việt) dự phòng **OSRM / MapBox** (`UC14`). |
+| **Dịch vụ GIS & Chỉ đường** | *Point-in-Polygon* (`ST_Contains`) + **Nominatim / MapBox** đồng bộ địa chỉ 2 chiều (`UC09`: Pointer → Form và Forward Geocoding + `ST_PointOnSurface` Form → Pointer); định tuyến ưu tiên **Valhalla** (`Xe máy` / `Ô tô` / `Đi bộ`, đề xuất tối đa 3 tuyến gợi ý, giải mã Polyline6 & chỉ dẫn tiếng Việt) dự phòng **OSRM / MapBox** (`UC14`). |
 
 ---
 
@@ -37,7 +37,7 @@ Hệ thống vận hành theo mô hình **Cổng thông tin WebGIS liên ngân h
 ├── webgis/                                # Mã nguồn ứng dụng Laravel 13 WebGIS
 │   ├── app/
 │   │   ├── Http/Controllers/Web/          # TrangWebGISController (14 route MPA)
-│   │   ├── Http/Controllers/Api/          # 3 REST API Controllers (28 endpoints)
+│   │   ├── Http/Controllers/Api/          # 3 REST API Controllers (29 endpoints)
 │   │   ├── Http/Middleware/               # XacThucPhienWebMiddleware (Session) & XacThucJwtMiddleware (JWT)
 │   │   ├── Services/                      # 6 lớp Dịch vụ Nghiệp vụ, GIS & Chỉ đường
 │   │   └── Models/                        # 9 lớp Thực thể Miền lõi (kế thừa DiaDiemNganHang)
@@ -236,7 +236,8 @@ Sau khi khởi chạy thành công theo Cách A/B/C, mở trình duyệt truy c�
 | :--- | :--- | :--- | :--- |
 | **Quản trị viên (`ADMIN`)** | `admin` | `Admin@123` | Phê duyệt/từ chối hồ sơ Ngân hàng (`UC02`), thống kê & bản đồ mật độ toàn thành phố (`UC03`), chuyển sang bản đồ công khai. |
 | **Đại diện Ngân hàng (`BANK`)** | `vcb_cantho`<br>`bidv_cantho`<br>`agribank_cantho`<br>`vietinbank_cantho`<br>`sacombank_cantho`<br>`techcombank_cantho` | `Bank@123` | **Đang hoạt động** — Cập nhật Ngân hàng & Icon (`UC05`), quản lý PGD (`UC06`), Trụ ATM (`UC07`), Thẻ & Biểu phí (`UC08`), Thống kê đơn vị (`UC03`). |
-| **Ngân hàng chờ duyệt (`BANK`)** | `acb_cantho`<br>`vpbank_cantho` | `Bank@123` | **Chờ duyệt** — Dùng kiểm thử thông báo từ chối đăng nhập ở `UC01` và luồng phê duyệt/từ chối ở `UC02`. |
+| **Ngân hàng chờ duyệt (`BANK`)** | `acb_cantho`<br>`vpbank_cantho` | `Bank@123` | **Chờ duyệt (`0`)** — Đăng nhập phiên giới hạn vào `/ngan-hang/thong-tin` theo dõi tiến độ/bổ sung hồ sơ (khóa PGD, ATM, Biểu phí, Thống kê) và kiểm thử phê duyệt ở `UC02`. |
+| **Ngân hàng bị từ chối (`BANK`)** | `namabank_cantho`<br>`bacabank_cantho` | `Bank@123` | **Bị từ chối (`2`)** — Đăng nhập phiên giới hạn vào `/ngan-hang/thong-tin` xem lý do từ chối (`NH_LyDoTuChoi`), chỉnh sửa và nhấn **Cập nhật & Gửi duyệt lại** (`2 → 0`). |
 | **Người dùng (`USER`)** | *(Không cần đăng nhập)* | — | Truy cập trực tiếp `/` để xem, lọc, tìm quanh đây và xem chỉ đường tiếng Việt (`UC10`–`UC14`). |
 
 ### Các đường dẫn MPA chính (`routes/web.php`)

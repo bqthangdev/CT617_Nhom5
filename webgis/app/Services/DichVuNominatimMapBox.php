@@ -69,6 +69,92 @@ class DichVuNominatimMapBox
         return (string) ($res['tenDuong'] ?? '');
     }
 
+    /**
+     * Forward Geocoding (Địa chỉ -> Danh sách tọa độ ứng viên trong khung bao TP. Cần Thơ).
+     * Hỗ trợ MapBox và OpenStreetMap Nominatim.
+     */
+    public function forwardGeocode(string $diaChi, ?array $bbox = null): array
+    {
+        $query = trim($diaChi);
+        if ($query === '') {
+            return [];
+        }
+
+        // Khung bao TP. Cần Thơ mặc định: [minLng, minLat, maxLng, maxLat]
+        $minLng = $bbox['minLng'] ?? 105.20;
+        $minLat = $bbox['minLat'] ?? 9.20;
+        $maxLng = $bbox['maxLng'] ?? 106.35;
+        $maxLat = $bbox['maxLat'] ?? 10.40;
+
+        try {
+            if ($this->provider === 'mapbox' && $this->apiKey !== '') {
+                $url = sprintf('%s/%s.json', rtrim($this->apiEndpoint, '/'), rawurlencode($query));
+                $response = Http::timeout(8)->get($url, [
+                    'access_token' => $this->apiKey,
+                    'language' => 'vi',
+                    'country' => 'vn',
+                    'bbox' => sprintf('%s,%s,%s,%s', $minLng, $minLat, $maxLng, $maxLat),
+                    'limit' => 5,
+                ]);
+                if ($response->successful()) {
+                    $features = $response->json('features') ?? [];
+                    $results = [];
+                    foreach ($features as $f) {
+                        $coords = $f['center'] ?? null;
+                        if (is_array($coords) && count($coords) >= 2) {
+                            $results[] = [
+                                'viDo' => (float) $coords[1],
+                                'kinhDo' => (float) $coords[0],
+                                'displayName' => (string) ($f['place_name_vi'] ?? $f['place_name'] ?? ''),
+                                'provider' => 'mapbox',
+                            ];
+                        }
+                    }
+                    if (!empty($results)) {
+                        return $results;
+                    }
+                }
+            }
+
+            $response = Http::timeout(8)
+                ->withHeaders([
+                    'User-Agent' => 'CT617-WebGIS-CanTho/1.0 (Can Tho University; contact: admin@webgis.cantho.gov.vn)',
+                    'Accept-Language' => 'vi,en;q=0.8',
+                ])
+                ->get(rtrim($this->apiEndpoint, '/') . '/search', [
+                    'format' => 'jsonv2',
+                    'q' => $query,
+                    'countrycodes' => 'vn',
+                    'viewbox' => sprintf('%s,%s,%s,%s', $minLng, $maxLat, $maxLng, $minLat),
+                    'bounded' => 1,
+                    'limit' => 6,
+                    'addressdetails' => 1,
+                ]);
+
+            if ($response->successful()) {
+                $items = $response->json();
+                if (is_array($items)) {
+                    $results = [];
+                    foreach ($items as $it) {
+                        if (isset($it['lat'], $it['lon'])) {
+                            $results[] = [
+                                'viDo' => (float) $it['lat'],
+                                'kinhDo' => (float) $it['lon'],
+                                'displayName' => (string) ($it['display_name'] ?? ''),
+                                'provider' => 'nominatim',
+                            ];
+                        }
+                    }
+                    return $results;
+                }
+            }
+        } catch (Throwable $e) {
+            // Fallback gracefully when external geocoding is offline or rate-limited
+        }
+
+        return [];
+    }
+
     private function chuanHoaKetQuaAPI(array $jsonRaw): array
     {
         // MapBox format

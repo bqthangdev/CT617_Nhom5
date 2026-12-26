@@ -6,7 +6,10 @@
         <h2 class="text-lg font-bold text-slate-900">Thông tin Ngân hàng</h2>
         <p class="text-xs text-slate-500">Cập nhật hồ sơ trụ sở chính và bộ biểu tượng riêng cho toàn bộ PGD, Trụ ATM trực thuộc</p>
     </div>
-    <div class="flex-1 min-h-[480px] grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+    <!-- Banner trạng thái hồ sơ (hiển thị khi hồ sơ đang Chờ duyệt = 0 hoặc Bị từ chối = 2) -->
+    <div id="bankApprovalBanner" class="hidden shrink-0 rounded-2xl border p-4 text-xs shadow-sm"></div>
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch pb-4">
         <div class="xl:col-span-6 bg-white rounded-2xl border border-slate-300/75 shadow-sm overflow-hidden flex flex-col">
             <div class="px-5 py-3 bg-slate-100 border-b border-slate-300/80 flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -41,11 +44,11 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Tên đường</label>
-                            <input type="text" id="infoStreet" class="w-full text-xs rounded-xl border border-slate-300/90 bg-slate-50 px-3 py-2 focus:bg-white focus:border-primary-600 focus:ring-2 focus:ring-primary-500/15 outline-none">
+                            <input type="text" id="infoStreet" placeholder="Nhập tên đường hoặc chạm bản đồ" class="w-full text-xs rounded-xl border border-slate-300/90 bg-white px-3 py-2 focus:border-primary-600 focus:ring-2 focus:ring-primary-500/15 outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Phường / Xã</label>
-                            <select id="infoWard" disabled title="Tự động xác định theo vị trí đã chọn trên bản đồ" class="w-full text-xs rounded-xl border border-slate-200 px-3 py-2 bg-slate-100 text-slate-600 cursor-not-allowed outline-none"></select>
+                            <select id="infoWard" title="Chọn Phường/Xã hoặc chạm bản đồ để đồng bộ 2 chiều" class="w-full text-xs rounded-xl border border-slate-300/90 bg-white text-slate-800 px-3 py-2 focus:border-primary-600 focus:ring-2 focus:ring-primary-500/15 outline-none"></select>
                         </div>
                     </div>
                     <input type="hidden" id="infoLat">
@@ -80,15 +83,15 @@
                 </div>
             </div>
 
-            <div class="px-5 py-3.5 bg-slate-100/90 border-t border-slate-200 flex items-center justify-between">
-                <span class="text-[11px] text-slate-500">Thay đổi biểu tượng sẽ tự động đồng bộ toàn hệ thống</span>
-                <button onclick="webgisApp.saveBankProfile()" class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-sm transition">
+            <div class="px-5 py-3.5 bg-slate-100/90 border-t border-slate-200 flex items-center justify-between gap-3">
+                <span id="infoSaveHint" class="text-[11px] text-slate-500">Thay đổi biểu tượng sẽ tự động đồng bộ toàn hệ thống</span>
+                <button id="infoSaveBtn" onclick="webgisApp.saveBankProfile()" class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold shadow-sm transition shrink-0">
                     Lưu thay đổi
                 </button>
             </div>
         </div>
 
-        <div class="xl:col-span-6 bg-white rounded-2xl border border-slate-300/75 shadow-sm overflow-hidden flex flex-col min-h-[520px] h-full">
+        <div class="xl:col-span-6 bg-white rounded-2xl border border-slate-300/75 shadow-sm overflow-hidden flex flex-col min-h-[520px]">
             <div class="px-4 py-3 bg-slate-100 border-b border-slate-300/80 flex items-center justify-between gap-2 shrink-0">
                 <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-primary-600"></i>
@@ -96,8 +99,9 @@
                 </span>
                 <span class="text-[11px] text-slate-500">Chạm bản đồ hoặc kéo ghim để đổi vị trí</span>
             </div>
-            <div class="p-3 flex-1 flex flex-col">
-                <div id="bankInfoMap" class="w-full flex-1 min-h-[450px] rounded-xl border border-slate-200 z-10"></div>
+            <div class="p-3 flex-1 flex flex-col gap-2">
+                <div id="infoGeoHint" class="text-[11px] text-slate-500 px-1">Nhập địa chỉ bên trái hoặc chạm/kéo ghim trên bản đồ để đồng bộ 2 chiều.</div>
+                <div id="bankInfoMap" class="w-full flex-1 min-h-[430px] rounded-xl border border-slate-200 z-10"></div>
             </div>
         </div>
     </div>

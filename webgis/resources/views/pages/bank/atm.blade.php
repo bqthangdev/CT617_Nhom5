@@ -81,11 +81,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Tên đường *</label>
-                    <input type="text" id="atmFormStreet" placeholder="Chạm bản đồ để tự động điền" class="w-full text-xs rounded-xl border border-slate-300/90 bg-slate-50 px-3 py-2 outline-none focus:bg-white focus:border-primary-600 focus:ring-2 focus:ring-primary-500/15">
+                    <input type="text" id="atmFormStreet" placeholder="Nhập tên đường hoặc chạm bản đồ" class="w-full text-xs rounded-xl border border-slate-300/90 bg-white px-3 py-2 outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500/15">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Phường / Xã *</label>
-                    <select id="atmFormWard" disabled title="Tự động xác định theo vị trí đã chọn trên bản đồ" class="w-full text-xs rounded-xl border border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed px-3 py-2 outline-none"></select>
+                    <select id="atmFormWard" title="Chọn Phường/Xã hoặc chạm bản đồ để đồng bộ 2 chiều" class="w-full text-xs rounded-xl border border-slate-300/90 bg-white text-slate-800 px-3 py-2 outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500/15"></select>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>

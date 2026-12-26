@@ -33,7 +33,7 @@ class TrangWebGISController extends Controller
     {
         $phien = $request->attributes->get('web_phien');
         if ($phien) {
-            return $this->chuyenHuongTheoVaiTro($phien['taiKhoan']['vaiTro'] ?? '');
+            return $this->chuyenHuongTheoPhien($phien);
         }
 
         return view('pages.login', [
@@ -43,7 +43,7 @@ class TrangWebGISController extends Controller
     }
 
     /**
-     * Xử lý đăng nhập MPA (UC01) -> lưu phiên Laravel Session & chuyển trang theo vai trò.
+     * Xử lý đăng nhập MPA (UC01) -> lưu phiên Laravel Session & chuyển trang theo vai trò & trạng thái duyệt.
      */
     public function xuLyDangNhap(Request $request): RedirectResponse
     {
@@ -67,12 +67,31 @@ class TrangWebGISController extends Controller
         $request->session()->regenerate();
         $request->session()->put('webgis_jwt', $ketQua['token']);
 
-        $role = $ketQua['taiKhoan']['vaiTro'] ?? '';
-        $flashMsg = $role === 'ADMIN'
-            ? 'Đăng nhập Quản trị viên hệ thống thành công.'
-            : 'Chào mừng đại diện ' . ($ketQua['nganHang']['nhTenVietTat'] ?? '') . '.';
+        $role = strtoupper((string) ($ketQua['taiKhoan']['vaiTro'] ?? ''));
+        $trangThaiDuyet = (int) ($ketQua['nganHang']['trangThaiDuyet'] ?? 1);
 
-        return $this->chuyenHuongTheoVaiTro($role)->with('success', $flashMsg);
+        if ($role === 'ADMIN') {
+            return $this->chuyenHuongTheoPhien($ketQua)->with('success', 'Đăng nhập Quản trị viên hệ thống thành công.');
+        }
+
+        if ($trangThaiDuyet === 2) {
+            return $this->chuyenHuongTheoPhien($ketQua)->with(
+                'warning',
+                'Hồ sơ Ngân hàng của bạn đã bị từ chối. Vui lòng xem lý do, chỉnh sửa thông tin và gửi duyệt lại.'
+            );
+        }
+
+        if ($trangThaiDuyet === 0) {
+            return $this->chuyenHuongTheoPhien($ketQua)->with(
+                'warning',
+                'Hồ sơ Ngân hàng của bạn đang chờ Quản trị viên thẩm định. Bạn có thể xem hoặc bổ sung thông tin hồ sơ tại đây.'
+            );
+        }
+
+        return $this->chuyenHuongTheoPhien($ketQua)->with(
+            'success',
+            'Chào mừng đại diện ' . ($ketQua['nganHang']['nhTenVietTat'] ?? '') . '.'
+        );
     }
 
     /**
@@ -96,7 +115,7 @@ class TrangWebGISController extends Controller
     {
         $phien = $request->attributes->get('web_phien');
         if ($phien) {
-            return $this->chuyenHuongTheoVaiTro($phien['taiKhoan']['vaiTro'] ?? '');
+            return $this->chuyenHuongTheoPhien($phien);
         }
 
         return view('pages.register', [
@@ -169,11 +188,15 @@ class TrangWebGISController extends Controller
         ]);
     }
 
-    private function chuyenHuongTheoVaiTro(string $role): RedirectResponse
+    private function chuyenHuongTheoPhien(array $phien): RedirectResponse
     {
-        if (strtoupper($role) === 'ADMIN') {
+        $role = strtoupper((string) ($phien['taiKhoan']['vaiTro'] ?? ''));
+        if ($role === 'ADMIN') {
             return redirect()->route('admin.approval');
         }
-        return redirect()->route('bank.pgd');
+        $duyet = (int) ($phien['nganHang']['trangThaiDuyet'] ?? 0);
+        return $duyet === 1
+            ? redirect()->route('bank.pgd')
+            : redirect()->route('bank.info');
     }
 }
